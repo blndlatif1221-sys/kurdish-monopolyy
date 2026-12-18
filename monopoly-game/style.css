@@ -403,3 +403,44 @@ button:active { transform: scale(0.95); }
     }
     .cell-name { font-size: 10px; }
     .cell-price { font-size: 9px; padding: 1px 4px; }
+    .cell {
+    background-size: cover !important;
+    background-position: center !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.95);
+}
+
+.cell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.75) 100%);
+    z-index: 0;
+}
+
+.cell > * {
+    position: relative;
+    z-index: 1;
+}
+
+.cell-price {
+    background: rgba(0, 0, 0, 0.7) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+.modal-img-box {
+    height: 130px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.modal-color-strip {
+    height: 12px;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+}
+
