@@ -10,10 +10,6 @@ const firebaseConfig = {
     appId: "1:1092925904966:web:f3e36affccc1c8324ed247"
 };
 
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-const gameRef = db.ref("monopoly_room_v2");
-
 // ١٦ خانەی تەختەی یارییەکە (٥x٥)
 const initialBoard = [
     { name: "دەستپێک 🏁", price: 0, rent: 0, owner: 0, color: "#10b981", row: 1, col: 1 },
@@ -49,8 +45,9 @@ let gameState = {
 
 let myPlayerId = null;
 let pendingBuyCellIndex = null;
+let gameRef = null;
 
-// دروستکردنی خانەکان
+// دروستکردنی خانەکان یەکسەر لەسەر تەختەکە
 const boardEl = document.getElementById("board");
 initialBoard.forEach((cell, index) => {
     const cellDiv = document.createElement("div");
@@ -69,6 +66,30 @@ initialBoard.forEach((cell, index) => {
     boardEl.appendChild(cellDiv);
 });
 
+// بەستنەوە بە فایەربەیس بە شێوەی سەلامەت
+try {
+    if (typeof firebase !== "undefined") {
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        gameRef = db.ref("monopoly_room_v2");
+
+        gameRef.on("value", (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                gameState = data;
+                gameState.players.forEach(p => {
+                    if (!p.properties) p.properties = [];
+                });
+                updateUI();
+            } else {
+                saveGameState();
+            }
+        });
+    }
+} catch (e) {
+    console.log(e);
+}
+
 document.getElementById("select-p1").addEventListener("click", () => selectRole(1));
 document.getElementById("select-p2").addEventListener("click", () => selectRole(2));
 
@@ -82,21 +103,11 @@ function selectRole(id) {
 }
 
 function saveGameState() {
-    gameRef.set(gameState);
-}
-
-gameRef.on("value", (snapshot) => {
-    const data = snapshot.val();
-    if (data) {
-        gameState = data;
-        gameState.players.forEach(p => {
-            if (!p.properties) p.properties = [];
-        });
-        updateUI();
-    } else {
-        saveGameState();
+    if (gameRef) {
+        gameRef.set(gameState);
     }
-});
+    updateUI();
+}
 
 function updateUI() {
     gameState.players.forEach(p => {
@@ -171,7 +182,6 @@ document.getElementById("roll-btn").addEventListener("click", () => {
     let currentPlayer = gameState.players[gameState.currentPlayerIndex];
     if (currentPlayer.id !== myPlayerId) return;
 
-    // جوڵەی زار
     const diceEl = document.getElementById("dice-result");
     diceEl.classList.remove("shake");
     void diceEl.offsetWidth;
@@ -196,7 +206,6 @@ document.getElementById("roll-btn").addEventListener("click", () => {
     if (landedCell.price > 0) {
         if (landedCell.owner === 0) {
             if (currentPlayer.money >= landedCell.price) {
-                // نیشاندانی پەنجەرەی جوانی کڕین
                 pendingBuyCellIndex = currentPlayer.pos;
                 document.getElementById("modal-header-color").style.backgroundColor = landedCell.color;
                 document.getElementById("modal-city-name").innerText = landedCell.name;
@@ -226,15 +235,9 @@ document.getElementById("roll-btn").addEventListener("click", () => {
     finishTurn(statusMsg);
 });
 
-// دوگمەی کڕین لە ناو پەنجەرە جوانەکەدا
 document.getElementById("confirm-buy-btn").addEventListener("click", () => {
     if (pendingBuyCellIndex === null) return;
     let currentPlayer = gameState.players[gameState.currentPlayerIndex];
     let cell = gameState.board[pendingBuyCellIndex];
 
     currentPlayer.money -= cell.price;
-    cell.owner = currentPlayer.id;
-    if (!currentPlayer.properties) currentPlayer.properties = [];
-    currentPlayer.properties.push(cell.name);
-
-    document.getElementById("buy-modal").classList.add("hidden");
