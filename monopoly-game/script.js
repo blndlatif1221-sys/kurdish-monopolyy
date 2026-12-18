@@ -1,24 +1,20 @@
 const host = "https://gstatic.com";
-const path = "/firebasejs/13.5.1/";
-const { initializeApp } = await import(`https://${host}${path}firebase-app.js`);
-const { getDatabase, ref, set, onValue } = await import(`https://${host}${path}firebase-database.js`);
+const ver = "10.12.2";
+const fbBase = `https://${host}/firebasejs/${ver}/`;
 
-// زانیاری پڕۆژەی Firebaseـەکەی تۆ
+const pId = "kurdish-monopoly-5a51e";
+
+// زانیاری پڕۆژەی Firebaseـەکەی تۆ بە تەواوی
 const firebaseConfig = {
     apiKey: "AIzaSyC5CH3c3rxh25SClbwGuWJ46JTFgrH3zqc",
-    authDomain: "https://firebaseapp.com",
-    databaseURL: "https://kurdish-monopoly-5a51e-default-rtdb.firebaseio.com",
-    projectId: "kurdish-monopoly-5a51e",
-    storageBucket: "kurdish-monopoly-5a51e.firebasestorage.app",
+    authDomain: `${pId}.firebaseapp.com`,
+    databaseURL: `https://${pId}https://firebaseio.com`,
+    projectId: pId,
+    storageBucket: `${pId}.firebasestorage.app`,
     messagingSenderId: "1092925904966",
     appId: "1:1092925904966:web:f3e36affccc1c8324ed247"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const gameRef = ref(db, "monopoly_room_1");
-
-// زانیاری سەرەتایی خانەکان
 const initialBoard = [
     { name: "دەستپێک (GO)", price: 0, rent: 0, owner: 0, color: "#2ecc71", row: 1, col: 1 },
     { name: "سلێمانی", price: 100, rent: 25, owner: 0, color: "#e74c3c", row: 1, col: 2 },
@@ -48,8 +44,11 @@ let gameState = {
 };
 
 let myPlayerId = null;
+let db = null;
+let gameRef = null;
+let setFn = null;
 
-// دروستکردنی خانەکان لە HTML
+// دروستکردنی خانەکان یەکسەر
 const boardEl = document.getElementById("board");
 initialBoard.forEach((cell, index) => {
     const cellDiv = document.createElement("div");
@@ -79,26 +78,13 @@ function selectRole(id) {
     updateUI();
 }
 
-// ناردنی داتا بۆ Firebase
 function saveGameState() {
-    set(gameRef, gameState);
+    if (setFn && gameRef) {
+        setFn(gameRef, gameState);
+    }
+    updateUI();
 }
 
-// گوێگرتن لە گۆڕانکارییەکانی Firebase بە شێوەی ڕاستەوخۆ
-onValue(gameRef, (snapshot) => {
-    const data = snapshot.val();
-    if (data) {
-        gameState = data;
-        gameState.players.forEach(p => {
-            if (!p.properties) p.properties = [];
-        });
-        updateUI();
-    } else {
-        saveGameState();
-    }
-});
-
-// نوێکردنەوەی شاشە
 function updateUI() {
     gameState.players.forEach(p => {
         document.getElementById(`p${p.id}-money`).innerText = p.money;
@@ -208,7 +194,6 @@ document.getElementById("roll-btn").addEventListener("click", () => {
     saveGameState();
 });
 
-// دوگمەی دەستپێکردنەوەی یاری نوێ
 document.getElementById("reset-btn").addEventListener("click", () => {
     if (confirm("دڵنیایت دەتەوێت یارییەکە لە سەرەتاوە دەست پێبکەیتەوە؟")) {
         gameState = {
@@ -221,3 +206,33 @@ document.getElementById("reset-btn").addEventListener("click", () => {
         saveGameState();
     }
 });
+
+updateUI();
+
+// بەستنەوە بە Firebase
+async function connectFirebase() {
+    try {
+        const { initializeApp } = await import(fbBase + "firebase-app.js");
+        const { getDatabase, ref, set, onValue } = await import(fbBase + "firebase-database.js");
+        const app = initializeApp(firebaseConfig);
+        db = getDatabase(app);
+        gameRef = ref(db, "monopoly_room_1");
+        setFn = set;
+
+        onValue(gameRef, (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                gameState = data;
+                gameState.players.forEach(p => {
+                    if (!p.properties) p.properties = [];
+                });
+                updateUI();
+            } else {
+                saveGameState();
+            }
+        });
+    } catch (err) {
+        console.error("Firebase error:", err);
+    }
+}
+connectFirebase();
