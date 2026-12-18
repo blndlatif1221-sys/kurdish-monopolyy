@@ -54,7 +54,7 @@ initialBoard.forEach((c, i) => {
     boardEl.appendChild(d);
 });
 
-try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_pro_v22"); ref.on("value", s => { if (s.val() && !moving) { gs = s.val(); ui(); checkBotTurn(); } else if (!s.val()) { save(); } }); } } catch (e) {}
+try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_pro_v25"); ref.on("value", s => { if (s.val() && !moving) { gs = s.val(); ui(); checkBotTurn(); } else if (!s.val()) { save(); } }); } } catch (e) {}
 
 function pick(id) {
     myId = id; beep(520, 0.15);
@@ -96,10 +96,10 @@ function buildRentTable(c) {
 }
 
 function showCityInfo(i) {
-    const c = gs.board.at(i); if (c.price <= 0) return;
+    const c = gs.board[i]; if (c.price <= 0) return;
     tIdx = i;
     const hCost = getHouseCost(c);
-    const cur = gs.players.at(gs.turn);
+    const cur = gs.players[gs.turn];
     const isMyOwn = (myId && c.owner === myId && cur.id === myId && !moving);
 
     if (isMyOwn && c.houses < 4) {
