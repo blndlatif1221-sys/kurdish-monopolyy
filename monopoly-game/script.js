@@ -64,13 +64,13 @@ function playTone(freq, dur) {
     } catch (e) {}
 }
 
-document.getElementById("sound-btn").onclick = () => {
+document.getElementById("sound-btn").onclick = function() {
     soundOn = !soundOn;
-    document.getElementById("sound-btn").innerText = soundOn ? "🔊 دەنگ" : "🔇 بێدەنگ";
+    this.innerText = soundOn ? "🔊 دەنگ" : "🔇 بێدەنگ";
 };
 
 const boardEl = document.getElementById("board");
-initialBoard.forEach((c, i) => {
+initialBoard.forEach(function(c, i) {
     const d = document.createElement("div");
     d.className = "cell";
     d.style.gridRow = c.row;
@@ -82,18 +82,20 @@ initialBoard.forEach((c, i) => {
 try {
     if (typeof firebase !== "undefined") {
         firebase.initializeApp(firebaseConfig);
-        gameRef = firebase.database().ref("monopoly_pro_v5");
-        gameRef.on("value", (s) => {
+        gameRef = firebase.database().ref("monopoly_pro_v6");
+        gameRef.on("value", function(s) {
             if (s.val()) {
                 gameState = s.val();
                 updateUI();
-            } else { save(); }
+            } else {
+                save();
+            }
         });
     }
 } catch (e) {}
 
-document.getElementById("select-p1").onclick = () => pickRole(1);
-document.getElementById("select-p2").onclick = () => pickRole(2);
+document.getElementById("select-p1").onclick = function() { pickRole(1); };
+document.getElementById("select-p2").onclick = function() { pickRole(2); };
 
 function pickRole(id) {
     myId = id;
@@ -111,11 +113,11 @@ function save() {
 }
 
 function updateUI() {
-    gameState.players.forEach(p => {
+    gameState.players.forEach(function(p) {
         document.getElementById(`p${p.id}-money`).innerText = p.money;
         document.getElementById(`p${p.id}-props`).innerText = p.props || "هیچ موڵکێکی نییە";
     });
-    gameState.board.forEach((c, i) => {
+    gameState.board.forEach(function(c, i) {
         const el = document.getElementById(`owner-${i}`);
         el.innerText = c.owner === 1 ? "🔴 موڵکی ١" : c.owner === 2 ? "🔵 موڵکی ٢" : "";
         el.style.background = c.owner === 1 ? "#fee2e2" : c.owner === 2 ? "#dbeafe" : "transparent";
@@ -129,8 +131,8 @@ function updateUI() {
             document.getElementById(`price-${i}`).innerText = c.owner === 0 ? `${c.price}$` : `کرێ: ${currentRent}$`;
         }
     });
-    document.querySelectorAll(".tokens").forEach(el => el.innerHTML = "");
-    gameState.players.forEach(p => {
+    document.querySelectorAll(".tokens").forEach(function(el) { el.innerHTML = ""; });
+    gameState.players.forEach(function(p) {
         const t = document.createElement("div");
         t.className = `token ${p.class}`;
         document.getElementById(`tokens-${p.pos}`).appendChild(t);
@@ -152,7 +154,7 @@ function updateUI() {
     const chatBox = document.getElementById("chat-messages");
     if (gameState.chat) {
         const lines = gameState.chat.split("|||");
-        chatBox.innerHTML = lines.map(line => `<div class="chat-msg">${line}</div>`).join("");
+        chatBox.innerHTML = lines.map(function(line) { return `<div class="chat-msg">${line}</div>`; }).join("");
         chatBox.scrollTop = chatBox.scrollHeight;
     } else {
         chatBox.innerHTML = "";
@@ -167,7 +169,7 @@ function endTurn(m) {
     save();
 }
 
-document.getElementById("roll-btn").onclick = () => {
+document.getElementById("roll-btn").onclick = function() {
     if (!myId) return alert("سەرەتا یاریزانی خۆت هەڵبژێرە!");
     let cur = gameState.players[gameState.turn];
     if (cur.id !== myId) return;
@@ -202,7 +204,7 @@ document.getElementById("roll-btn").onclick = () => {
             openModal(cell.color, `دروستکردنی خانوو لە ${cell.name}`, `تێچووی خانوو: 80$`, `کرێی نوێ دەبێت بە: ${nextRent}$`);
             return updateUI();
         } else if (cell.owner !== 0 && cell.owner !== cur.id) {
-            const own = gameState.players.find(p => p.id === cell.owner);
+            const own = gameState.players.find(function(p) { return p.id === cell.owner; });
             const totalRent = cell.rent * (cell.houses + 1);
             cur.money -= totalRent;
             own.money += totalRent;
@@ -226,4 +228,3 @@ function openModal(color, title, desc, sub) {
     document.getElementById("modal-header-color").style.background = color;
     document.getElementById("modal-title").innerText = title;
     document.getElementById("modal-desc").innerText = desc;
-    document.getElementById("modal-sub").innerText = sub;
