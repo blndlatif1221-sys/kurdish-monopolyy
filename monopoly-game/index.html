@@ -5,16 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>یاری مۆنۆپۆلی کوردی - ئۆنلاین</title>
     <link rel="stylesheet" href="style.css">
+    <script>
+        const fbVer = "8.10.1";
+        document.write('<script src="https://gstatic.com' + fbVer + '/firebase-app.js"><\/script>');
+        document.write('<script src="https://gstatic.com' + fbVer + '/firebase-database.js"><\/script>');
+    </script>
 </head>
 <body>
 
     <div class="game-container">
-        <!-- تەختەی یارییەکە -->
         <div class="board" id="board">
             <div class="center-area">
                 <h1>مۆنۆپۆلی ئۆنلاین</h1>
                 
-                <!-- هەڵبژاردنی یاریزان -->
                 <div id="role-selector" style="margin-bottom: 10px;">
                     <p style="font-size: 13px; margin: 5px 0;">تۆ کام یاریزانەی؟</p>
                     <button id="select-p1" style="background-color: #e74c3c; padding: 6px 12px; font-size: 13px;">🔴 یاریزانی ١</button>
@@ -29,7 +32,6 @@
             </div>
         </div>
 
-        <!-- پانێڵی زانیاری یاریزانەکان -->
         <div class="players-panel">
             <div class="player-card" id="p1-card">
                 <h3>🔴 یاریزانی ١</h3>
@@ -45,6 +47,6 @@
         </div>
     </div>
 
-    <script type="module" src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
