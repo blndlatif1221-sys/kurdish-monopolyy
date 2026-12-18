@@ -312,7 +312,19 @@ document.getElementById("modal-confirm-btn").onclick = () => {
             document.getElementById("action-modal").classList.add("hidden"); tIdx = null;
             end(`${cur.name} ${label} لە ${cell.name} دروست کرد! کرێ بوو بە ${newR}$`);
         }
+        } else if (act === "BUYOUT") {
+        const buyoutPrice = Math.round((cell.price + cell.houses * getHouseCost(cell)) * 1.5);
+        if (cur.money < buyoutPrice) return alert("پارەی پێویستت نییە!");
+        const oldOwner = gs.players.find(p => p.id === cell.owner);
+        beep(700, 0.25); boom();
+        cur.money -= buyoutPrice; oldOwner.money += buyoutPrice;
+        cell.owner = cur.id; showMoneyAnim(-buyoutPrice);
+        cur.props = gs.board.filter(b => b.owner === cur.id).map(b => b.name).join(" • ");
+        oldOwner.props = gs.board.filter(b => b.owner === oldOwner.id).map(b => b.name).join(" • ");
+        document.getElementById("action-modal").classList.add("hidden"); tIdx = null;
+        end(`🤝 ${cur.name} شاری ${cell.name}ی لە ${oldOwner.name} کڕییەوە بە ${buyoutPrice}$!`);
     }
+
 };
 
 document.getElementById("modal-cancel-btn").onclick = () => {
