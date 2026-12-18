@@ -39,27 +39,17 @@ const initialPlayers = [
 let gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "بەخێربێن! ناوت بنووسە و یاریزانی خۆت هەڵبژێرە.", chat: "", emo: "" };
 let myId = null, act = null, tIdx = null, snd = true, ref = null, lastEmo = "", dbl = false;
 
-function beep(f, d) {
-    if (!snd) return;
-    try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.1, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d); } catch (e) {}
-}
-
-function boom() {
-    const b = document.getElementById("confetti-box"), cols = ["#fbbf24", "#ef4444", "#3b82f6", "#10b981"];
-    for (let i = 0; i < 25; i++) { const p = document.createElement("div"); p.className = "confetti-piece"; p.style.left = Math.random() * 100 + "vw"; p.style.background = cols[i % 4]; b.appendChild(p); setTimeout(() => p.remove(), 2500); }
-}
-
+function beep(f, d) { if (!snd) return; try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.1, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d); } catch (e) {} }
+function boom() { const b = document.getElementById("confetti-box"), cols = ["#fbbf24", "#ef4444", "#3b82f6", "#10b981"]; for (let i = 0; i < 25; i++) { const p = document.createElement("div"); p.className = "confetti-piece"; p.style.left = Math.random() * 100 + "vw"; p.style.background = cols[i % 4]; b.appendChild(p); setTimeout(() => p.remove(), 2500); } }
 document.getElementById("sound-btn").onclick = function() { snd = !snd; this.innerText = snd ? "🔊 دەنگ" : "🔇 بێدەنگ"; };
 
 const boardEl = document.getElementById("board");
 initialBoard.forEach((c, i) => {
-    const d = document.createElement("div"); d.className = "cell"; d.style.gridRow = c.row; d.style.gridColumn = c.col;
-    d.style.backgroundImage = `url('${c.img}')`;
+    const d = document.createElement("div"); d.className = "cell"; d.style.gridRow = c.row; d.style.gridColumn = c.col; d.style.backgroundImage = `url('${c.img}')`;
     d.innerHTML = `<div class="color-bar" id="h-${i}" style="background:${c.color}"></div><div id="o-${i}" class="owner-flag"></div><div class="cell-name">${c.name}</div>${c.price > 0 ? `<div class="cell-price" id="pr-${i}">${c.price}$</div>` : `<div></div>`}<div class="tokens" id="t-${i}"></div>`;
     boardEl.appendChild(d);
 });
-
-try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_img_v11"); ref.on("value", s => { if (s.val()) { gs = s.val(); ui(); } else { save(); } }); } } catch (e) {}
+try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_img_v12"); ref.on("value", s => { if (s.val()) { gs = s.val(); ui(); } else { save(); } }); } } catch (e) {}
 
 function pick(id) {
     myId = id; beep(520, 0.15);
@@ -71,7 +61,6 @@ function pick(id) {
 }
 document.getElementById("select-p1").onclick = () => pick(1);
 document.getElementById("select-p2").onclick = () => pick(2);
-
 function save() { if (ref) ref.set(gs); ui(); }
 
 function ui() {
@@ -80,8 +69,7 @@ function ui() {
     gs.board.forEach((c, i) => {
         const el = document.getElementById(`o-${i}`);
         el.innerText = c.owner === 1 ? `${p1.icon} ${p1.name}` : c.owner === 2 ? `${p2.icon} ${p2.name}` : "";
-        el.style.background = c.owner === 1 ? "#ef4444" : c.owner === 2 ? "#3b82f6" : "transparent";
-        el.style.color = "#fff";
+        el.style.background = c.owner === 1 ? "#ef4444" : c.owner === 2 ? "#3b82f6" : "transparent"; el.style.color = "#fff";
         document.getElementById(`h-${i}`).innerText = c.houses === 1 ? "🏠" : c.houses === 2 ? "🏠🏠" : c.houses >= 3 ? "🏨" : "";
         if (c.price > 0) document.getElementById(`pr-${i}`).innerText = c.owner === 0 ? `${c.price}$` : `کرێ: ${c.rent * (c.houses + 1)}$`;
     });
@@ -107,8 +95,7 @@ function end(m) {
 
 document.getElementById("roll-btn").onclick = () => {
     if (!myId) return alert("سەرەتا یاریزانی خۆت هەڵبژێرە!");
-    let cur = gs.players.find(x => x.id === gs.turn + 1);
-    if (cur.id !== myId) return;
+    let cur = gs.players.find(x => x.id === gs.turn + 1); if (cur.id !== myId) return;
     beep(380, 0.12);
     ["dice-1", "dice-2"].forEach(id => { const el = document.getElementById(id); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); });
     const n1 = Math.floor(Math.random() * 6) + 1, n2 = Math.floor(Math.random() * 6) + 1, f = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
@@ -120,3 +107,22 @@ document.getElementById("roll-btn").onclick = () => {
     if (cell.price > 0) {
         if (cell.owner === 0 && cur.money >= cell.price) { act = "BUY"; tIdx = cur.pos; modal(cell.img, cell.color, cell.name, `نرخی کڕین: ${cell.price}$`, `کرێی سەرەتایی: ${cell.rent}$`); return ui(); }
         if (cell.owner === cur.id && cell.houses < 3 && cur.money >= 80) { act = "HOUSE"; tIdx = cur.pos; modal(cell.img, cell.color, `خانوو لە ${cell.name}`, `تێچوو: 80$`, `کرێی نوێ: ${cell.rent * (cell.houses + 2)}$`); return ui(); }
+        if (cell.owner !== 0 && cell.owner !== cur.id) { const own = gs.players.find(p => p.id === cell.owner), r = cell.rent * (cell.houses + 1); cur.money -= r; own.money += r; beep(200, 0.3); m += `کرێی ${r}$ی دا بە ${own.name}! `; }
+    } else if (cell.name.includes("بەخت")) { const l = Math.random() > 0.5 ? 150 : -75; cur.money += l; beep(l > 0 ? 700 : 180, 0.25); if (l > 0) boom(); m += l > 0 ? "بەخت: +150$ 🎉 " : "بەخت: -75$ 💸 "; }
+    else if (cell.name.includes("زیندان")) { cur.money -= 50; beep(180, 0.3); m += "زیندان: -50$ ⛓️ "; }
+    end(m);
+};
+
+function modal(img, c, t, d, s) { document.getElementById("modal-img-box").style.backgroundImage = `url('${img}')`; document.getElementById("modal-header-color").style.background = c; document.getElementById("modal-title").innerText = t; document.getElementById("modal-desc").innerText = d; document.getElementById("modal-sub").innerText = s; document.getElementById("action-modal").classList.remove("hidden"); }
+document.getElementById("modal-confirm-btn").onclick = () => {
+    if (tIdx === null) return;
+    let cur = gs.players.find(x => x.id === gs.turn + 1), cell = gs.board.at(tIdx); beep(650, 0.2); boom();
+    if (act === "BUY") { cur.money -= cell.price; cell.owner = cur.id; cur.props = cur.props ? cur.props + " • " + cell.name : cell.name; document.getElementById("action-modal").classList.add("hidden"); tIdx = null; end(`${cur.name} شاری ${cell.name}ی کڕی! 🏠`); }
+    else { cur.money -= 80; cell.houses = (cell.houses || 0) + 1; document.getElementById("action-modal").classList.add("hidden"); tIdx = null; end(`${cur.name} خانووی لە ${cell.name} دروست کرد! 🏗️`); }
+};
+document.getElementById("modal-cancel-btn").onclick = () => { document.getElementById("action-modal").classList.add("hidden"); let cur = gs.players.find(x => x.id === gs.turn + 1); tIdx = null; end(`${cur.name} نۆرەکەی تەواو کرد.`); };
+document.querySelectorAll(".emoji-btn").forEach(b => b.onclick = function() { gs.emo = this.getAttribute("data-emo") + "_" + Date.now(); beep(600, 0.1); save(); });
+function sendChat() { const inp = document.getElementById("chat-input"), txt = inp.value.trim(); if (!txt) return; const p = myId ? gs.players.find(x => x.id === myId) : { icon: "👀", name: "بینەر" }; let l = gs.chat ? gs.chat.split("|||") : new Array(); l.push(`<strong>${p.icon} ${p.name}:</strong> ${txt}`); if (l.length > 15) l.shift(); gs.chat = l.join("|||"); inp.value = ""; save(); }
+document.getElementById("send-chat-btn").onclick = sendChat; document.getElementById("chat-input").onkeypress = e => { if (e.key === "Enter") sendChat(); };
+document.getElementById("reset-btn").onclick = () => { if (confirm("دەستپێکردنەوەی یاری نوێ؟")) { gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "یاری نوێ دەستی پێکرد!", chat: "", emo: "" }; save(); } };
+ui();
