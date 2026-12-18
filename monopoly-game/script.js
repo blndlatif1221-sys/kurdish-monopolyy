@@ -1,15 +1,16 @@
-// زانیاری پڕۆژەی Firebaseـەکەی تۆ
+const pId = "kurdish-monopoly-5a51e";
+const dbUrl = ["https:/", pId + "https://firebaseio.com"].join("/");
+
 const firebaseConfig = {
     apiKey: "AIzaSyC5CH3c3rxh25SClbwGuWJ46JTFgrH3zqc",
-    authDomain: "https://firebaseapp.com",
-    databaseURL: "https://firebaseio.com",
-    projectId: "kurdish-monopoly-5a51e",
-    storageBucket: "kurdish-monopoly-5a51e.firebasestorage.app",
+    authDomain: pId + ".firebaseapp.com",
+    databaseURL: dbUrl,
+    projectId: pId,
+    storageBucket: pId + ".firebasestorage.app",
     messagingSenderId: "1092925904966",
     appId: "1:1092925904966:web:f3e36affccc1c8324ed247"
 };
 
-// کارپێکردنی فایەربەیس
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const gameRef = db.ref("monopoly_room_1");
