@@ -80,6 +80,19 @@ document.getElementById("add-bot-btn").onclick = () => {
     if (!slot) return alert("هەموو یاریزانەکان پڕ بوونەتەوە!");
     slot.name = "ڕۆبۆت 🤖"; slot.active = true; slot.bot = true; beep(600, 0.15); save(); checkBotTurn();
 };
+let mode2P = false;
+document.getElementById("mode-2p-btn").onclick = function() {
+    mode2P = !mode2P;
+    this.innerText = mode2P ? "👥 ٤ نەفەری" : "👥 ٢ نەفەری";
+    [3, 4].forEach(id => {
+        document.getElementById(`p${id}-card`).classList.toggle("hidden", mode2P);
+        document.getElementById(`select-p${id}`).classList.toggle("hidden", mode2P);
+        const p = gs.players.find(x => x.id === id);
+        if (mode2P && p) { p.active = false; p.bot = false; }
+    });
+    if (mode2P && gs.turn >= 2) gs.turn = 0;
+    save();
+};
 
 function save() { if (ref) ref.set(gs); ui(); }
 function getHouseCost(c) { return Math.round(c.price * 0.6); }
@@ -171,6 +184,7 @@ function ui() {
 }
 
 function nextTurnIdx() {
+        if (mode2P) return (gs.turn + 1) % 2;
     const activePlayers = gs.players.filter(p => p.active);
     if (activePlayers.length <= 1) return (gs.turn + 1) % 2;
     let next = (gs.turn + 1) % 4;
