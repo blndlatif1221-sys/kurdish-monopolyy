@@ -15,26 +15,9 @@
     <div id="reaction-popup" class="reaction-popup hidden">🔥</div>
     <div id="confetti-box" class="confetti-box"></div>
 
-    <!-- شاشەی چوونەژوورەوە و ژووری تایبەت -->
-    <div id="lobby-overlay" class="modal-overlay">
-        <div class="lobby-card">
-            <h1>👑 مۆنۆپۆلی کوردستان</h1>
-            <p class="lobby-sub">ژوورێک دروست بکە یان کۆدی ژووری هاوڕێکەت بنووسە</p>
-            <input type="text" id="lobby-name" class="lobby-input" placeholder="ناوی خۆت بنووسە...">
-            <div class="room-row">
-                <input type="text" id="room-code-input" class="lobby-input" placeholder="کۆدی ژوور (بۆ نموونە: 1234)" maxlength="6">
-                <button id="gen-room-btn" class="btn-secondary">🎲 کۆدی نوێ</button>
-            </div>
-            <div class="lobby-btns">
-                <button id="join-p1-btn" class="btn-p1">👑 چوونەژوور وەک یاریزانی ١</button>
-                <button id="join-p2-btn" class="btn-p2">💎 چوونەژوور وەک یاریزانی ٢</button>
-            </div>
-        </div>
-    </div>
-
     <div class="main-wrapper">
         <header class="top-bar">
-            <h1>👑 مۆنۆپۆلی کوردستان <span class="vip-tag" id="room-badge">ژوور: ----</span></h1>
+            <h1>👑 مۆنۆپۆلی کوردستان <span class="vip-tag">ULTRA</span></h1>
             <div class="top-actions">
                 <button id="sound-btn" class="btn-secondary">🔊 دەنگ</button>
                 <button id="reset-btn" class="btn-secondary">🔄 یاری نوێ</button>
@@ -63,7 +46,7 @@
 
                 <div class="chat-box">
                     <div class="chat-header">
-                        <span>💬 چاتی ژوور</span>
+                        <span>💬 چاتی ڕاستەوخۆ</span>
                         <div class="quick-emojis">
                             <button class="emoji-btn" data-emo="😂">😂</button>
                             <button class="emoji-btn" data-emo="🔥">🔥</button>
@@ -81,7 +64,16 @@
 
             <div class="board" id="board">
                 <div class="center-hub">
-                    <div id="my-role-badge" class="my-role">تۆ: بینەر</div>
+                    <div id="role-selector" class="role-box">
+                        <input type="text" id="player-name-input" class="name-input" placeholder="ناوی خۆت بنووسە">
+                        <div class="role-buttons">
+                            <button id="select-p1" class="btn-p1">👑 یاریزانی ١</button>
+                            <button id="select-p2" class="btn-p2">💎 یاریزانی ٢</button>
+                        </div>
+                    </div>
+
+                    <div id="my-role-badge" class="my-role hidden"></div>
+
                     <div class="turn-indicator">
                         نۆرەی: <strong id="current-player" style="color: #ff6b6b;">یاریزانی ١</strong>
                     </div>
@@ -90,7 +82,7 @@
                         <div class="dice" id="dice-2">🎲</div>
                     </div>
                     <button id="roll-btn" class="btn-roll">🎲 دوو زار هەڵبدە</button>
-                    <div class="status-banner" id="message">بەخێربێن بۆ یارییەکە!</div>
+                    <div class="status-banner" id="message">بەخێربێن! ناوت بنووسە و یاریزانی خۆت هەڵبژێرە.</div>
                 </div>
             </div>
         </div>
