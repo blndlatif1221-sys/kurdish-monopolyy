@@ -32,10 +32,10 @@ const initialBoard = [
 ];
 
 const initialPlayers = [
-    { id: 1, name: "یاریزانی ١", icon: "👑", pos: 0, money: 1500, color: "#ff6b6b", class: "p1-token", props: "", active: false },
-    { id: 2, name: "یاریزانی ٢", icon: "💎", pos: 0, money: 1500, color: "#60a5fa", class: "p2-token", props: "", active: false },
-    { id: 3, name: "یاریزانی ٣", icon: "🚀", pos: 0, money: 1500, color: "#34d399", class: "p3-token", props: "", active: false },
-    { id: 4, name: "یاریزانی ٤", icon: "🔥", pos: 0, money: 1500, color: "#c084fc", class: "p4-token", props: "", active: false }
+    { id: 1, name: "یاریزانی ١", icon: "👑", pos: 0, money: 1500, color: "#ff6b6b", class: "p1-token", props: "", active: false, bot: false },
+    { id: 2, name: "یاریزانی ٢", icon: "💎", pos: 0, money: 1500, color: "#60a5fa", class: "p2-token", props: "", active: false, bot: false },
+    { id: 3, name: "یاریزانی ٣", icon: "🚀", pos: 0, money: 1500, color: "#34d399", class: "p3-token", props: "", active: false, bot: false },
+    { id: 4, name: "یاریزانی ٤", icon: "🔥", pos: 0, money: 1500, color: "#c084fc", class: "p4-token", props: "", active: false, bot: false }
 ];
 
 let gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "بەخێربێن! ناوت بنووسە و یاریزانی خۆت هەڵبژێرە.", chat: "", emo: "" };
@@ -53,16 +53,23 @@ initialBoard.forEach((c, i) => {
     d.onclick = () => showCityInfo(i);
     boardEl.appendChild(d);
 });
-try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_3d_v18"); ref.on("value", s => { if (s.val() && !moving) { gs = s.val(); ui(); } else if (!s.val()) { save(); } }); } } catch (e) {}
+try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_pro_v20"); ref.on("value", s => { if (s.val() && !moving) { gs = s.val(); ui(); checkBotTurn(); } else if (!s.val()) { save(); } }); } } catch (e) {}
 
 function pick(id) {
     myId = id; beep(520, 0.15);
     const me = gs.players.find(x => x.id === id), n = document.getElementById("player-name-input").value.trim();
-    if (n) me.name = n; me.active = true;
+    if (n) me.name = n; me.active = true; me.bot = false;
     document.getElementById("role-selector").classList.add("hidden");
     const b = document.getElementById("my-role-badge"); b.classList.remove("hidden"); b.innerText = `تۆ: ${me.icon} ${me.name}`; save();
 }
 [1, 2, 3, 4].forEach(id => { document.getElementById(`select-p${id}`).onclick = () => pick(id); });
+
+document.getElementById("add-bot-btn").onclick = () => {
+    const slot = gs.players.find(p => !p.active && p.id !== myId);
+    if (!slot) return alert("هەموو یاریزانەکان پڕ بوونەتەوە!");
+    slot.name = "ڕۆبۆت 🤖"; slot.active = true; slot.bot = true; beep(600, 0.15); save(); checkBotTurn();
+};
+
 function save() { if (ref) ref.set(gs); ui(); }
 
 function showCityInfo(i) {
@@ -91,7 +98,7 @@ function ui() {
     const cur = gs.players.at(gs.turn), ts = document.getElementById("current-player");
     ts.innerText = `${cur.icon} ${cur.name}`; ts.style.color = cur.color;
     document.getElementById("dice-1").innerText = gs.d1; document.getElementById("dice-2").innerText = gs.d2; document.getElementById("message").innerText = gs.msg;
-    const btn = document.getElementById("roll-btn"); btn.disabled = moving || (myId && cur.id !== myId); btn.style.opacity = btn.disabled ? "0.5" : "1"; btn.innerText = btn.disabled ? "⏳ چاوەڕێ بە..." : "🎲 دوو زار هەڵبدە";
+    const btn = document.getElementById("roll-btn"); btn.disabled = moving || cur.bot || (myId && cur.id !== myId); btn.style.opacity = btn.disabled ? "0.5" : "1"; btn.innerText = cur.bot ? "🤖 نۆرەی ڕۆبۆتە..." : btn.disabled ? "⏳ چاوەڕێ بە..." : "🎲 دوو زار هەڵبدە";
     const cb = document.getElementById("chat-messages");
     cb.innerHTML = gs.chat ? gs.chat.split("|||").map(l => `<div class="chat-msg">${l}</div>`).join("") : ""; cb.scrollTop = cb.scrollHeight;
     if (gs.emo && gs.emo !== lastEmo) { lastEmo = gs.emo; const pop = document.getElementById("reaction-popup"); pop.innerText = gs.emo.split("_").shift(); pop.classList.remove("hidden"); setTimeout(() => pop.classList.add("hidden"), 1200); }
@@ -110,12 +117,19 @@ function end(m) {
     if (cur.money <= 0) { m = `🏆 ${cur.name} مایەپووچ بوو!`; boom(); }
     else if (dbl) { m += ` 🔥 جووتت هێنا! نۆرەیەکی تریشت هەیە!`; }
     else { gs.turn = nextTurnIdx(); }
-    dbl = false; moving = false; gs.msg = m; save();
+    dbl = false; moving = false; gs.msg = m; save(); checkBotTurn();
 }
 
-document.getElementById("roll-btn").onclick = () => {
-    if (!myId) return alert("سەرەتا یاریزانی خۆت هەڵبژێرە!");
-    let cur = gs.players.at(gs.turn); if (cur.id !== myId || moving) return;
+function checkBotTurn() {
+    const cur = gs.players.at(gs.turn);
+    if (cur && cur.bot && !moving && cur.money > 0) {
+        setTimeout(() => { if (gs.players.at(gs.turn).bot && !moving) executeRoll(true); }, 1200);
+    }
+}
+
+function executeRoll(isBot) {
+    let cur = gs.players.at(gs.turn);
+    if (!isBot && (!myId || cur.id !== myId || moving)) return;
     moving = true; beep(380, 0.12);
     ["dice-1", "dice-2"].forEach(id => { const el = document.getElementById(id); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); });
     const n1 = Math.floor(Math.random() * 6) + 1, n2 = Math.floor(Math.random() * 6) + 1, f = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
@@ -133,16 +147,23 @@ document.getElementById("roll-btn").onclick = () => {
             if (passedGo) { cur.money += 200; m += "+200$ دەستپێک! "; beep(650, 0.2); boom(); showMoneyAnim(200); }
             const cell = gs.board.at(cur.pos);
             if (cell.price > 0) {
-                if (cell.owner === 0 && cur.money >= cell.price) { act = "BUY"; tIdx = cur.pos; modal(cell.img, cell.color, cell.name, `نرخی کڕین: ${cell.price}$`, `کرێی سەرەتایی: ${cell.rent}$`); moving = false; return ui(); }
-                if (cell.owner === cur.id && cell.houses < 3 && cur.money >= 80) { act = "HOUSE"; tIdx = cur.pos; modal(cell.img, cell.color, `خانوو لە ${cell.name}`, `تێچوو: 80$`, `کرێی نوێ: ${cell.rent * (cell.houses + 2)}$`); moving = false; return ui(); }
+                if (cell.owner === 0 && cur.money >= cell.price) {
+                    if (isBot) { cur.money -= cell.price; cell.owner = cur.id; cur.props = cur.props ? cur.props + " • " + cell.name : cell.name; m += `شاری ${cell.name}ی کڕی! 🤖 `; return end(m); }
+                    act = "BUY"; tIdx = cur.pos; modal(cell.img, cell.color, cell.name, `نرخی کڕین: ${cell.price}$`, `کرێی سەرەتایی: ${cell.rent}$`); moving = false; return ui();
+                }
+                if (cell.owner === cur.id && cell.houses < 3 && cur.money >= 80) {
+                    if (isBot) { cur.money -= 80; cell.houses++; m += `خانووی لە ${cell.name} دروست کرد! 🏗️ `; return end(m); }
+                    act = "HOUSE"; tIdx = cur.pos; modal(cell.img, cell.color, `خانوو لە ${cell.name}`, `تێچوو: 80$`, `کرێی نوێ: ${cell.rent * (cell.houses + 2)}$`); moving = false; return ui();
+                }
                 if (cell.owner !== 0 && cell.owner !== cur.id) { const own = gs.players.find(p => p.id === cell.owner), r = cell.rent * (cell.houses + 1); cur.money -= r; own.money += r; beep(200, 0.3); showMoneyAnim(-r); m += `کرێی ${r}$ی دا بە ${own.name}! `; }
             } else if (cell.name.includes("بەخت")) { const l = Math.random() > 0.5 ? 150 : -75; cur.money += l; beep(l > 0 ? 700 : 180, 0.25); showMoneyAnim(l); if (l > 0) boom(); m += l > 0 ? "بەخت: +150$ 🎉 " : "بەخت: -75$ 💸 "; }
             else if (cell.name.includes("زیندان")) { cur.money -= 50; beep(180, 0.3); showMoneyAnim(-50); m += "زیندان: -50$ ⛓️ "; }
             end(m);
         }
-    }, 220);
-};
+    }, 200);
+}
 
+document.getElementById("roll-btn").onclick = () => { if (!myId) return alert("سەرەتا یاریزانی خۆت هەڵبژێرە!"); executeRoll(false); };
 function modal(img, c, t, d, s) { document.getElementById("modal-confirm-btn").classList.remove("hidden"); document.getElementById("modal-cancel-btn").innerText = "❌ نەخێر"; document.getElementById("modal-img-box").style.backgroundImage = `url('${img}')`; document.getElementById("modal-header-color").style.background = c; document.getElementById("modal-title").innerText = t; document.getElementById("modal-desc").innerText = d; document.getElementById("modal-sub").innerText = s; document.getElementById("action-modal").classList.remove("hidden"); }
 document.getElementById("modal-confirm-btn").onclick = () => {
     if (tIdx === null) return;
@@ -154,5 +175,3 @@ document.getElementById("modal-cancel-btn").onclick = () => { document.getElemen
 document.querySelectorAll(".emoji-btn").forEach(b => b.onclick = function() { gs.emo = this.getAttribute("data-emo") + "_" + Date.now(); beep(600, 0.1); save(); });
 function sendChat() { const inp = document.getElementById("chat-input"), txt = inp.value.trim(); if (!txt) return; const p = myId ? gs.players.find(x => x.id === myId) : { icon: "👀", name: "بینەر" }; let l = gs.chat ? gs.chat.split("|||") : new Array(); l.push(`<strong>${p.icon} ${p.name}:</strong> ${txt}`); if (l.length > 15) l.shift(); gs.chat = l.join("|||"); inp.value = ""; save(); }
 document.getElementById("send-chat-btn").onclick = sendChat; document.getElementById("chat-input").onkeypress = e => { if (e.key === "Enter") sendChat(); };
-document.getElementById("reset-btn").onclick = () => { if (confirm("دەستپێکردنەوەی یاری نوێ؟")) { gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "یاری نوێ دەستی پێکرد!", chat: "", emo: "" }; save(); } };
-ui();
