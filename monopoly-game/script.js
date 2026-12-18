@@ -30,13 +30,13 @@ const initialBoard = [
     { name: "ڕانیە", price: 250, rent: 90, owner: 0, houses: 0, color: "#f97316", row: 3, col: 1, img: imgBase + "1501785888041-af3ef285b470" + q },
     { name: "قەڵادزێ", price: 270, rent: 100, owner: 0, houses: 0, color: "#f97316", row: 2, col: 1, img: imgBase + "1441974231531-c6227db76b6e" + q }
 ];
-
 const initialPlayers = [
     { id: 1, name: "یاریزانی ١", icon: "👑", pos: 0, money: 1500, color: "#ff6b6b", class: "p1-token", props: "", active: false, bot: false },
     { id: 2, name: "یاریزانی ٢", icon: "💎", pos: 0, money: 1500, color: "#60a5fa", class: "p2-token", props: "", active: false, bot: false },
     { id: 3, name: "یاریزانی ٣", icon: "🚀", pos: 0, money: 1500, color: "#34d399", class: "p3-token", props: "", active: false, bot: false },
     { id: 4, name: "یاریزانی ٤", icon: "🔥", pos: 0, money: 1500, color: "#c084fc", class: "p4-token", props: "", active: false, bot: false }
 ];
+
 let gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "بەخێربێن! ناوت بنووسە و یاریزانی خۆت هەڵبژێرە.", chat: "", emo: "" };
 let myId = null, act = null, tIdx = null, snd = true, ref = null, lastEmo = "", dbl = false, moving = false;
 
@@ -53,7 +53,7 @@ initialBoard.forEach((c, i) => {
     boardEl.appendChild(d);
 });
 
-try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_pro_v27"); ref.on("value", s => { if (s.val() && !moving) { gs = s.val(); ui(); checkBotTurn(); } else if (!s.val()) { save(); } }); } } catch (e) {}
+try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_pro_v28"); ref.on("value", s => { if (s.val() && !moving) { gs = s.val(); ui(); checkBotTurn(); } else if (!s.val()) { save(); } }); } } catch (e) {}
 
 function pick(id) {
     myId = id; beep(520, 0.15);
@@ -66,7 +66,6 @@ document.getElementById("select-p1").onclick = () => pick(1);
 document.getElementById("select-p2").onclick = () => pick(2);
 document.getElementById("select-p3").onclick = () => pick(3);
 document.getElementById("select-p4").onclick = () => pick(4);
-
 document.getElementById("add-bot-btn").onclick = () => {
     const slot = gs.players.find(p => !p.active && p.id !== myId);
     if (!slot) return alert("هەموو یاریزانەکان پڕ بوونەتەوە!");
@@ -93,6 +92,7 @@ function buildRentTable(c) {
     });
     document.getElementById("rent-table").innerHTML = html;
 }
+
 function showCityInfo(i) {
     const c = gs.board[i]; if (c.price <= 0) return;
     tIdx = i;
@@ -137,7 +137,6 @@ function ui() {
     cb.innerHTML = gs.chat ? gs.chat.split("|||").map(l => `<div class="chat-msg">${l}</div>`).join("") : ""; cb.scrollTop = cb.scrollHeight;
     if (gs.emo && gs.emo !== lastEmo) { lastEmo = gs.emo; const pop = document.getElementById("reaction-popup"); pop.innerText = gs.emo.split("_")[0]; pop.classList.remove("hidden"); setTimeout(() => pop.classList.add("hidden"), 1200); }
 }
-
 function nextTurnIdx() {
     const activePlayers = gs.players.filter(p => p.active);
     if (activePlayers.length <= 1) return (gs.turn + 1) % 2;
@@ -251,3 +250,8 @@ document.getElementById("modal-cancel-btn").onclick = () => {
     let cur = gs.players[gs.turn]; tIdx = null; end(`${cur.name} نۆرەکەی تەواو کرد.`);
 };
 
+document.querySelectorAll(".emoji-btn").forEach(b => b.onclick = function() { gs.emo = this.getAttribute("data-emo") + "_" + Date.now(); beep(600, 0.1); save(); });
+function sendChat() { const inp = document.getElementById("chat-input"), txt = inp.value.trim(); if (!txt) return; const p = myId ? gs.players.find(x => x.id === myId) : { icon: "👀", name: "بینەر" }; let l = gs.chat ? gs.chat.split("|||") : new Array(); l.push(`<strong>${p.icon} ${p.name}:</strong> ${txt}`); if (l.length > 15) l.shift(); gs.chat = l.join("|||"); inp.value = ""; save(); }
+document.getElementById("send-chat-btn").onclick = sendChat; document.getElementById("chat-input").onkeypress = e => { if (e.key === "Enter") sendChat(); };
+document.getElementById("reset-btn").onclick = () => { if (confirm("دەستپێکردنەوەی یاری نوێ؟")) { gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "یاری نوێ دەستی پێکرد!", chat: "", emo: "" }; save(); } };
+ui();
