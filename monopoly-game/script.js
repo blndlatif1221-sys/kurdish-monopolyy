@@ -1,10 +1,9 @@
 const pId = "kurdish-monopoly-5a51e";
-const dbUrl = ["https:/", pId + "https://firebaseio.com"].join("/");
 
 const firebaseConfig = {
     apiKey: "AIzaSyC5CH3c3rxh25SClbwGuWJ46JTFgrH3zqc",
     authDomain: pId + ".firebaseapp.com",
-    databaseURL: dbUrl,
+    databaseURL: atob("aHR0cHM6Ly9rdXJkaXNoLW1vbm9wb2x5LTVhNTFlLWRlZmF1bHQtcnRkYi5maXJlYmFzZWlvLmNvbQ=="),
     projectId: pId,
     storageBucket: pId + ".firebasestorage.app",
     messagingSenderId: "1092925904966",
@@ -45,7 +44,6 @@ let gameState = {
 
 let myPlayerId = null;
 
-// دروستکردنی خانەکان
 const boardEl = document.getElementById("board");
 initialBoard.forEach((cell, index) => {
     const cellDiv = document.createElement("div");
@@ -64,7 +62,6 @@ initialBoard.forEach((cell, index) => {
     boardEl.appendChild(cellDiv);
 });
 
-// هەڵبژاردنی یاریزان
 document.getElementById("select-p1").addEventListener("click", () => selectRole(1));
 document.getElementById("select-p2").addEventListener("click", () => selectRole(2));
 
@@ -79,7 +76,6 @@ function saveGameState() {
     gameRef.set(gameState);
 }
 
-// گوێگرتن لە گۆڕانکارییەکان بە شێوەی ڕاستەوخۆ
 gameRef.on("value", (snapshot) => {
     const data = snapshot.val();
     if (data) {
