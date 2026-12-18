@@ -255,7 +255,18 @@ function executeRoll(isBot) {
                     modal(cell, `تێچووی دروستکردن: ${hCost}$`, `بە دروستکردنی ${bName} کرێکەی دەبێتە ${nextRent}$`, `🏗️ دروستکردن (${hCost}$)`, "❌ نەخێر");
                     moving = false; return ui();
                 }
-                if (cell.owner !== 0 && cell.owner !== cur.id) { const own = gs.players.find(p => p.id === cell.owner), r = getRentAmount(cell); cur.money -= r; own.money += r; beep(200, 0.3); showMoneyAnim(-r); m += `کرێی ${r}$ی دا بە ${own.name}! `; }
+                              if (cell.owner !== 0 && cell.owner !== cur.id) {
+                    const own = gs.players.find(p => p.id === cell.owner), r = getRentAmount(cell);
+                    cur.money -= r; own.money += r; beep(200, 0.3); showMoneyAnim(-r);
+                    m += `کرێی ${r}$ی دا بە ${own.name}! `;
+                    const buyoutPrice = Math.round((cell.price + cell.houses * getHouseCost(cell)) * 1.5);
+                    if (!isBot && cur.money >= buyoutPrice) {
+                        act = "BUYOUT"; tIdx = cur.pos; gs.msg = m;
+                        modal(cell, `کرێی ${r}$ت دا بە ${own.name}`, `دەتەوێت ئەم شارە لە ${own.name} بکڕیتەوە بە ${buyoutPrice}$؟`, `🤝 کڕینەوە (${buyoutPrice}$)`, "❌ نەخێر");
+                        moving = false; return ui();
+                    }
+                }
+
             } else if (cell.name.includes("بەخت")) { return applyChance(cur, isBot); }
             else if (cell.name.includes("زیندان")) { cur.money -= 50; beep(180, 0.3); showMoneyAnim(-50); m += "زیندان: -50$ ⛓️ "; }
             end(m);
