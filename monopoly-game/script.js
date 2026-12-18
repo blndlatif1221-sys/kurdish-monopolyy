@@ -62,7 +62,7 @@ function launchConfetti() {
         p.style.background = colors[Math.floor(Math.random() * colors.length)];
         p.style.animationDuration = (Math.random() * 1.5 + 1.5) + "s";
         box.appendChild(p);
-        setTimeout(() => p.remove(), 3000);
+        setTimeout(function() { p.remove(); }, 3000);
     }
 }
 
@@ -82,7 +82,7 @@ initialBoard.forEach(function(c, i) {
 try {
     if (typeof firebase !== "undefined") {
         firebase.initializeApp(firebaseConfig);
-        gameRef = firebase.database().ref("monopoly_vip_v9");
+        gameRef = firebase.database().ref("monopoly_vip_v10");
         gameRef.on("value", function(s) {
             if (s.val()) { gameState = s.val(); updateUI(); } else { save(); }
         });
@@ -151,7 +151,7 @@ function updateUI() {
         const pop = document.getElementById("reaction-popup");
         pop.innerText = gameState.emo.split("_")[0];
         pop.classList.remove("hidden");
-        setTimeout(() => pop.classList.add("hidden"), 1200);
+        setTimeout(function() { pop.classList.add("hidden"); }, 1200);
     }
 }
 
@@ -173,7 +173,7 @@ document.getElementById("roll-btn").onclick = function() {
     let cur = gameState.players[gameState.turn];
     if (cur.id !== myId) return;
     playTone(380, 0.12);
-    ["dice-1", "dice-2"].forEach(id => {
+    ["dice-1", "dice-2"].forEach(function(id) {
         const el = document.getElementById(id);
         el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
     });
@@ -191,4 +191,3 @@ document.getElementById("roll-btn").onclick = function() {
     if (cell.price > 0) {
         if (cell.owner === 0 && cur.money >= cell.price) {
             modalAction = "BUY"; targetIdx = cur.pos;
-            openModal(cell.color, cell.name, `نرخی کڕین: ${cell.price}$`, `کرێی سەرەتایی: ${cell.rent}$`);
