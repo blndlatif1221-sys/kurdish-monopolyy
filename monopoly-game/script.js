@@ -29,17 +29,17 @@ const initialBoard = [
 ];
 
 const initialPlayers = [
-    { id: 1, name: "یاریزانی ١", pos: 0, money: 1500, color: "#ff6b6b", class: "p1-token", props: "" },
-    { id: 2, name: "یاریزانی ٢", pos: 0, money: 1500, color: "#60a5fa", class: "p2-token", props: "" }
+    { id: 1, name: "یاریزانی ١", icon: "👑", pos: 0, money: 1500, color: "#ff6b6b", class: "p1-token", props: "" },
+    { id: 2, name: "یاریزانی ٢", icon: "💎", pos: 0, money: 1500, color: "#60a5fa", class: "p2-token", props: "" }
 ];
 
 let gameState = {
     board: JSON.parse(JSON.stringify(initialBoard)),
     players: JSON.parse(JSON.stringify(initialPlayers)),
-    turn: 0, dice: "🎲", msg: "بەخێربێن! یاریزانی خۆت هەڵبژێرە.", chat: ""
+    turn: 0, d1: "🎲", d2: "🎲", msg: "بەخێربێن! ناوت بنووسە و یاریزانی خۆت هەڵبژێرە.", chat: "", emo: ""
 };
 
-let myId = null, modalAction = null, targetIdx = null, soundOn = true, gameRef = null;
+let myId = null, modalAction = null, targetIdx = null, soundOn = true, gameRef = null, lastEmoId = "", isDouble = false;
 
 function playTone(f, d) {
     if (!soundOn) return;
@@ -50,6 +50,20 @@ function playTone(f, d) {
         g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + d);
         o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d);
     } catch (e) {}
+}
+
+function launchConfetti() {
+    const box = document.getElementById("confetti-box");
+    const colors = ["#fbbf24", "#ef4444", "#3b82f6", "#10b981", "#a855f7"];
+    for (let i = 0; i < 30; i++) {
+        const p = document.createElement("div");
+        p.className = "confetti-piece";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.animationDuration = (Math.random() * 1.5 + 1.5) + "s";
+        box.appendChild(p);
+        setTimeout(() => p.remove(), 3000);
+    }
 }
 
 document.getElementById("sound-btn").onclick = function() {
@@ -64,10 +78,11 @@ initialBoard.forEach(function(c, i) {
     d.innerHTML = `<div class="color-bar" id="houses-${i}" style="background:${c.color}"></div><div id="owner-${i}" class="owner-flag"></div><div class="cell-name">${c.name}</div>${c.price > 0 ? `<div class="cell-price" id="price-${i}">${c.price}$</div>` : `<div></div>`}<div class="tokens" id="tokens-${i}"></div>`;
     boardEl.appendChild(d);
 });
+
 try {
     if (typeof firebase !== "undefined") {
         firebase.initializeApp(firebaseConfig);
-        gameRef = firebase.database().ref("monopoly_pro_v7");
+        gameRef = firebase.database().ref("monopoly_vip_v9");
         gameRef.on("value", function(s) {
             if (s.val()) { gameState = s.val(); updateUI(); } else { save(); }
         });
@@ -79,23 +94,27 @@ document.getElementById("select-p2").onclick = function() { pickRole(2); };
 
 function pickRole(id) {
     myId = id; playTone(520, 0.15);
+    const customName = document.getElementById("player-name-input").value.trim();
+    if (customName) gameState.players[id - 1].name = customName;
     document.getElementById("role-selector").classList.add("hidden");
     const b = document.getElementById("my-role-badge");
     b.classList.remove("hidden");
-    b.innerText = id === 1 ? "تۆ: 🔴 یاریزانی ١" : "تۆ: 🔵 یاریزانی ٢";
-    updateUI();
+    b.innerText = `تۆ: ${gameState.players[id - 1].icon} ${gameState.players[id - 1].name}`;
+    save();
 }
 
 function save() { if (gameRef) gameRef.set(gameState); updateUI(); }
 
 function updateUI() {
+    const p1 = gameState.players[0], p2 = gameState.players[1];
     gameState.players.forEach(function(p) {
+        document.getElementById(`p${p.id}-name-display`).innerText = `${p.icon} ${p.name}`;
         document.getElementById(`p${p.id}-money`).innerText = p.money;
         document.getElementById(`p${p.id}-props`).innerText = p.props || "هیچ موڵکێکی نییە";
     });
     gameState.board.forEach(function(c, i) {
         const el = document.getElementById(`owner-${i}`);
-        el.innerText = c.owner === 1 ? "🔴 موڵکی ١" : c.owner === 2 ? "🔵 موڵکی ٢" : "";
+        el.innerText = c.owner === 1 ? `${p1.icon} ${p1.name}` : c.owner === 2 ? `${p2.icon} ${p2.name}` : "";
         el.style.background = c.owner === 1 ? "#fee2e2" : c.owner === 2 ? "#dbeafe" : "transparent";
         el.style.color = c.owner === 1 ? "#b91c1c" : c.owner === 2 ? "#1d4ed8" : "";
         document.getElementById(`houses-${i}`).innerText = c.houses === 1 ? "🏠" : c.houses === 2 ? "🏠🏠" : c.houses >= 3 ? "🏨" : "";
@@ -105,31 +124,48 @@ function updateUI() {
     });
     document.querySelectorAll(".tokens").forEach(function(el) { el.innerHTML = ""; });
     gameState.players.forEach(function(p) {
-        const t = document.createElement("div"); t.className = `token ${p.class}`;
+        const t = document.createElement("div"); t.className = `token ${p.class}`; t.innerText = p.icon;
         document.getElementById(`tokens-${p.pos}`).appendChild(t);
     });
     const cur = gameState.players[gameState.turn];
     const ts = document.getElementById("current-player");
-    ts.innerText = cur.name; ts.style.color = cur.color;
-    document.getElementById("dice-result").innerText = gameState.dice;
+    ts.innerText = `${cur.icon} ${cur.name}`; ts.style.color = cur.color;
+    document.getElementById("dice-1").innerText = gameState.d1;
+    document.getElementById("dice-2").innerText = gameState.d2;
     document.getElementById("message").innerText = gameState.msg;
     document.getElementById("p1-card").classList.toggle("active-turn", gameState.turn === 0);
     document.getElementById("p2-card").classList.toggle("active-turn", gameState.turn === 1);
     const btn = document.getElementById("roll-btn");
     btn.disabled = (myId && cur.id !== myId);
     btn.style.opacity = btn.disabled ? "0.5" : "1";
-    btn.innerText = btn.disabled ? "⏳ چاوەڕێی بەرامبەر بە..." : "🎲 زار هەڵبدە";
+    btn.innerText = btn.disabled ? "⏳ چاوەڕێی بەرامبەر بە..." : "🎲 دوو زار هەڵبدە";
+
     const chatBox = document.getElementById("chat-messages");
     if (gameState.chat) {
         chatBox.innerHTML = gameState.chat.split("|||").map(function(l) { return `<div class="chat-msg">${l}</div>`; }).join("");
         chatBox.scrollTop = chatBox.scrollHeight;
     } else { chatBox.innerHTML = ""; }
+
+    if (gameState.emo && gameState.emo !== lastEmoId) {
+        lastEmoId = gameState.emo;
+        const pop = document.getElementById("reaction-popup");
+        pop.innerText = gameState.emo.split("_")[0];
+        pop.classList.remove("hidden");
+        setTimeout(() => pop.classList.add("hidden"), 1200);
+    }
 }
 
 function endTurn(m) {
     const cur = gameState.players[gameState.turn];
-    if (cur.money <= 0) m = `🏆 یاری کۆتایی هات! ${cur.name} مایەپووچ بوو!`;
-    gameState.msg = m; gameState.turn = (gameState.turn + 1) % 2; save();
+    if (cur.money <= 0) {
+        m = `🏆 یاری کۆتایی هات! ${cur.name} مایەپووچ بوو!`;
+        launchConfetti();
+    } else if (isDouble) {
+        m += ` 🔥 جووتت هێنا! نۆرەیەکی تریشت هەیە!`;
+    } else {
+        gameState.turn = (gameState.turn + 1) % 2;
+    }
+    isDouble = false; gameState.msg = m; save();
 }
 
 document.getElementById("roll-btn").onclick = function() {
@@ -137,87 +173,22 @@ document.getElementById("roll-btn").onclick = function() {
     let cur = gameState.players[gameState.turn];
     if (cur.id !== myId) return;
     playTone(380, 0.12);
-    const dEl = document.getElementById("dice-result");
-    dEl.classList.remove("shake"); void dEl.offsetWidth; dEl.classList.add("shake");
-    const num = Math.floor(Math.random() * 6) + 1;
+    ["dice-1", "dice-2"].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+    });
+    const n1 = Math.floor(Math.random() * 6) + 1, n2 = Math.floor(Math.random() * 6) + 1;
     const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-    gameState.dice = `${faces[num - 1]} (${num})`;
-    let old = cur.pos; cur.pos = (cur.pos + num) % gameState.board.length;
-    let m = `${cur.name} چووە سەر ${gameState.board[cur.pos].name}. `;
-    if (cur.pos < old) { cur.money += 200; m += "+200$ دەستپێک! "; playTone(600, 0.2); }
+    gameState.d1 = faces[n1 - 1]; gameState.d2 = faces[n2 - 1];
+    isDouble = (n1 === n2);
+
+    const total = n1 + n2;
+    let old = cur.pos; cur.pos = (cur.pos + total) % gameState.board.length;
+    let m = `${cur.name} (${total})ی هێنا و چووە سەر ${gameState.board[cur.pos].name}. `;
+    if (cur.pos < old) { cur.money += 200; m += "+200$ دەستپێک! "; playTone(600, 0.2); launchConfetti(); }
+
     const cell = gameState.board[cur.pos];
     if (cell.price > 0) {
         if (cell.owner === 0 && cur.money >= cell.price) {
             modalAction = "BUY"; targetIdx = cur.pos;
             openModal(cell.color, cell.name, `نرخی کڕین: ${cell.price}$`, `کرێی سەرەتایی: ${cell.rent}$`);
-            return updateUI();
-        } else if (cell.owner === cur.id && cell.houses < 3 && cur.money >= 80) {
-            modalAction = "HOUSE"; targetIdx = cur.pos;
-            openModal(cell.color, `دروستکردنی خانوو لە ${cell.name}`, `تێچووی خانوو: 80$`, `کرێی نوێ دەبێت بە: ${cell.rent * (cell.houses + 2)}$`);
-            return updateUI();
-        } else if (cell.owner !== 0 && cell.owner !== cur.id) {
-            const own = gameState.players.find(function(p) { return p.id === cell.owner; });
-            const totalRent = cell.rent * (cell.houses + 1);
-            cur.money -= totalRent; own.money += totalRent; playTone(200, 0.3);
-            m += `کرێی ${totalRent}$ی دا بە ${own.name}! `;
-        }
-    } else if (cell.name.includes("بەخت")) {
-        const l = Math.random() > 0.5 ? 150 : -75; cur.money += l; playTone(l > 0 ? 700 : 180, 0.25);
-        m += l > 0 ? "بەخت: +150$ 🎉 " : "بەخت: -75$ 💸 ";
-    } else if (cell.name.includes("زیندان")) {
-        cur.money -= 50; playTone(180, 0.3); m += "زیندان: -50$ ⛓️ ";
-    }
-    endTurn(m);
-};
-
-function openModal(color, title, desc, sub) {
-    document.getElementById("modal-header-color").style.background = color;
-    document.getElementById("modal-title").innerText = title;
-    document.getElementById("modal-desc").innerText = desc;
-    document.getElementById("modal-sub").innerText = sub;
-    document.getElementById("action-modal").classList.remove("hidden");
-}
-
-document.getElementById("modal-confirm-btn").onclick = function() {
-    if (targetIdx === null) return;
-    let cur = gameState.players[gameState.turn], cell = gameState.board[targetIdx];
-    playTone(650, 0.2);
-    if (modalAction === "BUY") {
-        cur.money -= cell.price; cell.owner = cur.id;
-        cur.props = cur.props ? cur.props + " • " + cell.name : cell.name;
-        document.getElementById("action-modal").classList.add("hidden"); targetIdx = null;
-        endTurn(`${cur.name} شاری ${cell.name}ی کڕی! 🏠`);
-    } else if (modalAction === "HOUSE") {
-        cur.money -= 80; cell.houses = (cell.houses || 0) + 1;
-        document.getElementById("action-modal").classList.add("hidden"); targetIdx = null;
-        endTurn(`${cur.name} خانووی لە ${cell.name} دروست کرد! 🏗️`);
-    }
-};
-
-document.getElementById("modal-cancel-btn").onclick = function() {
-    document.getElementById("action-modal").classList.add("hidden");
-    let cur = gameState.players[gameState.turn]; targetIdx = null;
-    endTurn(`${cur.name} نۆرەکەی تەواو کرد.`);
-};
-
-document.getElementById("send-chat-btn").onclick = sendChat;
-document.getElementById("chat-input").onkeypress = function(e) { if (e.key === "Enter") sendChat(); };
-
-function sendChat() {
-    const inp = document.getElementById("chat-input"), txt = inp.value.trim();
-    if (!txt) return;
-    const sender = myId === 1 ? "🔴 یاریزانی ١" : myId === 2 ? "🔵 یاریزانی ٢" : "بینەر";
-    let list = gameState.chat ? gameState.chat.split("|||") : new Array();
-    list.push(`<strong>${sender}:</strong> ${txt}`);
-    if (list.length > 15) list.shift();
-    gameState.chat = list.join("|||"); inp.value = ""; save();
-}
-
-document.getElementById("reset-btn").onclick = function() {
-    if (confirm("دەستپێکردنەوەی یاری نوێ؟")) {
-        gameState = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, dice: "🎲", msg: "یاری نوێ دەستی پێکرد!", chat: "" };
-        save();
-    }
-};
-
-updateUI();
