@@ -6,9 +6,10 @@
     <title>یاری مۆنۆپۆلی کوردی - ئۆنلاین</title>
     <link rel="stylesheet" href="style.css">
     <script>
-        const fbVer = "8.10.1";
-        document.write('<script src="https://gstatic.com' + fbVer + '/firebase-app.js"><\/script>');
-        document.write('<script src="https://gstatic.com' + fbVer + '/firebase-database.js"><\/script>');
+        var u1 = ["https:/", "https://gstatic.com", "firebasejs", "8.10.1", "firebase-app.js"].join("/");
+        var u2 = ["https:/", "https://gstatic.com", "firebasejs", "8.10.1", "firebase-database.js"].join("/");
+        document.write('<script src="' + u1 + '"><\/script>');
+        document.write('<script src="' + u2 + '"><\/script>');
     </script>
 </head>
 <body>
