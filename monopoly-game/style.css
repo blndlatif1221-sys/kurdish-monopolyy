@@ -99,3 +99,13 @@ button:active { transform: scale(0.96); }
 .modal-actions { display: flex; gap: 8px; padding: 0 16px 16px 16px; }
 .btn-buy { flex: 1.4; background: #10b981; color: white; padding: 10px; font-size: 13px; }
 .btn-sell { flex: 1.2; background: #ef4444; color: white; padding: 10px; font-size: 13px; }
+.btn-skip { flex: 1; background: #475569; color: white; padding: 10px; font-size: 13px; }
+.chance-banner { background: #1e293b; padding: 14px; margin: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: bold; color: #f8fafc; line-height: 1.6; border: 1px solid #38bdf8; }
+
+@media (max-width: 680px) {
+    .board { grid-template-columns: repeat(5, 65px); grid-template-rows: repeat(5, 76px); gap: 4px; padding: 6px; }
+    .board.is-3d { transform: rotateX(10deg); } .cell-name { font-size: 10px; } .cell-price { font-size: 9px; padding: 1px 4px; }
+    .color-bar { height: 14px; font-size: 9px; } .token { width: 15px; height: 15px; font-size: 8px; } .center-hub { padding: 6px; gap: 4px; }
+    .dice { width: 34px; height: 34px; font-size: 17px; } .btn-roll { padding: 6px 10px; font-size: 11px; } .sidebar { width: 100%; }
+}
+
