@@ -1,131 +1,396 @@
+@import url('https://googleapis.com');
+
 * {
     box-sizing: border-box;
-    font-family: Tahoma, Arial, sans-serif;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    background-color: #2c3e50;
-    color: white;
+    background: radial-gradient(circle at top, #1e293b, #0f172a);
+    color: #f8fafc;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    margin: 0;
+    padding: 15px;
 }
 
-.game-container {
+.main-wrapper {
+    width: 100%;
+    max-width: 1050px;
+}
+
+.top-bar {
     display: flex;
-    gap: 30px;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 20px;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(30, 41, 59, 0.8);
+    padding: 12px 20px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
 }
 
-/* تەختەی ٤ بە ٤ (١٢ خانەی دەوروبەر) */
+.top-bar h1 {
+    font-size: 22px;
+    color: #fbbf24;
+    text-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
+}
+
+.game-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* پانێڵی یاریزانەکان */
+.players-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 270px;
+    flex-shrink: 0;
+}
+
+.player-card {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 16px;
+    border: 2px solid #334155;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.active-turn {
+    border-color: #fbbf24;
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(251, 191, 36, 0.25);
+}
+
+.p-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.p1-bg { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+.p2-bg { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid #3b82f6; }
+
+.money-tag {
+    font-size: 20px;
+    font-weight: 900;
+    color: #34d399;
+}
+
+.props-box small {
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.props-list {
+    font-size: 13px;
+    color: #e2e8f0;
+    background: #0f172a;
+    padding: 8px;
+    border-radius: 8px;
+    min-height: 36px;
+}
+
+/* تەختەی یاری ٥x٥ */
 .board {
     display: grid;
-    grid-template-columns: repeat(4, 110px);
-    grid-template-rows: repeat(4, 110px);
-    gap: 5px;
-    background-color: #1e272e;
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    grid-template-columns: repeat(5, 115px);
+    grid-template-rows: repeat(5, 115px);
+    gap: 6px;
+    background: #0f172a;
+    padding: 12px;
+    border-radius: 20px;
+    border: 3px solid #334155;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
 }
 
 .cell {
-    background-color: #ecf0f1;
-    color: #2c3e50;
-    border-radius: 5px;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 10px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    padding: 5px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: bold;
+    overflow: hidden;
     position: relative;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.15);
+    transition: transform 0.2s;
+}
+
+.cell:hover {
+    transform: scale(1.03);
+    z-index: 2;
 }
 
 .color-bar {
     width: 100%;
-    height: 18px;
-    border-radius: 3px 3px 0 0;
+    height: 20px;
 }
 
+.cell-name {
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    padding: 0 4px;
+}
+
+.cell-price {
+    font-size: 12px;
+    font-weight: bold;
+    color: #475569;
+    background: #e2e8f0;
+    padding: 1px 8px;
+    border-radius: 10px;
+}
+
+.owner-flag {
+    font-size: 10px;
+    font-weight: bold;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.tokens {
+    display: flex;
+    gap: 6px;
+    min-height: 22px;
+    padding-bottom: 4px;
+}
+
+.token {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2.5px solid white;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+    transition: all 0.3s ease;
+}
+
+.p1-token { background: linear-gradient(135deg, #ff4d4d, #b91c1c); }
+.p2-token { background: linear-gradient(135deg, #60a5fa, #1d4ed8); }
+
 /* ناوەڕاستی تەختەکە */
-.center-area {
-    grid-column: 2 / 4;
-    grid-row: 2 / 4;
-    background-color: #34495e;
-    border-radius: 8px;
+.center-hub {
+    grid-column: 2 / 5;
+    grid-row: 2 / 5;
+    background: radial-gradient(circle, #1e293b, #162032);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 15px;
+    padding: 20px;
     text-align: center;
+    gap: 10px;
 }
 
-.center-area h1 {
-    margin: 0 0 10px 0;
-    color: #f1c40f;
+.role-box p {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #cbd5e1;
 }
 
-.dice-box {
-    font-size: 40px;
-    margin: 10px 0;
+.role-buttons {
+    display: flex;
+    gap: 10px;
 }
 
-button {
-    background-color: #27ae60;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    font-size: 16px;
-    border-radius: 5px;
-    cursor: pointer;
+.my-role {
+    background: rgba(251, 191, 36, 0.15);
+    border: 1px solid #fbbf24;
+    color: #fbbf24;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
     font-weight: bold;
 }
 
-button:hover {
-    background-color: #2ecc71;
+.turn-indicator {
+    font-size: 16px;
 }
 
-/* پۆڵی یاریزانەکان */
-.tokens {
+.dice {
+    font-size: 48px;
+    background: #0f172a;
+    width: 80px;
+    height: 80px;
     display: flex;
-    gap: 5px;
-    min-height: 20px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    border: 2px solid #334155;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
 }
 
-.token {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 2px solid white;
+.shake {
+    animation: shakeAnim 0.4s ease-in-out;
 }
 
-.p1-token { background-color: red; }
-.p2-token { background-color: blue; }
-
-/* پانێڵی لای ڕاست/چەپ */
-.players-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 250px;
+@keyframes shakeAnim {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-15deg) scale(1.1); }
+    50% { transform: rotate(15deg) scale(1.1); }
+    75% { transform: rotate(-10deg) scale(1.05); }
 }
 
-.player-card {
-    background-color: #34495e;
-    padding: 15px;
+button {
+    border: none;
     border-radius: 10px;
-    border: 2px solid transparent;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
 }
 
-.active-turn {
-    border-color: #f1c40f;
-    box-shadow: 0 0 15px rgba(241, 196, 15, 0.3);
+button:active {
+    transform: scale(0.96);
+}
+
+.btn-p1 { background: #ef4444; color: white; padding: 8px 14px; }
+.btn-p2 { background: #3b82f6; color: white; padding: 8px 14px; }
+
+.btn-roll {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    padding: 12px 28px;
+    font-size: 17px;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.btn-roll:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+.btn-secondary {
+    background: #334155;
+    color: #e2e8f0;
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.status-banner {
+    background: rgba(15, 23, 42, 0.8);
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #e2e8f0;
+    width: 100%;
+    border: 1px solid #334155;
+}
+
+/* پەنجەرەی کڕین (Modal) */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-card {
+    background: #1e293b;
+    width: 310px;
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: center;
+    border: 2px solid #475569;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    animation: popIn 0.25s ease;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-color-header {
+    height: 35px;
+    width: 100%;
+}
+
+.modal-card h2 {
+    margin: 18px 0 8px 0;
+    font-size: 24px;
+}
+
+.modal-price {
+    font-size: 18px;
+    color: #34d399;
+    margin-bottom: 5px;
+}
+
+.modal-rent {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    padding: 0 20px 20px 20px;
+}
+
+.btn-buy {
+    flex: 1;
+    background: #10b981;
+    color: white;
+    padding: 10px;
+    font-size: 15px;
+}
+
+.btn-skip {
+    flex: 1;
+    background: #475569;
+    color: white;
+    padding: 10px;
+    font-size: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* گونجاندن بۆ شاشەی مۆبایل */
+@media (max-width: 650px) {
+    .board {
+        grid-template-columns: repeat(5, 66px);
+        grid-template-rows: repeat(5, 76px);
+        gap: 4px;
+        padding: 6px;
+    }
+    .cell-name { font-size: 10px; }
+    .cell-price { font-size: 9px; padding: 1px 4px; }
+    .color-bar { height: 12px; }
+    .token { width: 14px; height: 14px; }
+    .center-hub { padding: 8px; gap: 5px; }
+    .dice { width: 48px; height: 48px; font-size: 26px; }
+    .btn-roll { padding: 7px 14px; font-size: 13px; }
+    .turn-indicator { font-size: 12px; }
+    .status-banner { font-size: 11px; padding: 6px; }
+    .players-sidebar { width: 100%; flex-direction: row; }
+    .player-card { flex: 1; padding: 10px; }
 }
