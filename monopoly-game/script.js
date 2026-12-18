@@ -9,23 +9,26 @@ const firebaseConfig = {
     appId: "1:1092925904966:web:f3e36affccc1c8324ed247"
 };
 
+const imgBase = atob("aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLQ==");
+const q = "?auto=format&fit=crop&w=400&q=70";
+
 const initialBoard = [
-    { name: "دەستپێک 🏁", price: 0, rent: 0, owner: 0, houses: 0, color: "#10b981", row: 1, col: 1 },
-    { name: "سلێمانی", price: 100, rent: 35, owner: 0, houses: 0, color: "#ef4444", row: 1, col: 2 },
-    { name: "هەولێر", price: 120, rent: 40, owner: 0, houses: 0, color: "#ef4444", row: 1, col: 3 },
-    { name: "کۆیە", price: 130, rent: 45, owner: 0, houses: 0, color: "#ef4444", row: 1, col: 4 },
-    { name: "بەخت 🎲", price: 0, rent: 0, owner: 0, houses: 0, color: "#a855f7", row: 1, col: 5 },
-    { name: "دهۆک", price: 150, rent: 50, owner: 0, houses: 0, color: "#3b82f6", row: 2, col: 5 },
-    { name: "زاخۆ", price: 160, rent: 55, owner: 0, houses: 0, color: "#3b82f6", row: 3, col: 5 },
-    { name: "ئاکرێ", price: 170, rent: 60, owner: 0, houses: 0, color: "#3b82f6", row: 4, col: 5 },
-    { name: "زیندان ⛓️", price: 0, rent: 0, owner: 0, houses: 0, color: "#64748b", row: 5, col: 5 },
-    { name: "کەرکوک", price: 190, rent: 65, owner: 0, houses: 0, color: "#eab308", row: 5, col: 4 },
-    { name: "هەڵەبجە", price: 200, rent: 70, owner: 0, houses: 0, color: "#eab308", row: 5, col: 3 },
-    { name: "چەمچەماڵ", price: 210, rent: 75, owner: 0, houses: 0, color: "#eab308", row: 5, col: 2 },
-    { name: "پشوودان ☕", price: 0, rent: 0, owner: 0, houses: 0, color: "#14b8a6", row: 5, col: 1 },
-    { name: "سۆران", price: 230, rent: 80, owner: 0, houses: 0, color: "#f97316", row: 4, col: 1 },
-    { name: "ڕانیە", price: 250, rent: 90, owner: 0, houses: 0, color: "#f97316", row: 3, col: 1 },
-    { name: "قەڵادزێ", price: 270, rent: 100, owner: 0, houses: 0, color: "#f97316", row: 2, col: 1 }
+    { name: "دەستپێک 🏁", price: 0, rent: 0, owner: 0, houses: 0, color: "#10b981", row: 1, col: 1, img: imgBase + "1533105079780-92b9be482077" + q },
+    { name: "سلێمانی", price: 100, rent: 35, owner: 0, houses: 0, color: "#ef4444", row: 1, col: 2, img: imgBase + "1506744038136-46273834b3fb" + q },
+    { name: "هەولێر", price: 120, rent: 40, owner: 0, houses: 0, color: "#ef4444", row: 1, col: 3, img: imgBase + "1548013146-72479768bada" + q },
+    { name: "کۆیە", price: 130, rent: 45, owner: 0, houses: 0, color: "#ef4444", row: 1, col: 4, img: imgBase + "1464822759023-fed622ff2c3b" + q },
+    { name: "بەخت 🎲", price: 0, rent: 0, owner: 0, houses: 0, color: "#a855f7", row: 1, col: 5, img: imgBase + "1518709268805-4e9042af9f23" + q },
+    { name: "دهۆک", price: 150, rent: 50, owner: 0, houses: 0, color: "#3b82f6", row: 2, col: 5, img: imgBase + "1433086966358-54859d0ed716" + q },
+    { name: "زاخۆ", price: 160, rent: 55, owner: 0, houses: 0, color: "#3b82f6", row: 3, col: 5, img: imgBase + "1513836279014-a89f7a76ae86" + q },
+    { name: "ئاکرێ", price: 170, rent: 60, owner: 0, houses: 0, color: "#3b82f6", row: 4, col: 5, img: imgBase + "1519681393784-d120267933ba" + q },
+    { name: "زیندان ⛓️", price: 0, rent: 0, owner: 0, houses: 0, color: "#64748b", row: 5, col: 5, img: imgBase + "1509198397868-475647b2a1e5" + q },
+    { name: "کەرکوک", price: 190, rent: 65, owner: 0, houses: 0, color: "#eab308", row: 5, col: 4, img: imgBase + "1518709268805-4e9042af9f23" + q },
+    { name: "هەڵەبجە", price: 200, rent: 70, owner: 0, houses: 0, color: "#eab308", row: 5, col: 3, img: imgBase + "1470071459604-3b5ec3a7fe05" + q },
+    { name: "چەمچەماڵ", price: 210, rent: 75, owner: 0, houses: 0, color: "#eab308", row: 5, col: 2, img: imgBase + "1500530855697-b586d89ba3ee" + q },
+    { name: "پشوودان ☕", price: 0, rent: 0, owner: 0, houses: 0, color: "#14b8a6", row: 5, col: 1, img: imgBase + "1495474472287-4d71bcdd2085" + q },
+    { name: "سۆران", price: 230, rent: 80, owner: 0, houses: 0, color: "#f97316", row: 4, col: 1, img: imgBase + "1432405972618-c60b0225b8f9" + q },
+    { name: "ڕانیە", price: 250, rent: 90, owner: 0, houses: 0, color: "#f97316", row: 3, col: 1, img: imgBase + "1501785888041-af3ef285b470" + q },
+    { name: "قەڵادزێ", price: 270, rent: 100, owner: 0, houses: 0, color: "#f97316", row: 2, col: 1, img: imgBase + "1441974231531-c6227db76b6e" + q }
 ];
 
 const initialPlayers = [
@@ -51,11 +54,12 @@ document.getElementById("sound-btn").onclick = function() { snd = !snd; this.inn
 const boardEl = document.getElementById("board");
 initialBoard.forEach((c, i) => {
     const d = document.createElement("div"); d.className = "cell"; d.style.gridRow = c.row; d.style.gridColumn = c.col;
+    d.style.backgroundImage = `url('${c.img}')`;
     d.innerHTML = `<div class="color-bar" id="h-${i}" style="background:${c.color}"></div><div id="o-${i}" class="owner-flag"></div><div class="cell-name">${c.name}</div>${c.price > 0 ? `<div class="cell-price" id="pr-${i}">${c.price}$</div>` : `<div></div>`}<div class="tokens" id="t-${i}"></div>`;
     boardEl.appendChild(d);
 });
 
-try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_vip_final"); ref.on("value", s => { if (s.val()) { gs = s.val(); ui(); } else { save(); } }); } } catch (e) {}
+try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_img_v11"); ref.on("value", s => { if (s.val()) { gs = s.val(); ui(); } else { save(); } }); } } catch (e) {}
 
 function pick(id) {
     myId = id; beep(520, 0.15);
@@ -76,8 +80,8 @@ function ui() {
     gs.board.forEach((c, i) => {
         const el = document.getElementById(`o-${i}`);
         el.innerText = c.owner === 1 ? `${p1.icon} ${p1.name}` : c.owner === 2 ? `${p2.icon} ${p2.name}` : "";
-        el.style.background = c.owner === 1 ? "#fee2e2" : c.owner === 2 ? "#dbeafe" : "transparent";
-        el.style.color = c.owner === 1 ? "#b91c1c" : c.owner === 2 ? "#1d4ed8" : "";
+        el.style.background = c.owner === 1 ? "#ef4444" : c.owner === 2 ? "#3b82f6" : "transparent";
+        el.style.color = "#fff";
         document.getElementById(`h-${i}`).innerText = c.houses === 1 ? "🏠" : c.houses === 2 ? "🏠🏠" : c.houses >= 3 ? "🏨" : "";
         if (c.price > 0) document.getElementById(`pr-${i}`).innerText = c.owner === 0 ? `${c.price}$` : `کرێ: ${c.rent * (c.houses + 1)}$`;
     });
@@ -114,13 +118,5 @@ document.getElementById("roll-btn").onclick = () => {
     if (cur.pos < old) { cur.money += 200; m += "+200$ دەستپێک! "; beep(600, 0.2); boom(); }
     const cell = gs.board.at(cur.pos);
     if (cell.price > 0) {
-        if (cell.owner === 0 && cur.money >= cell.price) { act = "BUY"; tIdx = cur.pos; modal(cell.color, cell.name, `نرخی کڕین: ${cell.price}$`, `کرێی سەرەتایی: ${cell.rent}$`); return ui(); }
-        if (cell.owner === cur.id && cell.houses < 3 && cur.money >= 80) { act = "HOUSE"; tIdx = cur.pos; modal(cell.color, `خانوو لە ${cell.name}`, `تێچوو: 80$`, `کرێی نوێ: ${cell.rent * (cell.houses + 2)}$`); return ui(); }
-        if (cell.owner !== 0 && cell.owner !== cur.id) { const own = gs.players.find(p => p.id === cell.owner), r = cell.rent * (cell.houses + 1); cur.money -= r; own.money += r; beep(200, 0.3); m += `کرێی ${r}$ی دا بە ${own.name}! `; }
-    } else if (cell.name.includes("بەخت")) { const l = Math.random() > 0.5 ? 150 : -75; cur.money += l; beep(l > 0 ? 700 : 180, 0.25); if (l > 0) boom(); m += l > 0 ? "بەخت: +150$ 🎉 " : "بەخت: -75$ 💸 "; }
-    else if (cell.name.includes("زیندان")) { cur.money -= 50; beep(180, 0.3); m += "زیندان: -50$ ⛓️ "; }
-    end(m);
-};
-
-function modal(c, t, d, s) { document.getElementById("modal-header-color").style.background = c; document.getElementById("modal-title").innerText = t; document.getElementById("modal-desc").innerText = d; document.getElementById("modal-sub").innerText = s; document.getElementById("action-modal").classList.remove("hidden"); }
-
+        if (cell.owner === 0 && cur.money >= cell.price) { act = "BUY"; tIdx = cur.pos; modal(cell.img, cell.color, cell.name, `نرخی کڕین: ${cell.price}$`, `کرێی سەرەتایی: ${cell.rent}$`); return ui(); }
+        if (cell.owner === cur.id && cell.houses < 3 && cur.money >= 80) { act = "HOUSE"; tIdx = cur.pos; modal(cell.img, cell.color, `خانوو لە ${cell.name}`, `تێچوو: 80$`, `کرێی نوێ: ${cell.rent * (cell.houses + 2)}$`); return ui(); }
