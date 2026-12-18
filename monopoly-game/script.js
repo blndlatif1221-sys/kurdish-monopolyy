@@ -10,22 +10,22 @@ const firebaseConfig = {
 };
 
 const initialBoard = [
-    { name: "دەستپێک 🏁", price: 0, rent: 0, owner: 0, color: "#10b981", row: 1, col: 1 },
-    { name: "سلێمانی", price: 100, rent: 30, owner: 0, color: "#ef4444", row: 1, col: 2 },
-    { name: "هەولێر", price: 120, rent: 35, owner: 0, color: "#ef4444", row: 1, col: 3 },
-    { name: "کۆیە", price: 130, rent: 40, owner: 0, color: "#ef4444", row: 1, col: 4 },
-    { name: "بەخت 🎲", price: 0, rent: 0, owner: 0, color: "#a855f7", row: 1, col: 5 },
-    { name: "دهۆک", price: 150, rent: 45, owner: 0, color: "#3b82f6", row: 2, col: 5 },
-    { name: "زاخۆ", price: 160, rent: 50, owner: 0, color: "#3b82f6", row: 3, col: 5 },
-    { name: "ئاکرێ", price: 170, rent: 55, owner: 0, color: "#3b82f6", row: 4, col: 5 },
-    { name: "زیندان ⛓️", price: 0, rent: 0, owner: 0, color: "#64748b", row: 5, col: 5 },
-    { name: "کەرکوک", price: 190, rent: 60, owner: 0, color: "#eab308", row: 5, col: 4 },
-    { name: "هەڵەبجە", price: 200, rent: 65, owner: 0, color: "#eab308", row: 5, col: 3 },
-    { name: "چەمچەماڵ", price: 210, rent: 70, owner: 0, color: "#eab308", row: 5, col: 2 },
-    { name: "پشوودان ☕", price: 0, rent: 0, owner: 0, color: "#14b8a6", row: 5, col: 1 },
-    { name: "سۆران", price: 230, rent: 75, owner: 0, color: "#f97316", row: 4, col: 1 },
-    { name: "ڕانیە", price: 250, rent: 80, owner: 0, color: "#f97316", row: 3, col: 1 },
-    { name: "قەڵادزێ", price: 270, rent: 90, owner: 0, color: "#f97316", row: 2, col: 1 }
+    { name: "دەستپێک 🏁", price: 0, rent: 0, owner: 0, houses: 0, color: "#10b981", row: 1, col: 1 },
+    { name: "سلێمانی", price: 100, rent: 35, owner: 0, houses: 0, color: "#ef4444", row: 1, col: 2 },
+    { name: "هەولێر", price: 120, rent: 40, owner: 0, houses: 0, color: "#ef4444", row: 1, col: 3 },
+    { name: "کۆیە", price: 130, rent: 45, owner: 0, houses: 0, color: "#ef4444", row: 1, col: 4 },
+    { name: "بەخت 🎲", price: 0, rent: 0, owner: 0, houses: 0, color: "#a855f7", row: 1, col: 5 },
+    { name: "دهۆک", price: 150, rent: 50, owner: 0, houses: 0, color: "#3b82f6", row: 2, col: 5 },
+    { name: "زاخۆ", price: 160, rent: 55, owner: 0, houses: 0, color: "#3b82f6", row: 3, col: 5 },
+    { name: "ئاکرێ", price: 170, rent: 60, owner: 0, houses: 0, color: "#3b82f6", row: 4, col: 5 },
+    { name: "زیندان ⛓️", price: 0, rent: 0, owner: 0, houses: 0, color: "#64748b", row: 5, col: 5 },
+    { name: "کەرکوک", price: 190, rent: 65, owner: 0, houses: 0, color: "#eab308", row: 5, col: 4 },
+    { name: "هەڵەبجە", price: 200, rent: 70, owner: 0, houses: 0, color: "#eab308", row: 5, col: 3 },
+    { name: "چەمچەماڵ", price: 210, rent: 75, owner: 0, houses: 0, color: "#eab308", row: 5, col: 2 },
+    { name: "پشوودان ☕", price: 0, rent: 0, owner: 0, houses: 0, color: "#14b8a6", row: 5, col: 1 },
+    { name: "سۆران", price: 230, rent: 80, owner: 0, houses: 0, color: "#f97316", row: 4, col: 1 },
+    { name: "ڕانیە", price: 250, rent: 90, owner: 0, houses: 0, color: "#f97316", row: 3, col: 1 },
+    { name: "قەڵادزێ", price: 270, rent: 100, owner: 0, houses: 0, color: "#f97316", row: 2, col: 1 }
 ];
 
 const initialPlayers = [
@@ -38,12 +38,36 @@ let gameState = {
     players: JSON.parse(JSON.stringify(initialPlayers)),
     turn: 0,
     dice: "🎲",
-    msg: "بەخێربێن! یاریزانی خۆت هەڵبژێرە."
+    msg: "بەخێربێن! یاریزانی خۆت هەڵبژێرە.",
+    chat: ""
 };
 
 let myId = null;
-let buyIdx = null;
+let modalAction = null;
+let targetIdx = null;
+let soundOn = true;
 let gameRef = null;
+
+function playTone(freq, dur) {
+    if (!soundOn) return;
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+    } catch (e) {}
+}
+
+document.getElementById("sound-btn").onclick = () => {
+    soundOn = !soundOn;
+    document.getElementById("sound-btn").innerText = soundOn ? "🔊 دەنگ" : "🔇 بێدەنگ";
+};
 
 const boardEl = document.getElementById("board");
 initialBoard.forEach((c, i) => {
@@ -51,17 +75,19 @@ initialBoard.forEach((c, i) => {
     d.className = "cell";
     d.style.gridRow = c.row;
     d.style.gridColumn = c.col;
-    d.innerHTML = `<div class="color-bar" style="background:${c.color}"></div><div id="owner-${i}" class="owner-flag"></div><div class="cell-name">${c.name}</div>${c.price > 0 ? `<div class="cell-price">${c.price}$</div>` : `<div></div>`}<div class="tokens" id="tokens-${i}"></div>`;
+    d.innerHTML = `<div class="color-bar" id="houses-${i}" style="background:${c.color}"></div><div id="owner-${i}" class="owner-flag"></div><div class="cell-name">${c.name}</div>${c.price > 0 ? `<div class="cell-price" id="price-${i}">${c.price}$</div>` : `<div></div>`}<div class="tokens" id="tokens-${i}"></div>`;
     boardEl.appendChild(d);
 });
 
 try {
     if (typeof firebase !== "undefined") {
         firebase.initializeApp(firebaseConfig);
-        gameRef = firebase.database().ref("monopoly_room_v3");
+        gameRef = firebase.database().ref("monopoly_pro_v5");
         gameRef.on("value", (s) => {
-            if (s.val()) { gameState = s.val(); updateUI(); }
-            else { save(); }
+            if (s.val()) {
+                gameState = s.val();
+                updateUI();
+            } else { save(); }
         });
     }
 } catch (e) {}
@@ -71,6 +97,7 @@ document.getElementById("select-p2").onclick = () => pickRole(2);
 
 function pickRole(id) {
     myId = id;
+    playTone(520, 0.15);
     document.getElementById("role-selector").classList.add("hidden");
     const b = document.getElementById("my-role-badge");
     b.classList.remove("hidden");
@@ -86,13 +113,21 @@ function save() {
 function updateUI() {
     gameState.players.forEach(p => {
         document.getElementById(`p${p.id}-money`).innerText = p.money;
-        document.getElementById(`p${p.id}-props`).innerText = p.props || "هیچ";
+        document.getElementById(`p${p.id}-props`).innerText = p.props || "هیچ موڵکێکی نییە";
     });
     gameState.board.forEach((c, i) => {
         const el = document.getElementById(`owner-${i}`);
         el.innerText = c.owner === 1 ? "🔴 موڵکی ١" : c.owner === 2 ? "🔵 موڵکی ٢" : "";
         el.style.background = c.owner === 1 ? "#fee2e2" : c.owner === 2 ? "#dbeafe" : "transparent";
         el.style.color = c.owner === 1 ? "#b91c1c" : c.owner === 2 ? "#1d4ed8" : "";
+
+        const hEl = document.getElementById(`houses-${i}`);
+        hEl.innerText = c.houses === 1 ? "🏠" : c.houses === 2 ? "🏠🏠" : c.houses >= 3 ? "🏨" : "";
+
+        if (c.price > 0) {
+            const currentRent = c.rent * (c.houses + 1);
+            document.getElementById(`price-${i}`).innerText = c.owner === 0 ? `${c.price}$` : `کرێ: ${currentRent}$`;
+        }
     });
     document.querySelectorAll(".tokens").forEach(el => el.innerHTML = "");
     gameState.players.forEach(p => {
@@ -108,10 +143,20 @@ function updateUI() {
     document.getElementById("message").innerText = gameState.msg;
     document.getElementById("p1-card").classList.toggle("active-turn", gameState.turn === 0);
     document.getElementById("p2-card").classList.toggle("active-turn", gameState.turn === 1);
+
     const btn = document.getElementById("roll-btn");
     btn.disabled = (myId && cur.id !== myId);
     btn.style.opacity = btn.disabled ? "0.5" : "1";
     btn.innerText = btn.disabled ? "⏳ چاوەڕێی بەرامبەر بە..." : "🎲 زار هەڵبدە";
+
+    const chatBox = document.getElementById("chat-messages");
+    if (gameState.chat) {
+        const lines = gameState.chat.split("|||");
+        chatBox.innerHTML = lines.map(line => `<div class="chat-msg">${line}</div>`).join("");
+        chatBox.scrollTop = chatBox.scrollHeight;
+    } else {
+        chatBox.innerHTML = "";
+    }
 }
 
 function endTurn(m) {
@@ -127,6 +172,7 @@ document.getElementById("roll-btn").onclick = () => {
     let cur = gameState.players[gameState.turn];
     if (cur.id !== myId) return;
 
+    playTone(380, 0.12);
     const dEl = document.getElementById("dice-result");
     dEl.classList.remove("shake");
     void dEl.offsetWidth;
@@ -140,61 +186,44 @@ document.getElementById("roll-btn").onclick = () => {
     cur.pos = (cur.pos + num) % gameState.board.length;
     let m = `${cur.name} چووە سەر ${gameState.board[cur.pos].name}. `;
 
-    if (cur.pos < old) { cur.money += 200; m += "+200$ دەستپێک! "; }
+    if (cur.pos < old) { cur.money += 200; m += "+200$ دەستپێک! "; playTone(600, 0.2); }
 
     const cell = gameState.board[cur.pos];
     if (cell.price > 0) {
         if (cell.owner === 0 && cur.money >= cell.price) {
-            buyIdx = cur.pos;
-            document.getElementById("modal-header-color").style.background = cell.color;
-            document.getElementById("modal-city-name").innerText = cell.name;
-            document.getElementById("modal-city-price").innerText = cell.price + "$";
-            document.getElementById("modal-city-rent").innerText = cell.rent + "$";
-            document.getElementById("buy-modal").classList.remove("hidden");
+            modalAction = "BUY";
+            targetIdx = cur.pos;
+            openModal(cell.color, cell.name, `نرخی کڕین: ${cell.price}$`, `کرێی سەرەتایی: ${cell.rent}$`);
+            return updateUI();
+        } else if (cell.owner === cur.id && cell.houses < 3 && cur.money >= 80) {
+            modalAction = "HOUSE";
+            targetIdx = cur.pos;
+            const nextRent = cell.rent * (cell.houses + 2);
+            openModal(cell.color, `دروستکردنی خانوو لە ${cell.name}`, `تێچووی خانوو: 80$`, `کرێی نوێ دەبێت بە: ${nextRent}$`);
             return updateUI();
         } else if (cell.owner !== 0 && cell.owner !== cur.id) {
             const own = gameState.players.find(p => p.id === cell.owner);
-            cur.money -= cell.rent;
-            own.money += cell.rent;
-            m += `کرێی ${cell.rent}$ی دا بە ${own.name}! `;
+            const totalRent = cell.rent * (cell.houses + 1);
+            cur.money -= totalRent;
+            own.money += totalRent;
+            playTone(200, 0.3);
+            m += `کرێی ${totalRent}$ی دا بە ${own.name}! `;
         }
     } else if (cell.name.includes("بەخت")) {
         const l = Math.random() > 0.5 ? 150 : -75;
         cur.money += l;
+        playTone(l > 0 ? 700 : 180, 0.25);
         m += l > 0 ? "بەخت: +150$ 🎉 " : "بەخت: -75$ 💸 ";
     } else if (cell.name.includes("زیندان")) {
         cur.money -= 50;
+        playTone(180, 0.3);
         m += "زیندان: -50$ ⛓️ ";
     }
     endTurn(m);
 };
 
-document.getElementById("confirm-buy-btn").onclick = () => {
-    if (buyIdx === null) return;
-    let cur = gameState.players[gameState.turn];
-    let cell = gameState.board[buyIdx];
-    cur.money -= cell.price;
-    cell.owner = cur.id;
-    cur.props = cur.props ? cur.props + " • " + cell.name : cell.name;
-    document.getElementById("buy-modal").classList.add("hidden");
-    buyIdx = null;
-    endTurn(`${cur.name} شاری ${cell.name}ی کڕی! 🏠`);
-};
-
-document.getElementById("cancel-buy-btn").onclick = () => {
-    if (buyIdx === null) return;
-    let cur = gameState.players[gameState.turn];
-    let cell = gameState.board[buyIdx];
-    document.getElementById("buy-modal").classList.add("hidden");
-    buyIdx = null;
-    endTurn(`${cur.name} شاری ${cell.name}ی نەکڕی.`);
-};
-
-document.getElementById("reset-btn").onclick = () => {
-    if (confirm("دەستپێکردنەوەی یاری نوێ؟")) {
-        gameState = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, dice: "🎲", msg: "یاری نوێ دەستی پێکرد!" };
-        save();
-    }
-};
-
-updateUI();
+function openModal(color, title, desc, sub) {
+    document.getElementById("modal-header-color").style.background = color;
+    document.getElementById("modal-title").innerText = title;
+    document.getElementById("modal-desc").innerText = desc;
+    document.getElementById("modal-sub").innerText = sub;
