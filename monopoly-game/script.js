@@ -56,17 +56,14 @@ initialBoard.forEach((c, i) => {
     boardEl.appendChild(d);
 });
 
-try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_3d_v16"); ref.on("value", s => { if (s.val() && !moving) { gs = s.val(); ui(); } else if (!s.val()) { save(); } }); } } catch (e) {}
+try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_3d_v17"); ref.on("value", s => { if (s.val() && !moving) { gs = s.val(); ui(); } else if (!s.val()) { save(); } }); } } catch (e) {}
 
 function pick(id) {
     myId = id; beep(520, 0.15);
-    const me = gs.players.find(x => x.id === id);
-    const n = document.getElementById("player-name-input").value.trim();
-    if (n) me.name = n;
-    me.active = true;
+    const me = gs.players.find(x => x.id === id), n = document.getElementById("player-name-input").value.trim();
+    if (n) me.name = n; me.active = true;
     document.getElementById("role-selector").classList.add("hidden");
-    const b = document.getElementById("my-role-badge");
-    b.classList.remove("hidden"); b.innerText = `تۆ: ${me.icon} ${me.name}`; save();
+    const b = document.getElementById("my-role-badge"); b.classList.remove("hidden"); b.innerText = `تۆ: ${me.icon} ${me.name}`; save();
 }
 [1, 2, 3, 4].forEach(id => { document.getElementById(`select-p${id}`).onclick = () => pick(id); });
 function save() { if (ref) ref.set(gs); ui(); }
@@ -87,20 +84,13 @@ function ui() {
     });
     gs.board.forEach((c, i) => {
         const el = document.getElementById(`o-${i}`);
-        if (c.owner > 0) {
-            const own = gs.players.find(x => x.id === c.owner);
-            el.innerText = `${own.icon} ${own.name}`; el.style.background = colors[c.owner - 1]; el.style.color = "#fff";
-        } else { el.innerText = ""; el.style.background = "transparent"; }
+        if (c.owner > 0) { const own = gs.players.find(x => x.id === c.owner); el.innerText = `${own.icon} ${own.name}`; el.style.background = colors[c.owner - 1]; el.style.color = "#fff"; }
+        else { el.innerText = ""; el.style.background = "transparent"; }
         document.getElementById(`h-${i}`).innerText = c.houses === 1 ? "🏠" : c.houses === 2 ? "🏠🏠" : c.houses >= 3 ? "🏨" : "";
         if (c.price > 0) document.getElementById(`pr-${i}`).innerText = c.owner === 0 ? `${c.price}$` : `کرێ: ${c.rent * (c.houses + 1)}$`;
     });
     document.querySelectorAll(".tokens").forEach(el => el.innerHTML = "");
-    gs.players.forEach(p => {
-        if (p.active || p.id <= 2) {
-            const t = document.createElement("div"); t.className = `token ${p.class}`; t.innerText = p.icon;
-            document.getElementById(`t-${p.pos}`).appendChild(t);
-        }
-    });
+    gs.players.forEach(p => { if (p.active || p.id <= 2) { const t = document.createElement("div"); t.className = `token ${p.class}`; t.innerText = p.icon; document.getElementById(`t-${p.pos}`).appendChild(t); } });
     const cur = gs.players.at(gs.turn), ts = document.getElementById("current-player");
     ts.innerText = `${cur.icon} ${cur.name}`; ts.style.color = cur.color;
     document.getElementById("dice-1").innerText = gs.d1; document.getElementById("dice-2").innerText = gs.d2; document.getElementById("message").innerText = gs.msg;
@@ -123,3 +113,6 @@ function end(m) {
     if (cur.money <= 0) { m = `🏆 ${cur.name} مایەپووچ بوو!`; boom(); }
     else if (dbl) { m += ` 🔥 جووتت هێنا! نۆرەیەکی تریشت هەیە!`; }
     else { gs.turn = nextTurnIdx(); }
+    dbl = false; moving = false; gs.msg = m; save();
+}
+
