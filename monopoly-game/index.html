@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>یاری مۆنۆپۆلی کوردی - ئۆنلاین</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <!-- تەختەی یارییەکە -->
+        <div class="board" id="board">
+            <div class="center-area">
+                <h1>مۆنۆپۆلی ئۆنلاین</h1>
+                
+                <!-- هەڵبژاردنی یاریزان -->
+                <div id="role-selector" style="margin-bottom: 10px;">
+                    <p style="font-size: 13px; margin: 5px 0;">تۆ کام یاریزانەی؟</p>
+                    <button id="select-p1" style="background-color: #e74c3c; padding: 6px 12px; font-size: 13px;">🔴 یاریزانی ١</button>
+                    <button id="select-p2" style="background-color: #3498db; padding: 6px 12px; font-size: 13px;">🔵 یاریزانی ٢</button>
+                </div>
+                <p id="my-role-text" style="font-size: 13px; color: #f1c40f; margin: 0 0 8px 0;"></p>
+
+                <div id="turn-info">نۆرەی: <span id="current-player" style="color: red;">یاریزانی ١</span></div>
+                <div class="dice-box" id="dice-result">🎲</div>
+                <button id="roll-btn">زار هەڵبدە</button>
+                <p id="message" style="font-size: 13px;">بەخێربێن بۆ یاری مۆنۆپۆلی!</p>
+            </div>
+        </div>
+
+        <!-- پانێڵی زانیاری یاریزانەکان -->
+        <div class="players-panel">
+            <div class="player-card" id="p1-card">
+                <h3>🔴 یاریزانی ١</h3>
+                <p>پارە: <span id="p1-money">1500</span>$</p>
+                <p>موڵکەکان: <span id="p1-props">هیچ</span></p>
+            </div>
+            <div class="player-card" id="p2-card">
+                <h3>🔵 یاریزانی ٢</h3>
+                <p>پارە: <span id="p2-money">1500</span>$</p>
+                <p>موڵکەکان: <span id="p2-props">هیچ</span></p>
+            </div>
+            <button id="reset-btn" style="background-color: #7f8c8d; font-size: 14px;">🔄 دەستپێکردنەوەی یاری نوێ</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
