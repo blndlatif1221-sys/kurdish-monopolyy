@@ -153,7 +153,7 @@ function getPlayerMonopolies(playerId) {
     gameState.board.forEach((cell, idx) => {
         if (cell.type === "prop" && cell.group) {
             if (!groups[cell.group]) groups[cell.group] = [];
-            groups[cell.group].push({ ...cell, index: idx });
+            groups[cell.group].push(Object.assign({}, cell, { index: idx }));
         }
     });
     const ownedGroups = [];
@@ -277,6 +277,13 @@ function updateUI() {
             bailBtn.style.display = "none";
         }
     }
+        const buildBtn = document.getElementById("build-btn");
+    if (buildBtn) {
+        const monopolies = getPlayerMonopolies(currentPlayer.id);
+        buildBtn.style.display = (isMyTurn && monopolies.length > 0) ? "inline-block" : "none";
+    }
+}
+
 
     const buildBtn = document.getElementById("build-btn");
     if (buildBtn) {
