@@ -171,8 +171,14 @@ document.getElementById("modal-sell-btn").onclick = () => {
     tIdx = null; act = null; save();
 };
 
+let lastTurn = -1;
 function ui() {
     const colors = ["#991b1b", "#075985", "#166534", "#92400e"];
+    if (myId && gs.players[gs.turn].id === myId && lastTurn !== gs.turn) {
+        beep(660, 0.12); setTimeout(() => beep(880, 0.2), 130);
+    }
+    lastTurn = gs.turn;
+
     gs.players.forEach((p, idx) => {
         document.getElementById(`p${p.id}-name-display`).innerText = `${p.icon} ${p.name}`;
         document.getElementById(`p${p.id}-money`).innerText = p.money;
