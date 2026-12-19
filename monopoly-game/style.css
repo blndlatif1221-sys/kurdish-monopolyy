@@ -312,18 +312,167 @@ button:active {
     font-weight: bold;
 }
 
+/* گونجاندنی تەواو بۆ شاشەی مۆبایل و تابلێت */
 @media (max-width: 900px) {
-    .board {
-        grid-template-columns: 46px repeat(9, 32px) 46px;
-        grid-template-rows: 46px repeat(9, 32px) 46px;
-        transform: rotateX(15deg) rotateZ(0deg);
+    body {
+        overflow-x: hidden;
+        padding-bottom: 15px;
     }
-    .cell { font-size: 6.5px; }
-    .corner { font-size: 7.5px; }
-    .center-banner h1 { font-size: 14px; }
-    .center-banner { padding: 8px 15px; }
-    .card-deck { display: none; }
-    .player-card { width: 45%; padding: 10px; }
+
+    .top-bar {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px 10px;
+        text-align: center;
+    }
+
+    .role-box {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-layout {
+        flex-direction: column;
+        padding: 5px;
+        gap: 10px;
+    }
+
+    /* کارتی یاریزانەکان بە تەنیشت یەکەوە لە سەرەوە */
+    .player-card {
+        width: 95%;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .player-card h3 {
+        margin: 0;
+        font-size: 15px;
+    }
+
+    .money-tag {
+        margin: 0;
+        padding: 4px 10px;
+        font-size: 14px;
+    }
+
+    .props-box {
+        width: 100%;
+        margin-top: 6px;
+        border-top: 1px solid rgba(255,255,255,0.15);
+        padding-top: 4px;
+    }
+
+    .props-box p {
+        max-height: 45px;
+        margin: 2px 0 0 0;
+        font-size: 11px;
+    }
+
+    /* ڕێکخستنی تەختەکە بەپێی پانی شاشەی مۆبایل (vw) */
+    .scene {
+        padding: 5px 0;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .board {
+        grid-template-columns: 12vw repeat(9, 7.6vw) 12vw;
+        grid-template-rows: 12vw repeat(9, 7.6vw) 12vw;
+        gap: 1px;
+        padding: 4px;
+        /* کەمکردنەوەی لاری بۆ ئەوەی هەموو خانەکان بە ڕوونی بخوێندرێنەوە */
+        transform: rotateX(12deg) rotateZ(0deg);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .board:hover {
+        transform: rotateX(0deg) rotateZ(0deg);
+    }
+
+    .cell {
+        font-size: 5.5px;
+        padding: 1px;
+        line-height: 1.05;
+    }
+
+    .corner {
+        font-size: 6.5px;
+    }
+
+    .color-bar {
+        height: 6px;
+    }
+
+    .cell-price {
+        font-size: 5px;
+    }
+
+    .owner-badge {
+        font-size: 6px;
+        top: 0;
+        right: 1px;
+    }
+
+    .token {
+        width: 11px;
+        height: 11px;
+        border-width: 1px;
+    }
+
+    /* ناوەڕاستی تەختەکە لە مۆبایلدا */
+    .center-banner {
+        padding: 6px 14px;
+        border-width: 2px;
+    }
+
+    .center-banner h1 {
+        font-size: 13px;
+    }
+
+    .banner-art {
+        font-size: 11px;
+        margin-bottom: 2px;
+    }
+
+    .card-deck {
+        display: none;
+    }
+
+    .die {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    /* کۆنترۆڵ و دوگمەکانی خوارەوە */
+    .controls-bar {
+        padding: 10px;
+        gap: 10px;
+        flex-direction: column;
+        width: 95%;
+        margin: 0 auto;
+        border-radius: 12px;
+    }
+
+    .roll-button {
+        width: 100%;
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .action-btn {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .status-message {
+        width: 100%;
+        text-align: center;
+        font-size: 13px;
+    }
 }
 .houses-row {
     font-size: 8px;
