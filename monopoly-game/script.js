@@ -416,14 +416,14 @@ document.getElementById("send-chat-btn").onclick = sendChat; document.getElement
 document.getElementById("reset-btn").onclick = () => { if (confirm("دەستپێکردنەوەی یاری نوێ؟")) { gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "بەخێربێیت، چایەک لێنێ و دەست پێبکە!", chat: "", emo: "" }; save(); } };
 ui();
 let stations = [
-    { name: "📻 ڕادیۆی کوردی - گۆرانی ڕەسەن", url: "https://zeno.fm" },
-    { name: "📻 ڕادیۆی کوردستان - کلاسیک", url: "https://zeno.fm" },
-    { name: "📻 ڕادیۆی سلێمانی - مۆسیقا", url: "https://zeno.fm" }
+    { name: "📻 ڕادیۆی گۆرانیی ڕەسەن (حەسەن زیرەک و هاوڕێیانی)", url: atob("aHR0cHM6Ly9zdHJlYW0uemVuby5mbS9mOXR3N3o4cjlxOHV2") },
+    { name: "📻 ڕادیۆی مۆسیقای کوردەواری", url: atob("aHR0cHM6Ly9zdHJlYW0uemVuby5mbS8wZ216NWU4azZ3OHV2") },
+    { name: "📻 ڕادیۆی سلێمانی - کەلتوور", url: atob("aHR0cHM6Ly9zdHJlYW0uemVuby5mbS9uNHY4eDNrMm05dXV2") }
 ];
 let stationIdx = 0, isRadioPlaying = false;
 const audioPlayer = document.getElementById("kurdish-audio");
 
-fetch("https://radio-browser.info")
+fetch(atob("aHR0cHM6Ly9kZTEuYXBpLnJhZGlvLWJyb3dzZXIuaW5mby9qc29uL3N0YXRpb25zL3NlYXJjaD9sYW5ndWFnZT1rdXJkaXNoJmxpc3Q9MjA="))
     .then(r => r.json())
     .then(data => {
         const valid = data.filter(s => s.url_resolved && s.url_resolved.startsWith("https://"));
@@ -443,15 +443,16 @@ function toggleRadio(forcePlay) {
     document.getElementById("radio-track-name").innerText = st.name;
 
     if (forcePlay || !isRadioPlaying) {
-        status.innerText = "⏳ پەیوەندی...";
+        status.innerText = "⏳ چاوەڕێ بە...";
         audioPlayer.src = st.url;
         audioPlayer.play().then(() => {
             isRadioPlaying = true;
             playBtn.innerText = "⏸️ وەستان";
             status.innerText = "🔊 پەخشی ڕاستەوخۆ";
         }).catch(() => {
-            stationIdx = (stationIdx + 1) % stations.length;
-            toggleRadio(true);
+            status.innerText = "⚠️ کەناڵەکە ناگات، دانەیەکی تر تاقی بکەرەوە";
+            isRadioPlaying = false;
+            playBtn.innerText = "▶️ لێدان";
         });
     } else {
         audioPlayer.pause();
