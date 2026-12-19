@@ -416,12 +416,12 @@ document.getElementById("send-chat-btn").onclick = sendChat; document.getElement
 document.getElementById("reset-btn").onclick = () => { if (confirm("دەستپێکردنەوەی یاری نوێ؟")) { gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "بەخێربێیت، چایەک لێنێ و دەست پێبکە!", chat: "", emo: "" }; save(); } };
 ui();
 const kurdishSongs = [
-    { title: "حەسەن زیرەک - نەورۆز 🌼", id: "6r8x2v7z1qQ" },
-    { title: "حەسەن دەرزی - ئامێزی وڵات ⛰️", id: "5q2v9k8m1nE" },
-    { title: "مەزهەر خالقی - پەپوولەی ئازاد 🦋", id: "9x4c7v2b8nM" },
-    { title: "عەباس کەمەندی - سەبری گوڵفرۆش 🌹", id: "3z8x5c2v9bN" },
-    { title: "حەسەن زیرەک - کرماشان شاری شیرینم 🎶", id: "7m4n9b2v5cX" },
-    { title: "حەسەن دەرزی - بۆکانی جوان 🥁", id: "2k8j5h9g4fD" }
+    { title: "حەسەن زیرەک - نەورۆز 🌼", q: "Hasan Zirak Nawroz" },
+    { title: "حەسەن دەرزی - ئامێزی وڵات ⛰️", q: "Hasan Darzi gorani" },
+    { title: "مەزهەر خالقی - پەپوولەی ئازاد 🦋", q: "Mazhar Xaliqi Papulay Azad" },
+    { title: "عەباس کەمەندی - سەبری گوڵفرۆش 🌹", q: "Abbas Kamandi Sabri Gulfrosh" },
+    { title: "حەسەن زیرەک - کرماشان شاری شیرینم 🎶", q: "Hasan Zirak Kermashan" },
+    { title: "حەسەن دەرزی - بۆکانی جوان 🥁", q: "Hasan Darzi Bokani Jwan" }
 ];
 let songIdx = 0, isRadioPlaying = false;
 
@@ -433,7 +433,8 @@ function updateRadio(autoPlay) {
     if (autoPlay) {
         isRadioPlaying = true;
         playBtn.innerText = "⏸️ وەستان";
-        holder.innerHTML = `<iframe width="10" height="10" src="https://youtube.com{song.id}?autoplay=1" allow="autoplay"></iframe>`;
+        const base = atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQ/bGlzdFR5cGU9c2VhcmNoJmxpc3Q9");
+        holder.innerHTML = `<iframe width="100%" height="65" src="${base}${encodeURIComponent(song.q)}&autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
     } else {
         isRadioPlaying = false;
         playBtn.innerText = "▶️ لێدان";
