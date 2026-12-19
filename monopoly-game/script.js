@@ -200,3 +200,163 @@ function ui() {
 function nextTurnIdx() {
     if (mode2P) return (gs.turn + 1) % 2;
     const activePlayers = gs.players.filter(p => p.active);
+    if (activePlayers.length <= 1) return (gs.turn + 1) % 2;
+    let next = (gs.turn + 1) % 4;
+    while (!gs.players[next].active) { next = (next + 1) % 4; }
+    return next;
+}
+
+function end(m) {
+    const cur = gs.players[gs.turn];
+    if (cur.money <= 0) {
+        const winner = gs.players.filter(p => p.active || p.id <= 2).sort((a, b) => b.money - a.money)[0];
+        const titles = ["شێری یارییەکە 🦁", "قارەمانی گۆیژە ⛰️", "دەستبڵاوی شەقام 👑", "سەرداری سلێمانی 🏆"];
+        const title = titles[winner.id - 1] || "قارەمانی گۆیژە ⛰️";
+        m = `🏆 مبارەک بێت! ${winner.icon} ${winner.name} بووە «${title}»!`;
+        boom(); beep(800, 0.4);
+        act = "INFO"; tIdx = null;
+        document.getElementById("modal-sell-btn").classList.add("hidden");
+        document.getElementById("modal-confirm-btn").classList.add("hidden");
+        document.getElementById("modal-cancel-btn").innerText = "باشە";
+        document.getElementById("modal-img-box").style.backgroundImage = `url('${gs.board[0].img}')`;
+        document.getElementById("modal-header-color").style.background = "#d4af37";
+        document.getElementById("modal-title").innerText = "پۆستکارتی شانازی 🎴";
+        document.getElementById("modal-desc").innerText = `${winner.icon} ${winner.name}`;
+        document.getElementById("rent-table").innerHTML = `<div class="postcard-win"><div class="postcard-title">«${title}»</div><div>ئەم جارە ${cur.name} ئیفلاسی کرد، چاکەی شەوەکە لەسەر ئەوە و ${winner.name} بە ${winner.money}$ یارییەکەی بردەوە! 🍵</div></div>`;
+        document.getElementById("modal-sub").innerText = "سکرینشۆتی بکە و بۆ هاوڕێکانتی بنێرە!";
+        document.getElementById("action-modal").classList.remove("hidden");
+    }
+    else if (dbl) { m += ` 🔥 جووتت هێنا! نۆرەیەکی تریشت هەیە!`; }
+    else { gs.turn = nextTurnIdx(); }
+    dbl = false; moving = false; gs.msg = m; save(); checkBotTurn();
+}
+
+function checkBotTurn() {
+    const cur = gs.players[gs.turn];
+    if (cur && cur.bot && !moving && cur.money > 0) {
+        setTimeout(() => { if (gs.players[gs.turn].bot && !moving) executeRoll(true); }, 1200);
+    }
+}
+
+function applyChance(cur, isBot) {
+    const card = chanceCards[Math.floor(Math.random() * chanceCards.length)];
+    let m = `${cur.name} کارتی بەختی ڕاکێشا: ${card.text} `;
+    if (card.type === "MONEY") { cur.money += card.val; showMoneyAnim(card.val); if (card.val > 0) { boom(); beep(700, 0.25); } else { beep(180, 0.3); } }
+    else if (card.type === "GO") { cur.pos = 0; cur.money += 200; showMoneyAnim(200); boom(); beep(750, 0.3); }
+    else if (card.type === "JAIL") { cur.pos = 12; cur.money -= 50; showMoneyAnim(-50); beep(160, 0.3); }
+    else if (card.type === "EID") {
+        let total = 0;
+        gs.players.forEach(p => { if (p.id !== cur.id && (!mode2P || p.id <= 2) && (p.active || p.id <= 2)) { p.money -= 50; cur.money += 50; total += 50; } });
+        showMoneyAnim(total); boom(); beep(700, 0.25);
+    }
+    if (!isBot) {
+        act = "INFO"; tIdx = null;
+        document.getElementById("modal-sell-btn").classList.add("hidden");
+        document.getElementById("modal-confirm-btn").classList.add("hidden");
+        document.getElementById("modal-cancel-btn").innerText = "باشە";
+        document.getElementById("modal-img-box").style.backgroundImage = `url('${gs.board[3].img}')`;
+        document.getElementById("modal-header-color").style.background = "#7e22ce";
+        document.getElementById("modal-title").innerText = "کارتی بەخت و سندوق 🎲";
+        document.getElementById("modal-desc").innerText = "";
+        document.getElementById("rent-table").innerHTML = `<div class="chance-banner">${card.text}</div>`;
+        document.getElementById("modal-sub").innerText = "";
+        document.getElementById("action-modal").classList.remove("hidden");
+    }
+    end(m);
+}
+
+function executeRoll(isBot) {
+    let cur = gs.players[gs.turn];
+    if (!isBot && (!myId || cur.id !== myId || moving)) return;
+    moving = true; beep(380, 0.12);
+    ["dice-1", "dice-2"].forEach(id => { const el = document.getElementById(id); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); });
+    const n1 = Math.floor(Math.random() * 6) + 1, n2 = Math.floor(Math.random() * 6) + 1, f = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+    gs.d1 = f[n1 - 1]; gs.d2 = f[n2 - 1]; dbl = (n1 === n2);
+    const tot = n1 + n2; let steps = 0, passedGo = false; ui();
+
+    const stepTimer = setInterval(() => {
+        steps++; beep(500 + steps * 20, 0.06);
+        let old = cur.pos; cur.pos = (cur.pos + 1) % gs.board.length;
+        if (cur.pos < old) passedGo = true;
+        ui();
+        if (steps >= tot) {
+            clearInterval(stepTimer);
+            let m = `${cur.name} (${tot})ی هێنا و گەیشتە ${gs.board[cur.pos].name}. `;
+            if (passedGo) { cur.money += 200; m += "بەخێربێیتەوە! +200$ دیاریی ڕێگا! 🫖 "; beep(650, 0.2); boom(); showMoneyAnim(200); }
+            const cell = gs.board[cur.pos];
+            if (cell.price > 0) {
+                const hCost = getHouseCost(cell);
+                document.getElementById("modal-sell-btn").classList.add("hidden");
+                if (cell.owner === 0 && cur.money >= cell.price) {
+                    if (isBot) { cur.money -= cell.price; cell.owner = cur.id; cur.props = cur.props ? cur.props + " • " + cell.name : cell.name; m += `مبارەک بێت، ${cell.name}ی کڕی! 🤖 `; return end(m); }
+                    act = "BUY"; tIdx = cur.pos;
+                    modal(cell, `نرخی کڕین: ${cell.price}$`, `بە کڕینی، کرێی سەرەتایی دەبێتە ${cell.rent}$`, `✅ کڕین (${cell.price}$)`, "❌ نەخێر");
+                    moving = false; return ui();
+                }
+                if (cell.owner === cur.id && cell.houses < 4 && cur.money >= hCost) {
+                    if (isBot) { cur.money -= hCost; cell.houses++; m += `خانووی لە ${cell.name} دروست کرد! 🏗️ `; return end(m); }
+                    act = "HOUSE"; tIdx = cur.pos;
+                    const nextRent = (cell.houses + 1 === 4) ? cell.rent * 6 : cell.rent * (cell.houses + 2);
+                    const bName = (cell.houses === 3) ? "هۆتێل 🏨" : `خانووی ژمارە ${cell.houses + 1} 🏠`;
+                    modal(cell, `تێچووی دروستکردن: ${hCost}$`, `بە دروستکردنی ${bName} کرێکەی دەبێتە ${nextRent}$`, `🏗️ دروستکردن (${hCost}$)`, "❌ نەخێر");
+                    moving = false; return ui();
+                }
+                if (cell.owner !== 0 && cell.owner !== cur.id) {
+                    const own = gs.players.find(p => p.id === cell.owner), r = getRentAmount(cell);
+                    cur.money -= r; own.money += r; beep(200, 0.3); showMoneyAnim(-r);
+                    m += `چاکەی شەوەکە کەوتە سەری و ${r}$ کرێی دا بە ${own.name}! 🍵 `;
+                    const buyoutPrice = Math.round((cell.price + cell.houses * getHouseCost(cell)) * 1.5);
+                    if (!isBot && cur.money >= buyoutPrice) {
+                        act = "BUYOUT"; tIdx = cur.pos; gs.msg = m;
+                        modal(cell, `کرێی ${r}$ت دا بە ${own.name}`, `دەتەوێت ${cell.name} لە ${own.name} بکڕیتەوە بە ${buyoutPrice}$؟`, `🤝 کڕینەوە (${buyoutPrice}$)`, "❌ نەخێر");
+                        moving = false; return ui();
+                    }
+                }
+            } else if (cell.name.includes("بەخت")) { return applyChance(cur, isBot); }
+            else if (cell.name.includes("قەرەباڵغی")) { cur.money -= 50; beep(180, 0.3); showMoneyAnim(-50); m += "گیرت خوارد لە قەرەباڵغیدا! -50$ 🚦 "; }
+            else if (cell.name.includes("ئازادی")) { m += "پشوویەکی ئارام لە پارکی ئازادی! 🌳 "; }
+            end(m);
+        }
+    }, 180);
+}
+
+document.getElementById("roll-btn").onclick = () => { if (!myId) return alert("سەرەتا پارچەی خۆت هەڵبژێرە!"); executeRoll(false); };
+
+function modal(c, desc, sub, yesTxt, noTxt) {
+    buildRentTable(c);
+    const yesBtn = document.getElementById("modal-confirm-btn");
+    yesBtn.classList.remove("hidden"); yesBtn.innerText = yesTxt || "✅ بەڵێ";
+    document.getElementById("modal-cancel-btn").innerText = noTxt || "❌ نەخێر";
+    document.getElementById("modal-img-box").style.backgroundImage = `url('${c.img}')`;
+    document.getElementById("modal-header-color").style.background = c.color;
+    document.getElementById("modal-title").innerText = c.name;
+    document.getElementById("modal-desc").innerText = desc;
+    document.getElementById("modal-sub").innerText = sub;
+    document.getElementById("action-modal").classList.remove("hidden");
+}
+
+document.getElementById("modal-confirm-btn").onclick = () => {
+    if (tIdx === null) return;
+    let cur = gs.players[gs.turn], cell = gs.board[tIdx];
+    const hCost = getHouseCost(cell);
+    if (act === "BUY") {
+        beep(650, 0.2); boom();
+        cur.money -= cell.price; cell.owner = cur.id; showMoneyAnim(-cell.price);
+        cur.props = cur.props ? cur.props + " • " + cell.name : cell.name;
+        document.getElementById("action-modal").classList.add("hidden"); tIdx = null;
+        end(`مبارەک بێت! ${cur.name} بووە خاوەنی ${cell.name}! 🏠`);
+    } else if (act === "HOUSE" || act === "BUILD_DIRECT") {
+        if (cur.money < hCost) return alert(`پارەی پێویستت نییە! تێچوو ${hCost}$ـە.`);
+        beep(650, 0.2); boom();
+        cur.money -= hCost; cell.houses = (cell.houses || 0) + 1; showMoneyAnim(-hCost);
+        const newR = getRentAmount(cell);
+        const label = cell.houses === 4 ? "هۆتێلی 🏨" : `خانووی ژمارە ${cell.houses} 🏠`;
+        if (act === "BUILD_DIRECT") {
+            gs.msg = `${cur.name} ${label} لە ${cell.name} دروست کرد! کرێ بوو بە ${newR}$`;
+            save(); showCityInfo(tIdx);
+        } else {
+            document.getElementById("action-modal").classList.add("hidden"); tIdx = null;
+            end(`${cur.name} ${label} لە ${cell.name} دروست کرد! کرێ بوو بە ${newR}$`);
+        }
+    } else if (act === "BUYOUT") {
+        const buyoutPrice = Math.round((cell.price + cell.houses * getHouseCost(cell)) * 1.5);
