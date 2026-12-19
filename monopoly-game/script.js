@@ -218,6 +218,7 @@ function nextTurnIdx() {
 }
 
 function end(m) {
+        gs.waiting = false;
     const cur = gs.players[gs.turn];
     if (cur.money <= 0) {
         const winner = gs.players.filter(p => p.active || p.id <= 2).sort((a, b) => b.money - a.money)[0];
@@ -278,7 +279,7 @@ function applyChance(cur, isBot) {
 
 function executeRoll(isBot) {
     let cur = gs.players[gs.turn];
-    if (!isBot && (!myId || cur.id !== myId || moving)) return;
+       if (!isBot && (!myId || cur.id !== myId || moving || gs.waiting)) return;
     moving = true; beep(380, 0.12);
     ["dice-1", "dice-2"].forEach(id => { const el = document.getElementById(id); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); });
     const n1 = Math.floor(Math.random() * 6) + 1, n2 = Math.floor(Math.random() * 6) + 1, f = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
@@ -334,6 +335,11 @@ function executeRoll(isBot) {
 document.getElementById("roll-btn").onclick = () => { if (!myId) return alert("سەرەتا پارچەی خۆت هەڵبژێرە!"); executeRoll(false); };
 
 function modal(c, desc, sub, yesTxt, noTxt) {
+        if (act === "BUY" || act === "HOUSE" || act === "BUYOUT") {
+        gs.waiting = true;
+        if (ref) ref.set(gs);
+    }
+
     buildRentTable(c);
     const yesBtn = document.getElementById("modal-confirm-btn");
     yesBtn.classList.remove("hidden"); yesBtn.innerText = yesTxt || "✅ بەڵێ";
