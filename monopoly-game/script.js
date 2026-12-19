@@ -197,7 +197,12 @@ function ui() {
     const cur = gs.players[gs.turn], ts = document.getElementById("current-player");
     ts.innerText = `${cur.icon} ${cur.name}`; ts.style.color = cur.color;
     document.getElementById("dice-1").innerText = gs.d1; document.getElementById("dice-2").innerText = gs.d2; document.getElementById("message").innerText = gs.msg;
-    const btn = document.getElementById("roll-btn"); btn.disabled = moving || cur.bot || (myId && cur.id !== myId); btn.style.opacity = btn.disabled ? "0.5" : "1"; btn.innerText = cur.bot ? "🤖 نۆرەی ڕۆبۆتە..." : btn.disabled ? "⏳ چاوەڕێ بە..." : "🎲 زار هەڵبدە";
+    const btn = document.getElementById("roll-btn");
+    const isMyTurn = (myId && cur.id === myId && !moving && !cur.bot);
+    btn.disabled = !isMyTurn; btn.style.opacity = btn.disabled ? "0.5" : "1";
+    btn.classList.toggle("my-turn-pulse", isMyTurn);
+    btn.innerText = cur.bot ? "🤖 نۆرەی ڕۆبۆتە..." : isMyTurn ? "🔔 نۆرەی تۆیە! زار هەڵبدە" : "⏳ نۆرەی بەرامبەرە...";
+
     const cb = document.getElementById("chat-messages");
     cb.innerHTML = gs.chat ? gs.chat.split("|||").map(l => `<div class="chat-msg">${l}</div>`).join("") : ""; cb.scrollTop = cb.scrollHeight;
     if (gs.emo && gs.emo !== lastEmo) { lastEmo = gs.emo; const pop = document.getElementById("reaction-popup"); pop.innerText = gs.emo.split("_")[0]; pop.classList.remove("hidden"); setTimeout(() => pop.classList.add("hidden"), 1200); }
@@ -284,7 +289,7 @@ function executeRoll(isBot) {
         steps++; beep(500 + steps * 20, 0.06);
         let old = cur.pos; cur.pos = (cur.pos + 1) % gs.board.length;
         if (cur.pos < old) passedGo = true;
-        ui();
+        save();
         if (steps >= tot) {
             clearInterval(stepTimer);
             let m = `${cur.name} (${tot})ی هێنا و گەیشتە ${gs.board[cur.pos].name}. `;
