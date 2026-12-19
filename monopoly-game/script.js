@@ -1,4 +1,4 @@
-const host = "https://gstatic.com";
+const host = "gstatic.com";
 const ver = "10.12.2";
 const fbBase = `https://${host}/firebasejs/${ver}/`;
 const pId = "kurdish-monopoly-5a51e";
@@ -6,7 +6,7 @@ const pId = "kurdish-monopoly-5a51e";
 const firebaseConfig = {
     apiKey: "AIzaSyC5CH3c3rxh25SClbwGuWJ46JTFgrH3zqc",
     authDomain: `${pId}.firebaseapp.com`,
-    databaseURL: `https://${pId}https://firebaseio.com`,
+    databaseURL: `https://${pId}-default-rtdb.firebaseio.com`,
     projectId: pId,
     storageBucket: `${pId}.firebasestorage.app`,
     messagingSenderId: "1092925904966",
@@ -55,10 +55,9 @@ const initialBoard = [
     { name: "سەرانە (100)", type: "tax", price: 100, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 11, col: 3 },
     { name: "عەقاری", type: "prop", price: 400, rent: 50, houseCost: 200, houses: 0, group: "purple", owner: 0, color: "#8e44ad", row: 11, col: 2 }
 ];
-
 const initialPlayers = [
-    { id: 1, name: "یاریزانی ١", pos: 0, money: 1500, color: "#ff7675", class: "p1-token", properties: [], inJail: false, jailTurns: 0, doublesCount: 0 },
-    { id: 2, name: "یاریزانی ٢", pos: 0, money: 1500, color: "#74b9ff", class: "p2-token", properties: [], inJail: false, jailTurns: 0, doublesCount: 0 }
+    { id: 1, name: "یاریزانی ١", pos: 0, money: 1500, color: "#ff7675", class: "p1-token", properties: new Array(), inJail: false, jailTurns: 0, doublesCount: 0 },
+    { id: 2, name: "یاریزانی ٢", pos: 0, money: 1500, color: "#74b9ff", class: "p2-token", properties: new Array(), inJail: false, jailTurns: 0, doublesCount: 0 }
 ];
 
 let gameState = {
@@ -134,3 +133,214 @@ function updateUI() {
     gameState.players.forEach(p => {
         document.getElementById(`p${p.id}-money`).innerText = p.money;
         const list = p.properties || new Array();
+        document.getElementById(`p${p.id}-props`).innerText = (list.length > 0 ? list.join("، ") : "هیچ") + (p.inJail ? " ⛓️(لە زیندان)" : "");
+    });
+
+    gameState.board.forEach((cell, idx) => {
+        document.getElementById(`owner-${idx}`).innerText = cell.owner === 1 ? "🔴" : (cell.owner === 2 ? "🔵" : "");
+        const hEl = document.getElementById(`houses-${idx}`);
+        if (hEl) hEl.innerText = cell.houses === 5 ? "🏨" : (cell.houses > 0 ? "🏠".repeat(cell.houses) : "");
+    });
+
+    document.querySelectorAll(".tokens").forEach(el => el.innerHTML = "");
+    gameState.players.forEach(p => {
+        const box = document.getElementById(`tokens-${p.pos}`);
+        if (box) {
+            const t = document.createElement("div");
+            t.className = `token ${p.class}`;
+            t.id = `token-p${p.id}`;
+            box.appendChild(t);
+        }
+    });
+
+    const cur = gameState.players[gameState.currentPlayerIndex];
+    const turnSpan = document.getElementById("current-player");
+    turnSpan.innerText = cur.name;
+    turnSpan.style.color = cur.color;
+
+    document.getElementById("die1").innerText = gameState.die1 || "🎲";
+    document.getElementById("die2").innerText = gameState.die2 || "🎲";
+    document.getElementById("message").innerText = gameState.message;
+
+    document.getElementById("p1-card").classList.toggle("active-turn", gameState.currentPlayerIndex === 0);
+    document.getElementById("p2-card").classList.toggle("active-turn", gameState.currentPlayerIndex === 1);
+
+    const isMyTurn = myPlayerId && cur.id === myPlayerId && !isAnimating;
+    const rollBtn = document.getElementById("roll-btn");
+    rollBtn.disabled = !isMyTurn;
+    rollBtn.style.opacity = isMyTurn ? "1" : "0.5";
+    rollBtn.innerText = isAnimating ? "دەجووڵێت..." : (isMyTurn ? "🎲 زار هەڵبدە" : "چاوەڕێی یاریزانەکەی تر بە...");
+
+    const bailBtn = document.getElementById("bail-btn");
+    if (bailBtn) bailBtn.style.display = (isMyTurn && cur.inJail && cur.money >= 50) ? "inline-block" : "none";
+
+    const buildBtn = document.getElementById("build-btn");
+    if (buildBtn) buildBtn.style.display = (isMyTurn && getPlayerMonopolies(cur.id).length > 0) ? "inline-block" : "none";
+}
+const bailBtn = document.getElementById("bail-btn");
+if (bailBtn) {
+    bailBtn.onclick = () => {
+        const cur = gameState.players[gameState.currentPlayerIndex];
+        if (cur.inJail && cur.money >= 50) {
+            cur.money -= 50;
+            cur.inJail = false;
+            cur.jailTurns = 0;
+            gameState.message = `${cur.name} 50 دیناری دا و لە زیندان دەرچوو!`;
+            saveGameState();
+        }
+    };
+}
+
+const buildBtn = document.getElementById("build-btn");
+if (buildBtn) {
+    buildBtn.onclick = () => {
+        const cur = gameState.players[gameState.currentPlayerIndex];
+        const monos = getPlayerMonopolies(cur.id);
+        const list = gameState.board.filter(c => monos.includes(c.group) && c.houses < 5);
+        if (list.length === 0) return alert("هەموو گەڕەکەکانت بوونەتە هۆتێل 🏨!");
+        const txt = list.map((c, i) => `${i + 1}. ${c.name} (${c.houseCost} دینار)`).join("\n");
+        const idx = parseInt(prompt(`ژمارەی گەڕەک بنووسە:\n${txt}`)) - 1;
+        if (!isNaN(idx) && list[idx] && cur.money >= list[idx].houseCost) {
+            cur.money -= list[idx].houseCost;
+            list[idx].houses += 1;
+            gameState.message = `${cur.name} خانووی لە ${list[idx].name} دروست کرد!`;
+            saveGameState();
+        }
+    };
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+document.getElementById("roll-btn").onclick = async () => {
+    if (isAnimating || !myPlayerId) return;
+    let cur = gameState.players[gameState.currentPlayerIndex];
+    if (cur.id !== myPlayerId) return;
+
+    isAnimating = true;
+    updateUI();
+
+    const d1El = document.getElementById("die1");
+    const d2El = document.getElementById("die2");
+    d1El.classList.add("rolling-dice");
+    d2El.classList.add("rolling-dice");
+
+    const d1 = Math.floor(Math.random() * 6) + 1;
+    const d2 = Math.floor(Math.random() * 6) + 1;
+    const isDouble = (d1 === d2);
+    const steps = d1 + d2;
+
+    await sleep(600);
+    d1El.classList.remove("rolling-dice");
+    d2El.classList.remove("rolling-dice");
+    gameState.die1 = d1;
+    gameState.die2 = d2;
+
+    if (cur.inJail) {
+        if (isDouble) {
+            cur.inJail = false;
+            cur.jailTurns = 0;
+        } else {
+            cur.jailTurns = (cur.jailTurns || 0) + 1;
+            if (cur.jailTurns >= 3) { cur.money -= 50; cur.inJail = false; cur.jailTurns = 0; }
+            else {
+                gameState.message = `${cur.name} لە زیندان مایەوە (${cur.jailTurns}/3).`;
+                gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % 2;
+                isAnimating = false;
+                return saveGameState();
+            }
+        }
+    } else if (isDouble) {
+        cur.doublesCount = (cur.doublesCount || 0) + 1;
+        if (cur.doublesCount >= 3) {
+            cur.pos = 10; cur.inJail = true; cur.doublesCount = 0;
+            gameState.message = `${cur.name} ٣ جار جووتی هێنا و چووە زیندان!`;
+            gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % 2;
+            isAnimating = false;
+            return saveGameState();
+        }
+    } else {
+        cur.doublesCount = 0;
+    }
+
+    let passedGo = false;
+    for (let i = 0; i < steps; i++) {
+        let next = (cur.pos + 1) % 40;
+        if (next === 0) passedGo = true;
+        cur.pos = next;
+        updateUI();
+        const t = document.getElementById(`token-p${cur.id}`);
+        if (t) t.classList.add("hopping");
+        await sleep(200);
+    }
+
+    let msg = `${cur.name} (${d1}+${d2}=${steps}) چووە سەر ${gameState.board[cur.pos].name}. `;
+    if (passedGo) { cur.money += 200; msg += "+200 دیناری (بڕۆ) وەرگرت! "; }
+
+    const cell = gameState.board[cur.pos];
+    if (["prop", "bus", "util"].includes(cell.type)) {
+        if (cell.owner === 0 && cur.money >= cell.price) {
+            if (confirm(`${cur.name}، دەتەوێت (${cell.name}) بکڕیت بە ${cell.price} دینار؟`)) {
+                cur.money -= cell.price;
+                cell.owner = cur.id;
+                if (!cur.properties) cur.properties = new Array();
+                cur.properties.push(cell.name);
+                msg += `${cell.name}ـی کڕی! `;
+            }
+        } else if (cell.owner !== 0 && cell.owner !== cur.id) {
+            const owner = gameState.players.find(p => p.id === cell.owner);
+            const rent = calculateRent(cell, steps);
+            cur.money -= rent;
+            owner.money += rent;
+            msg += `کرێی ${rent} دیناری دا بە ${owner.name}! `;
+        }
+    } else if (cell.type === "tax") {
+        cur.money -= cell.price;
+        msg += `${cell.price} دینار باجی دا! `;
+    } else if (cell.type === "chance" || cell.type === "luck") {
+        const luck = Math.random() > 0.5 ? 100 : -50;
+        cur.money += luck;
+        msg += luck > 0 ? "بەختت هەبوو! +100 دینار 🎉 " : "غەرامە کرای! -50 دینار 💸 ";
+    } else if (cell.name.includes("بڕۆ بۆ بەندیخانە")) {
+        cur.pos = 10; cur.inJail = true;
+        msg += "نێردرایت بۆ بەندیخانە! ⛓️ ";
+    }
+
+    if (cur.money <= 0) msg = `یاری کۆتایی هات! ${cur.name} مایەپووچ بوو!`;
+    if (isDouble && !cur.inJail && cur.money > 0) msg += "(جووتە زار! نۆرەیەکی ترت هەیە 🎲)";
+    else gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % 2;
+
+    gameState.message = msg;
+    isAnimating = false;
+    saveGameState();
+};
+
+document.getElementById("reset-btn").onclick = () => {
+    if (confirm("یارییەکە لە سەرەتاوە دەست پێبکەیتەوە؟")) {
+        gameState = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), currentPlayerIndex: 0, die1: 1, die2: 1, message: "یارییەکی نوێ دەستی پێکرد!" };
+        saveGameState();
+    }
+};
+
+updateUI();
+
+async function connectFirebase() {
+    try {
+        const { initializeApp } = await import(fbBase + "firebase-app.js");
+        const { getDatabase, ref, set, onValue } = await import(fbBase + "firebase-database.js");
+        const app = initializeApp(firebaseConfig);
+        db = getDatabase(app);
+        gameRef = ref(db, "monopoly_sulaymaniyah_room");
+        setFn = set;
+        onValue(gameRef, snap => {
+            const data = snap.val();
+            if (data) {
+                gameState = data;
+                gameState.players.forEach(p => { if (!p.properties) p.properties = new Array(); });
+                updateUI();
+            } else {
+                saveGameState();
+            }
+        });
+    } catch (e) { console.error(e); }
+}
+connectFirebase();
