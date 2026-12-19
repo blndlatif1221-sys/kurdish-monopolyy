@@ -93,3 +93,46 @@ body.night-mode .status-banner { background: #2c1e16; color: #f5ebd6; border-col
 @keyframes popBounce { 0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; } 40% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; } 100% { transform: translate(-50%, -70%) scale(0.9); opacity: 0; } }
 .confetti-box { position: fixed; inset: 0; pointer-events: none; z-index: 150; overflow: hidden; }
 confetti-piece { position: absolute; width: 8px; height: 8px; top: -10px; animation: fall 2.2s linear forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(26, 17, 11, 0.85); display: flex; justify-content: center; align-items: center; z-index: 100; padding: 15px; }
+.modal-card { background: #fdf8ee; color: #2c1e16; width: 92%; max-width: 340px; border-radius: 18px; overflow: hidden; text-align: center; border: 3px solid #5d4037; box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
+.modal-img-box { height: 105px; width: 100%; background-size: cover; background-position: center; position: relative; }
+.modal-color-strip { height: 14px; width: 100%; position: absolute; bottom: 0; border-top: 1.5px solid #5d4037; }
+.modal-card h2 { margin: 12px 0 4px 0; font-size: 20px; } .modal-price { font-size: 14px; color: #1b5e20; margin-bottom: 8px; font-weight: bold; }
+.rent-table { background: #efe4ce; margin: 0 16px 10px 16px; border-radius: 10px; padding: 8px 12px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; border: 1px solid #bcaaa4; }
+.rent-row { display: flex; justify-content: space-between; padding: 3px 6px; border-radius: 6px; color: #4e342e; }
+.rent-row.current-lvl { background: #fde8e8; color: #8e1b1b; font-weight: bold; }
+.modal-rent { font-size: 12px; color: #8e1b1b; margin: 0 16px 14px 16px; font-weight: bold; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 18px 18px 18px; justify-content: center; }
+.btn-buy { width: 100%; background: #1b5e20; color: #fdf8ee; padding: 12px; font-size: 14px; border-radius: 10px; }
+.btn-sell { flex: 1; background: #8e1b1b; color: #fdf8ee; padding: 11px; font-size: 13px; border-radius: 10px; }
+.btn-skip { flex: 1; background: #5d4037; color: #fdf8ee; padding: 11px; font-size: 13px; border-radius: 10px; }
+.chance-banner { background: #f4ebd9; padding: 14px; margin: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: bold; color: #2c1e16; line-height: 1.6; border: 2px solid #d4af37; }
+.postcard-win { background: linear-gradient(135deg, #f4ebd9, #e6d5b8); border: 2px solid #d4af37; border-radius: 14px; padding: 14px; margin: 10px 16px; }
+.postcard-title { font-size: 18px; color: #8e1b1b; font-weight: bold; margin-bottom: 6px; }
+
+@media (max-width: 820px) {
+body { padding: 6px; }
+.top-bar { flex-direction: column; padding: 8px; gap: 6px; }
+.game-layout { flex-direction: column-reverse; align-items: center; gap: 12px; }
+.board-stage { width: 100%; display: flex; justify-content: center; perspective: none; padding-bottom: 4px; }
+.board, .board.is-3d { transform: none !important; grid-template-columns: repeat(7, 13.1vw); grid-template-rows: repeat(7, 14.8vw); gap: 2px; padding: 4px; border-radius: 10px; box-shadow: 0 5px 0 #2c1e16; }
+.cell { border-radius: 4px; border-width: 1px; }
+.color-bar { height: 11px; font-size: 7px; }
+.cell-name { font-size: 7.5px; line-height: 1.05; }
+.cell-price { font-size: 6.5px; padding: 0 2px; }
+.owner-flag { font-size: 6px; padding: 0 2px; }
+.token { width: 13px; height: 13px; font-size: 7.5px; border-width: 1px; }
+.center-hub { padding: 4px; gap: 3px; border-radius: 8px; }
+.mountain-line { font-size: 7.5px; }
+.center-red-banner { font-size: 11px; padding: 3px 10px; }
+.my-role { font-size: 9px; padding: 1px 8px; }
+.turn-indicator { font-size: 10px; }
+.dice-row { gap: 6px; }
+.dice { width: 32px; height: 32px; font-size: 17px; border-radius: 7px; border-width: 1.5px; }
+.btn-roll { padding: 6px 8px; font-size: 10px; width: 94%; }
+.status-banner { font-size: 8.5px; padding: 4px; width: 96%; line-height: 1.2; }
+.sidebar { width: 100%; }
+}
+
