@@ -325,3 +325,15 @@ button:active {
     .card-deck { display: none; }
     .player-card { width: 45%; padding: 10px; }
 }
+.houses-row {
+    font-size: 8px;
+    line-height: 1;
+    height: 10px;
+}
+
+.action-btn {
+    font-size: 15px;
+    padding: 10px 18px;
+    border-radius: 10px;
+}
+
