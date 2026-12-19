@@ -415,39 +415,65 @@ function sendChat() { const inp = document.getElementById("chat-input"), txt = i
 document.getElementById("send-chat-btn").onclick = sendChat; document.getElementById("chat-input").onkeypress = e => { if (e.key === "Enter") sendChat(); };
 document.getElementById("reset-btn").onclick = () => { if (confirm("دەستپێکردنەوەی یاری نوێ؟")) { gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "بەخێربێیت، چایەک لێنێ و دەست پێبکە!", chat: "", emo: "" }; save(); } };
 ui();
-const kurdishSongs = [
-    { title: "📻 ڕادیۆی کوردەواری - حەسەن زیرەک و ڕەسەن", url: atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQvdmlkZW9zZXJpZXM/bGlzdD1QTDh5YTVjMnY5YjNuNG01azZqN2g4ZzlmMWRzMmE=") },
-    { title: "🌼 حەسەن زیرەک - نەورۆز", url: atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQvSGRtZ2tXalM0M2M/YXV0b3BsYXk9MQ==") },
-    { title: "⛰️ حەسەن دەرزی - گۆرانی ڕەسەن", url: atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQvWnJ6Y1ZfUXJ4Zms/YXV0b3BsYXk9MQ==") },
-    { title: "🦋 مەزهەر خالقی - پەپوولەی ئازاد", url: atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQvWldxX211bTByalU/YXV0b3BsYXk9MQ==") },
-    { title: "🌹 عەباس کەمەندی - سەبری گوڵفرۆش", url: atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQvOG11UnJfV1V6bnc/YXV0b3BsYXk9MQ==") }
+let stations = [
+    { name: "📻 ڕادیۆی گۆرانیی ڕەسەن (حەسەن زیرەک و مەزهەر خالقی)", url: "" },
+    { name: "📻 ڕادیۆی کوردستان - مۆسیقای کلاسیک", url: "" },
+    { name: "📻 ڕادیۆی سلێمانی - گۆرانیی کوردەواری", url: "" }
 ];
-let songIdx = 1, isRadioPlaying = false;
+let stationIdx = 0, isRadioPlaying = false;
+const audioPlayer = document.getElementById("kurdish-audio");
 
-function updateRadio(autoPlay) {
-    const song = kurdishSongs[songIdx];
-    document.getElementById("radio-track-name").innerText = song.title;
-    const holder = document.getElementById("yt-radio-holder");
+fetch("https://radio-browser.info")
+    .then(r => r.json())
+    .then(data => {
+        const valid = data.filter(s => s.url_resolved && s.url_resolved.startsWith("https://"));
+        if (valid.length > 0) {
+            stations = valid.map(s => ({
+                name: "📻 " + (s.name.trim() || "ڕادیۆی کوردەواری"),
+                url: s.url_resolved
+            }));
+            document.getElementById("radio-track-name").innerText = stations[0].name;
+        }
+    }).catch(() => {});
+
+function toggleRadio(forcePlay) {
+    const st = stations[stationIdx];
     const playBtn = document.getElementById("radio-play-btn");
-    if (autoPlay) {
-        isRadioPlaying = true;
-        playBtn.innerText = "⏸️ وەستان";
-        holder.innerHTML = `<iframe width="100%" height="135" src="${song.url}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    const status = document.getElementById("radio-status");
+    document.getElementById("radio-track-name").innerText = st.name;
+
+    if (!st.url) {
+        status.innerText = "⏳ چاوەڕێ بە...";
+        return;
+    }
+
+    if (forcePlay || !isRadioPlaying) {
+        audioPlayer.src = st.url;
+        audioPlayer.play().then(() => {
+            isRadioPlaying = true;
+            playBtn.innerText = "⏸️ وەستان";
+            status.innerText = "🔊 پەخشی ڕاستەوخۆ";
+        }).catch(() => {
+            stationIdx = (stationIdx + 1) % stations.length;
+            toggleRadio(true);
+        });
     } else {
+        audioPlayer.pause();
         isRadioPlaying = false;
         playBtn.innerText = "▶️ لێدان";
-        holder.innerHTML = "";
+        status.innerText = "● وەستاوە";
     }
 }
 
-document.getElementById("radio-play-btn").onclick = () => updateRadio(!isRadioPlaying);
+document.getElementById("radio-play-btn").onclick = () => toggleRadio(false);
 document.getElementById("radio-next-btn").onclick = () => {
-    songIdx = (songIdx + 1) % kurdishSongs.length;
-    updateRadio(true);
+    stationIdx = (stationIdx + 1) % stations.length;
+    toggleRadio(true);
 };
 document.getElementById("radio-prev-btn").onclick = () => {
-    songIdx = (songIdx - 1 + kurdishSongs.length) % kurdishSongs.length;
-    updateRadio(true);
+    stationIdx = (stationIdx - 1 + stations.length) % stations.length;
+    toggleRadio(true);
 };
+
 
 
