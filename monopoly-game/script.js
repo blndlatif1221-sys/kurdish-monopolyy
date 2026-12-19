@@ -75,7 +75,7 @@ initialBoard.forEach((c, i) => {
     boardEl.appendChild(d);
 });
 
-try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_slemani_culture_v1"); ref.on("value", s => { if (s.val() && !moving) { gs = s.val(); ui(); checkBotTurn(); } else if (!s.val()) { save(); } }); } } catch (e) {}
+try { if (typeof firebase !== "undefined") { firebase.initializeApp(firebaseConfig); ref = firebase.database().ref("monopoly_slemani_culture_v1"); ref.on("value", s => { if (s.val() && !moving) { gs = s.val(); if (!myId) autoAssignPlayer(); ui(); checkBotTurn(); } else if (!s.val()) { save(); autoAssignPlayer(); } }); } } catch (e) {}
 
 function pick(id) {
     myId = id; beep(520, 0.15);
@@ -88,6 +88,21 @@ document.getElementById("select-p1").onclick = () => pick(1);
 document.getElementById("select-p2").onclick = () => pick(2);
 document.getElementById("select-p3").onclick = () => pick(3);
 document.getElementById("select-p4").onclick = () => pick(4);
+function autoAssignPlayer() {
+    if (myId) return;
+    const freeSlot = gs.players.find(p => !p.active && (!mode2P || p.id <= 2));
+    if (freeSlot) {
+        myId = freeSlot.id;
+        freeSlot.active = true;
+        freeSlot.bot = false;
+        document.getElementById("role-selector").classList.add("hidden");
+        const b = document.getElementById("my-role-badge");
+        b.classList.remove("hidden");
+        b.innerText = `تۆ: ${freeSlot.icon} ${freeSlot.name}`;
+        save();
+    }
+}
+
 
 document.getElementById("add-bot-btn").onclick = () => {
     const slot = gs.players.find(p => !p.active && p.id !== myId && (!mode2P || p.id <= 2));
