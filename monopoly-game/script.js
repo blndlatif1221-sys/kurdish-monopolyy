@@ -74,7 +74,7 @@ const chanceCards = [
     { text: "غەرامەی خێرایی لێخوڕین! 50 دینار بدە.", action: (p) => { p.money -= 50; } },
     { text: "کارتی دەرچوون لە بەندیخانە بەخۆڕایی! هەڵیبگرە بۆ کاتی پێویست.", action: (p) => { p.getOutOfJailCards = (p.getOutOfJailCards || 0) + 1; } },
     { text: "سەردانی عەقاری بکە! ڕاستەوخۆ بچۆ سەر عەقاری.", action: (p, state) => { moveDirect(p, 39, true, state); } },
-    { text: "بگەڕێرەوە ٣ هەنگاو بۆ دواوە!", action: (p, state) => { p.pos = (p.pos - 3 + 40) % 40; } },
+    { text: "بگەڕێرەوە ٣ هەنگاو بۆ دواوە!", action: (p) => { p.pos = (p.pos - 3 + 40) % 40; } },
     { text: "چاککردنەوەی گشتی: بۆ هەر خانوویەک 25 دینار و بۆ هەر هۆتێلێک 100 دینار بدە.", action: (p, state) => { payRepairs(p, state, 25, 100); } }
 ];
 
@@ -105,7 +105,6 @@ let db = null;
 let gameRef = null;
 let setFn = null;
 
-// دروستکردنی ٤٠ خانەکە
 const boardEl = document.getElementById("board");
 initialBoard.forEach((cell, index) => {
     const cellDiv = document.createElement("div");
@@ -149,7 +148,6 @@ function saveGameState() {
     updateUI();
 }
 
-// پشکنینی مۆنۆپۆلی (ئایا هەموو گەڕەکەکانی یەک ڕەنگی هەیە؟)
 function getPlayerMonopolies(playerId) {
     const groups = {};
     gameState.board.forEach((cell, idx) => {
@@ -167,7 +165,6 @@ function getPlayerMonopolies(playerId) {
     return ownedGroups;
 }
 
-// هەژمارکردنی کرێ بەپێی یاسای مۆنۆپۆلی
 function calculateRent(cell, diceSum) {
     if (cell.type === "prop") {
         const monopolies = getPlayerMonopolies(cell.owner);
@@ -271,7 +268,6 @@ function updateUI() {
         rollBtn.innerText = currentPlayer.inJail ? "🎲 زار هەڵبدە (بۆ دەرچوون)" : "🎲 زار هەڵبدە";
     }
 
-    // نیشاندانی دوگمەی دەرچوون لە زیندان
     const bailBtn = document.getElementById("bail-btn");
     if (bailBtn) {
         if (isMyTurn && currentPlayer.inJail && (currentPlayer.money >= 50 || currentPlayer.getOutOfJailCards > 0)) {
@@ -282,7 +278,6 @@ function updateUI() {
         }
     }
 
-    // نیشاندانی دوگمەی دروستکردنی خانوو ئەگەر مۆنۆپۆلی هەبێت
     const buildBtn = document.getElementById("build-btn");
     if (buildBtn) {
         const monopolies = getPlayerMonopolies(currentPlayer.id);
@@ -290,7 +285,6 @@ function updateUI() {
     }
 }
 
-// دوگمەی دەرچوون لە زیندان
 const bailBtnEl = document.getElementById("bail-btn");
 if (bailBtnEl) {
     bailBtnEl.addEventListener("click", () => {
@@ -304,3 +298,11 @@ if (bailBtnEl) {
             gameState.message = `${currentPlayer.name} کارتی دەرچوون لە زیندانی بەکارهێنا و ئازاد بوو!`;
         } else if (currentPlayer.money >= 50) {
             currentPlayer.money -= 50;
+            currentPlayer.inJail = false;
+            currentPlayer.jailTurns = 0;
+            gameState.message = `${currentPlayer.name} 50 دیناری دا و لە بەندیخانە دەرچوو!`;
+        }
+        saveGameState();
+    });
+}
+
