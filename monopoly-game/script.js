@@ -1,4 +1,4 @@
-const host = "gstatic.com";
+const host = "https://gstatic.com";
 const ver = "10.12.2";
 const fbBase = `https://${host}/firebasejs/${ver}/`;
 
@@ -14,7 +14,6 @@ const firebaseConfig = {
     appId: "1:1092925904966:web:f3e36affccc1c8324ed247"
 };
 
-// هەموو ٤٠ خانەکە رێک وەک وێنەی تەختەکەت (لە گۆشەی خوارەوەی چەپ بەرەو سەرەوە)
 const initialBoard = [
     // ڕیزی چەپ (لە خوارەوە بۆ سەرەوە)
     { name: "بڕۆ ⬅️", type: "corner", price: 0, rent: 0, owner: 0, color: "transparent", row: 11, col: 1 },
@@ -143,7 +142,6 @@ function updateUI() {
         else ownerEl.innerText = "";
     });
 
-    // دانانی پۆڵی یاریزانەکان
     document.querySelectorAll(".tokens").forEach(el => el.innerHTML = "");
     gameState.players.forEach(player => {
         const tokenContainer = document.getElementById(`tokens-${player.pos}`);
@@ -179,10 +177,8 @@ function updateUI() {
     }
 }
 
-// فەنکشنی یارمەتیدەر بۆ وەستانی کاتی (بۆ ئەنیمەیشن)
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-// هەڵدانی زار و جووڵەی هەنگاو بە هەنگاو
 document.getElementById("roll-btn").addEventListener("click", async () => {
     if (isAnimating) return;
     if (!myPlayerId) {
@@ -196,5 +192,10 @@ document.getElementById("roll-btn").addEventListener("click", async () => {
     isAnimating = true;
     updateUI();
 
-    // ١. ئەنیمەیشنی خولانەوەی زارەکان
+    // ئەنیمەیشنی خولانەوەی زارەکان
     const die1El = document.getElementById("die1");
+    const die2El = document.getElementById("die2");
+    die1El.classList.add("rolling-dice");
+    die2El.classList.add("rolling-dice");
+
+    const d1 = Math.floor(Math.random() * 6) + 1;
