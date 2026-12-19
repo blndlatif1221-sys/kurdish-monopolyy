@@ -96,4 +96,43 @@ body.night-mode .status-banner { background: #2c1e16; color: #f5ebd6; border-col
 .btn-skip { flex: 1; background: #5d4037; color: #fdf8ee; padding: 11px; font-size: 13px; border-radius: 10px; }
 .my-turn-pulse { animation: pulseGlow 1.2s infinite; border-color: #fbbf24 !important; background: #15803d !important; }
 @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); transform: scale(1); } 50% { box-shadow: 0 0 18px 6px rgba(212, 175, 55, 0.4); transform: scale(1.04); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); transform: scale(1); } }
-
+/* ڕێکخستنی تەواوەتی و مەزبووتی شاشەی مۆبایل */
+@media (max-width: 768px) {
+    body { padding: 8px; overflow-x: hidden; }
+    .main-wrapper { width: 100%; max-width: 100%; }
+    .top-bar { flex-direction: column; gap: 8px; padding: 10px; text-align: center; }
+    .top-actions { justify-content: center; width: 100%; }
+    .top-actions button { padding: 6px 8px; font-size: 11px; }
+    
+    .game-layout { flex-direction: column-reverse; align-items: center; gap: 14px; }
+    .board-stage { width: 100%; display: flex; justify-content: center; padding-bottom: 6px; perspective: none; }
+    .board, .board.is-3d { 
+        transform: none !important; 
+        grid-template-columns: repeat(7, 12.6vw); 
+        grid-template-rows: repeat(7, 14.5vw); 
+        gap: 2px; 
+        padding: 5px; 
+        border-radius: 12px;
+        box-shadow: 0 6px 0 #2c1e16;
+    }
+    .cell { border-radius: 5px; border-width: 1px; }
+    .color-bar { height: 11px; font-size: 7px; }
+    .cell-name { font-size: 7.5px; line-height: 1.1; font-weight: bold; }
+    .cell-price { font-size: 7px; padding: 0px 3px; }
+    .owner-flag { font-size: 6px; padding: 0px 2px; }
+    .token { width: 14px; height: 14px; font-size: 8px; border-width: 1px; }
+    
+    .center-hub { padding: 4px; gap: 3px; border-radius: 8px; }
+    .mountain-line { font-size: 8px; }
+    .center-red-banner { font-size: 11px; padding: 3px 10px; transform: none; }
+    .name-input { width: 95%; padding: 4px; font-size: 10px; margin-bottom: 3px; }
+    .role-buttons button { padding: 4px 6px; font-size: 10px; }
+    .turn-indicator { font-size: 10px; }
+    .dice-row { gap: 6px; }
+    .dice { width: 32px; height: 32px; font-size: 17px; border-radius: 8px; border-width: 1.5px; }
+    .btn-roll { padding: 6px 10px; font-size: 10px; width: 92%; }
+    .status-banner { font-size: 9px; padding: 4px 6px; width: 96%; line-height: 1.2; }
+    
+    .sidebar { width: 100%; }
+    .modal-card { width: 92%; max-width: 340px; }
+}
