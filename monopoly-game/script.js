@@ -415,3 +415,39 @@ function sendChat() { const inp = document.getElementById("chat-input"), txt = i
 document.getElementById("send-chat-btn").onclick = sendChat; document.getElementById("chat-input").onkeypress = e => { if (e.key === "Enter") sendChat(); };
 document.getElementById("reset-btn").onclick = () => { if (confirm("دەستپێکردنەوەی یاری نوێ؟")) { gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "بەخێربێیت، چایەک لێنێ و دەست پێبکە!", chat: "", emo: "" }; save(); } };
 ui();
+const kurdishSongs = [
+    { title: "حەسەن زیرەک - نەورۆز 🌼", id: "6r8x2v7z1qQ" },
+    { title: "حەسەن دەرزی - ئامێزی وڵات ⛰️", id: "5q2v9k8m1nE" },
+    { title: "مەزهەر خالقی - پەپوولەی ئازاد 🦋", id: "9x4c7v2b8nM" },
+    { title: "عەباس کەمەندی - سەبری گوڵفرۆش 🌹", id: "3z8x5c2v9bN" },
+    { title: "حەسەن زیرەک - کرماشان شاری شیرینم 🎶", id: "7m4n9b2v5cX" },
+    { title: "حەسەن دەرزی - بۆکانی جوان 🥁", id: "2k8j5h9g4fD" }
+];
+let songIdx = 0, isRadioPlaying = false;
+
+function updateRadio(autoPlay) {
+    const song = kurdishSongs[songIdx];
+    document.getElementById("radio-track-name").innerText = song.title;
+    const holder = document.getElementById("yt-radio-holder");
+    const playBtn = document.getElementById("radio-play-btn");
+    if (autoPlay) {
+        isRadioPlaying = true;
+        playBtn.innerText = "⏸️ وەستان";
+        holder.innerHTML = `<iframe width="10" height="10" src="https://youtube.com{song.id}?autoplay=1" allow="autoplay"></iframe>`;
+    } else {
+        isRadioPlaying = false;
+        playBtn.innerText = "▶️ لێدان";
+        holder.innerHTML = "";
+    }
+}
+
+document.getElementById("radio-play-btn").onclick = () => updateRadio(!isRadioPlaying);
+document.getElementById("radio-next-btn").onclick = () => {
+    songIdx = (songIdx + 1) % kurdishSongs.length;
+    updateRadio(true);
+};
+document.getElementById("radio-prev-btn").onclick = () => {
+    songIdx = (songIdx - 1 + kurdishSongs.length) % kurdishSongs.length;
+    updateRadio(true);
+};
+
