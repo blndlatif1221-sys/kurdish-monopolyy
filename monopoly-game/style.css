@@ -90,3 +90,7 @@ body.night-mode .status-banner { background: #2c1e16; color: #f5ebd6; border-col
 .modal-overlay { position: fixed; inset: 0; background: rgba(26, 17, 11, 0.85); display: flex; justify-content: center; align-items: center; z-index: 100; padding: 15px; }
 .modal-card { background: #fdf8ee; color: #2c1e16; width: 340px; border-radius: 18px; overflow: hidden; text-align: center; border: 3px solid #5d4037; box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
 .modal-img-box { height: 110px; width: 100%; background-size: cover; background-position: center; position: relative; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 18px 18px 18px; justify-content: center; }
+.btn-buy { width: 100%; background: #1b5e20; color: #fdf8ee; padding: 12px; font-size: 14px; border-radius: 10px; box-shadow: 0 3px 0 #0d3b10; }
+.btn-sell { flex: 1; background: #8e1b1b; color: #fdf8ee; padding: 11px; font-size: 13px; border-radius: 10px; }
+.btn-skip { flex: 1; background: #5d4037; color: #fdf8ee; padding: 11px; font-size: 13px; border-radius: 10px; }
