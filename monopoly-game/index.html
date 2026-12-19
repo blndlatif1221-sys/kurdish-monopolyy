@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مۆنۆپۆلی سلێمانی - PRO 3D</title>
+    <title>مۆنۆپۆلی سلێمانی - یادگاری و کەلتوور</title>
     <link rel="stylesheet" href="style.css">
     <script>
         document.write('<script src="' + atob("aHR0cHM6Ly93d3cuZ3N0YXRpYy5jb20vZmlyZWJhc2Vqcy84LjEwLjEvZmlyZWJhc2UtYXBwLmpz") + '"><\/script>');
@@ -12,26 +12,22 @@
 </head>
 <body>
 
-    <div id="reaction-popup" class="reaction-popup hidden">🔥</div>
+    <div id="reaction-popup" class="reaction-popup hidden">🍵</div>
     <div id="money-float-box" class="money-float-box"></div>
     <div id="confetti-box" class="confetti-box"></div>
 
     <div class="main-wrapper">
         <header class="top-bar">
             <div class="brand">
-                <span class="crown-icon">👑</span>
-                <div>
-                    <h1>مۆنۆپۆلی سلێمانی</h1>
-                    <small>وەشانی پڕۆفیشناڵی 3D</small>
-                </div>
+                <div class="red-logo-badge">⛰️ مۆنۆپۆلی سلێمانی</div>
             </div>
-                      <div class="top-actions">
+            <div class="top-actions">
+                <button id="night-mode-btn" class="btn-secondary">🌙 شەوانی سلێمانی</button>
                 <button id="mode-2p-btn" class="btn-secondary">👥 ٢ نەفەری</button>
                 <button id="add-bot-btn" class="btn-gold">🤖 ڕۆبۆت</button>
                 <button id="sound-btn" class="btn-secondary">🔊 دەنگ</button>
                 <button id="reset-btn" class="btn-secondary">🔄 نوێ</button>
             </div>
-
         </header>
 
         <div class="game-layout">
@@ -39,7 +35,7 @@
                 <div class="players-grid">
                     <div class="player-card" id="p1-card">
                         <div class="p-header">
-                            <span class="badge p1-bg" id="p1-name-display">👑 یاریزانی ١</span>
+                            <span class="badge p1-bg" id="p1-name-display">🫖 چایخانە</span>
                             <span class="money-tag"><span id="p1-money">1500</span>$</span>
                         </div>
                         <div id="p1-props" class="props-list">بێ موڵک</div>
@@ -47,7 +43,7 @@
 
                     <div class="player-card" id="p2-card">
                         <div class="p-header">
-                            <span class="badge p2-bg" id="p2-name-display">💎 یاریزانی ٢</span>
+                            <span class="badge p2-bg" id="p2-name-display">🎩 جەمەدانی</span>
                             <span class="money-tag"><span id="p2-money">1500</span>$</span>
                         </div>
                         <div id="p2-props" class="props-list">بێ موڵک</div>
@@ -55,7 +51,7 @@
 
                     <div class="player-card" id="p3-card">
                         <div class="p-header">
-                            <span class="badge p3-bg" id="p3-name-display">🚀 یاریزانی ٣</span>
+                            <span class="badge p3-bg" id="p3-name-display">🥁 دەف</span>
                             <span class="money-tag"><span id="p3-money">1500</span>$</span>
                         </div>
                         <div id="p3-props" class="props-list">بێ موڵک</div>
@@ -63,7 +59,7 @@
 
                     <div class="player-card" id="p4-card">
                         <div class="p-header">
-                            <span class="badge p4-bg" id="p4-name-display">🔥 یاریزانی ٤</span>
+                            <span class="badge p4-bg" id="p4-name-display">🌼 نێرگز</span>
                             <span class="money-tag"><span id="p4-money">1500</span>$</span>
                         </div>
                         <div id="p4-props" class="props-list">بێ موڵک</div>
@@ -72,17 +68,17 @@
 
                 <div class="chat-box">
                     <div class="chat-header">
-                        <span>💬 چاتی ڕاستەوخۆ</span>
+                        <span>💬 دیوەخان و چات</span>
                         <div class="quick-emojis">
+                            <button class="emoji-btn" data-emo="🍵">🍵</button>
+                            <button class="emoji-btn" data-emo="🌼">🌼</button>
                             <button class="emoji-btn" data-emo="😂">😂</button>
-                            <button class="emoji-btn" data-emo="🔥">🔥</button>
-                            <button class="emoji-btn" data-emo="😭">😭</button>
-                            <button class="emoji-btn" data-emo="😎">😎</button>
+                            <button class="emoji-btn" data-emo="👏">👏</button>
                         </div>
                     </div>
                     <div id="chat-messages" class="chat-messages"></div>
                     <div class="chat-input-row">
-                        <input type="text" id="chat-input" placeholder="نامەیەک بنووسە...">
+                        <input type="text" id="chat-input" placeholder="قسەیەکی خۆش بنووسە...">
                         <button id="send-chat-btn" class="btn-send">ناردن</button>
                     </div>
                 </div>
@@ -91,28 +87,29 @@
             <div class="board-stage">
                 <div class="board is-3d" id="board">
                     <div class="center-hub">
-                        <div class="board-logo">SULAYMANIYAH MONOPOLY</div>
+                        <div class="mountain-line">⛰️ ئەزمەڕ و گۆیژە ⛰️</div>
+                        <div class="center-red-banner">مۆنۆپۆلی سلێمانی</div>
                         <div id="role-selector" class="role-box">
-                            <input type="text" id="player-name-input" class="name-input" placeholder="ناوی خۆت بنووسە">
+                            <input type="text" id="player-name-input" class="name-input" placeholder="ناوی خۆت بنووسە و پارچەکەت هەڵبژێرە">
                             <div class="role-buttons">
-                                <button id="select-p1" class="btn-p1">👑 ١</button>
-                                <button id="select-p2" class="btn-p2">💎 ٢</button>
-                                <button id="select-p3" class="btn-p3">🚀 ٣</button>
-                                <button id="select-p4" class="btn-p4">🔥 ٤</button>
+                                <button id="select-p1" class="btn-p1">🫖 چا</button>
+                                <button id="select-p2" class="btn-p2">🎩 کڵاو</button>
+                                <button id="select-p3" class="btn-p3">🥁 دەف</button>
+                                <button id="select-p4" class="btn-p4">🌼 نێرگز</button>
                             </div>
                         </div>
 
                         <div id="my-role-badge" class="my-role hidden"></div>
 
                         <div class="turn-indicator">
-                            نۆرەی: <strong id="current-player" style="color: #ff6b6b;">یاریزانی ١</strong>
+                            نۆرەی: <strong id="current-player" style="color: #991b1b;">چایخانە</strong>
                         </div>
                         <div class="dice-row">
                             <div class="dice" id="dice-1">🎲</div>
                             <div class="dice" id="dice-2">🎲</div>
                         </div>
-                        <button id="roll-btn" class="btn-roll">🎲 دوو زار هەڵبدە</button>
-                        <div class="status-banner" id="message">بەخێربێن! ناوت بنووسە و یاریزانی خۆت هەڵبژێرە.</div>
+                        <button id="roll-btn" class="btn-roll">🎲 زار هەڵبدە</button>
+                        <div class="status-banner" id="message">بەخێربێیت، چایەک لێنێ و دەست پێبکە!</div>
                     </div>
                 </div>
             </div>
@@ -120,11 +117,11 @@
     </div>
 
     <div id="action-modal" class="modal-overlay hidden">
-        <div class="modal-card">
+        <div class="modal-card" id="modal-card-box">
             <div class="modal-img-box" id="modal-img-box">
                 <div class="modal-color-strip" id="modal-header-color"></div>
             </div>
-            <h2 id="modal-title">ناوی شار</h2>
+            <h2 id="modal-title">ناوی شوێن</h2>
             <p id="modal-desc" class="modal-price">نرخی کڕین: 100$</p>
             <div id="rent-table" class="rent-table"></div>
             <p id="modal-sub" class="modal-rent"></p>
