@@ -172,7 +172,7 @@ function calculateRent(cell, diceSum) {
         if (cell.houses === 0) {
             return hasMonopoly ? cell.rent * 2 : cell.rent;
         }
-        const multipliers =;
+        const multipliers = [1, 5, 15, 45, 80, 125];
         return cell.rent * (multipliers[cell.houses] || 1);
     }
     if (cell.type === "bus") {
@@ -283,7 +283,6 @@ function updateUI() {
         const monopolies = getPlayerMonopolies(currentPlayer.id);
         buildBtn.style.display = (isMyTurn && monopolies.length > 0) ? "inline-block" : "none";
     }
-}
 
 const bailBtnEl = document.getElementById("bail-btn");
 if (bailBtnEl) {
@@ -305,4 +304,219 @@ if (bailBtnEl) {
         saveGameState();
     });
 }
+const buildBtnEl = document.getElementById("build-btn");
+if (buildBtnEl) {
+    buildBtnEl.addEventListener("click", () => {
+        const currentPlayer = gameState.players[gameState.currentPlayerIndex];
+        const monopolies = getPlayerMonopolies(currentPlayer.id);
+        const buildable = gameState.board.filter(c => monopolies.includes(c.group) && c.houses < 5);
+
+        if (buildable.length === 0) {
+            alert("هەموو گەڕەکەکانت گەیشتوونەتە ئاستی هۆتێل 🏨!");
+            return;
+        }
+
+        const listText = buildable.map((c, i) => `${i + 1}. ${c.name} (تێچوو: ${c.houseCost} دینار)`).join("\n");
+        const choice = prompt(`ژمارەی گەڕەکەکە بنووسە بۆ دروستکردنی خانوو:\n${listText}`);
+        const idx = parseInt(choice) - 1;
+
+        if (!isNaN(idx) && buildable[idx]) {
+            const target = buildable[idx];
+            if (currentPlayer.money >= target.houseCost) {
+                currentPlayer.money -= target.houseCost;
+                target.houses += 1;
+                const builtType = target.houses === 5 ? "هۆتێلێک 🏨" : "خانوویەک 🏠";
+                gameState.message = `${currentPlayer.name} ${builtType}ـی لە ${target.name} دروست کرد!`;
+                saveGameState();
+            } else {
+                alert("پارەی پێویستت نییە!");
+            }
+        }
+    });
+}
+
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+document.getElementById("roll-btn").addEventListener("click", async () => {
+    if (isAnimating) return;
+    if (!myPlayerId) {
+        alert("تکایە سەرەتا هەڵبژێرە کە یاریزانی ١ـیت یان ٢!");
+        return;
+    }
+
+    let currentPlayer = gameState.players[gameState.currentPlayerIndex];
+    if (currentPlayer.id !== myPlayerId) return;
+
+    isAnimating = true;
+    updateUI();
+
+    const die1El = document.getElementById("die1");
+    const die2El = document.getElementById("die2");
+    die1El.classList.add("rolling-dice");
+    die2El.classList.add("rolling-dice");
+
+    const d1 = Math.floor(Math.random() * 6) + 1;
+    const d2 = Math.floor(Math.random() * 6) + 1;
+    const isDouble = (d1 === d2);
+    const totalSteps = d1 + d2;
+
+    await sleep(600);
+    die1El.classList.remove("rolling-dice");
+    die2El.classList.remove("rolling-dice");
+    gameState.die1 = d1;
+    gameState.die2 = d2;
+    die1El.innerText = d1;
+    die2El.innerText = d2;
+
+    if (currentPlayer.inJail) {
+        if (isDouble) {
+            currentPlayer.inJail = false;
+            currentPlayer.jailTurns = 0;
+            gameState.message = `جووتە زار (${d1} و ${d2})! ${currentPlayer.name} لە بەندیخانە دەرچوو! `;
+        } else {
+            currentPlayer.jailTurns = (currentPlayer.jailTurns || 0) + 1;
+            if (currentPlayer.jailTurns >= 3) {
+                currentPlayer.money -= 50;
+                currentPlayer.inJail = false;
+                currentPlayer.jailTurns = 0;
+                gameState.message = `${currentPlayer.name} دوای ٣ نۆرە 50 دیناری دا و دەرچوو! `;
+            } else {
+                gameState.message = `${currentPlayer.name} لە بەندیخانە مایەوە (نۆرەی ${currentPlayer.jailTurns} لە 3).`;
+                gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.players.length;
+                isAnimating = false;
+                saveGameState();
+                return;
+            }
+        }
+    } else {
+        if (isDouble) {
+            currentPlayer.doublesCount = (currentPlayer.doublesCount || 0) + 1;
+            if (currentPlayer.doublesCount >= 3) {
+                sendToJail(currentPlayer);
+                gameState.message = `${currentPlayer.name} ٣ جار لەسەریەک جووتی هێنا و نێردرا بۆ بەندیخانە! ⛓️`;
+                gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.players.length;
+                isAnimating = false;
+                saveGameState();
+                return;
+            }
+        } else {
+            currentPlayer.doublesCount = 0;
+        }
+    }
+
+    let passedGo = false;
+    for (let step = 0; step < totalSteps; step++) {
+        let nextPos = (currentPlayer.pos + 1) % gameState.board.length;
+        if (nextPos === 0) passedGo = true;
+        currentPlayer.pos = nextPos;
+        updateUI();
+
+        const tokenEl = document.getElementById(`token-p${currentPlayer.id}`);
+        if (tokenEl) tokenEl.classList.add("hopping");
+        await sleep(200);
+    }
+
+    let statusMsg = `${currentPlayer.name} (${d1}+${d2}=${totalSteps}) چووە سەر ${gameState.board[currentPlayer.pos].name}. `;
+
+    if (passedGo) {
+        currentPlayer.money += 200;
+        statusMsg += "تێپەڕی بەسەر (بڕۆ) و 200 دیناری وەرگرت! ";
+    }
+
+    const landedCell = gameState.board[currentPlayer.pos];
+
+    if (["prop", "bus", "util"].includes(landedCell.type)) {
+        if (landedCell.owner === 0) {
+            if (currentPlayer.money >= landedCell.price) {
+                const wantToBuy = confirm(`${currentPlayer.name}، دەتەوێت (${landedCell.name}) بکڕیت بە ${landedCell.price} دینار؟`);
+                if (wantToBuy) {
+                    currentPlayer.money -= landedCell.price;
+                    landedCell.owner = currentPlayer.id;
+                    if (!currentPlayer.properties) currentPlayer.properties = new Array();
+                    currentPlayer.properties.push(landedCell.name);
+                    statusMsg += `${landedCell.name}ـی کڕی! `;
+                }
+            } else {
+                statusMsg += "پارەی پێویستت نییە بۆ کڕین. ";
+            }
+        } else if (landedCell.owner !== currentPlayer.id) {
+            const ownerPlayer = gameState.players.find(p => p.id === landedCell.owner);
+            const dueRent = calculateRent(landedCell, totalSteps);
+            currentPlayer.money -= dueRent;
+            ownerPlayer.money += dueRent;
+            statusMsg += `کرێی ${dueRent} دیناری دا بە ${ownerPlayer.name}! `;
+        }
+    } else if (landedCell.type === "tax") {
+        currentPlayer.money -= landedCell.price;
+        statusMsg += `${landedCell.price} دینار باجی دا! `;
+    } else if (landedCell.type === "chance") {
+        const card = chanceCards[Math.floor(Math.random() * chanceCards.length)];
+        card.action(currentPlayer, gameState);
+        statusMsg += `کارتی هەل: ${card.text} `;
+    } else if (landedCell.type === "luck") {
+        const card = luckCards[Math.floor(Math.random() * luckCards.length)];
+        card.action(currentPlayer, gameState);
+        statusMsg += `کارتی بەخت: ${card.text} `;
+    } else if (landedCell.name.includes("بڕۆ بۆ بەندیخانە")) {
+        sendToJail(currentPlayer);
+        statusMsg += "نێردرایت بۆ بەندیخانە! ⛓️ ";
+    }
+
+    if (currentPlayer.money <= 0) {
+        statusMsg = `یارییەکە کۆتایی هات! ${currentPlayer.name} مایەپووچ بوو!`;
+    }
+
+    if (isDouble && !currentPlayer.inJail && currentPlayer.money > 0) {
+        statusMsg += " (جووتە زار! نۆرەیەکی ترت هەیە 🎲)";
+    } else {
+        gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.players.length;
+    }
+
+    gameState.message = statusMsg;
+    isAnimating = false;
+    saveGameState();
+});
+
+document.getElementById("reset-btn").addEventListener("click", () => {
+    if (confirm("دڵنیایت دەتەوێت یارییەکە لە سەرەتاوە دەست پێبکەیتەوە؟")) {
+        gameState = {
+            board: JSON.parse(JSON.stringify(initialBoard)),
+            players: JSON.parse(JSON.stringify(initialPlayers)),
+            currentPlayerIndex: 0,
+            die1: 1,
+            die2: 1,
+            message: "یارییەکی نوێ دەستی پێکرد!"
+        };
+        saveGameState();
+    }
+});
+
+updateUI();
+
+async function connectFirebase() {
+    try {
+        const { initializeApp } = await import(fbBase + "firebase-app.js");
+        const { getDatabase, ref, set, onValue } = await import(fbBase + "firebase-database.js");
+        const app = initializeApp(firebaseConfig);
+        db = getDatabase(app);
+        gameRef = ref(db, "monopoly_sulaymaniyah_room");
+        setFn = set;
+
+        onValue(gameRef, (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                gameState = data;
+                gameState.players.forEach(p => {
+                    if (!p.properties) p.properties = new Array();
+                });
+                updateUI();
+            } else {
+                saveGameState();
+            }
+        });
+    } catch (err) {
+        console.error("Firebase error:", err);
+    }
+}
+connectFirebase();
 
