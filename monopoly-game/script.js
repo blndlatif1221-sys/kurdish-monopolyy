@@ -416,9 +416,9 @@ document.getElementById("send-chat-btn").onclick = sendChat; document.getElement
 document.getElementById("reset-btn").onclick = () => { if (confirm("دەستپێکردنەوەی یاری نوێ؟")) { gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "بەخێربێیت، چایەک لێنێ و دەست پێبکە!", chat: "", emo: "" }; save(); } };
 ui();
 let stations = [
-    { name: "📻 ڕادیۆی گۆرانیی ڕەسەن (حەسەن زیرەک و مەزهەر خالقی)", url: "" },
-    { name: "📻 ڕادیۆی کوردستان - مۆسیقای کلاسیک", url: "" },
-    { name: "📻 ڕادیۆی سلێمانی - گۆرانیی کوردەواری", url: "" }
+    { name: "📻 ڕادیۆی کوردی - گۆرانی ڕەسەن", url: "https://zeno.fm" },
+    { name: "📻 ڕادیۆی کوردستان - کلاسیک", url: "https://zeno.fm" },
+    { name: "📻 ڕادیۆی سلێمانی - مۆسیقا", url: "https://zeno.fm" }
 ];
 let stationIdx = 0, isRadioPlaying = false;
 const audioPlayer = document.getElementById("kurdish-audio");
@@ -442,12 +442,8 @@ function toggleRadio(forcePlay) {
     const status = document.getElementById("radio-status");
     document.getElementById("radio-track-name").innerText = st.name;
 
-    if (!st.url) {
-        status.innerText = "⏳ چاوەڕێ بە...";
-        return;
-    }
-
     if (forcePlay || !isRadioPlaying) {
+        status.innerText = "⏳ پەیوەندی...";
         audioPlayer.src = st.url;
         audioPlayer.play().then(() => {
             isRadioPlaying = true;
@@ -474,6 +470,3 @@ document.getElementById("radio-prev-btn").onclick = () => {
     stationIdx = (stationIdx - 1 + stations.length) % stations.length;
     toggleRadio(true);
 };
-
-
-
