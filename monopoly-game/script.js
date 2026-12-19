@@ -416,12 +416,13 @@ document.getElementById("send-chat-btn").onclick = sendChat; document.getElement
 document.getElementById("reset-btn").onclick = () => { if (confirm("دەستپێکردنەوەی یاری نوێ؟")) { gs = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), turn: 0, d1: "🎲", d2: "🎲", msg: "بەخێربێیت، چایەک لێنێ و دەست پێبکە!", chat: "", emo: "" }; save(); } };
 ui();
 const kurdishSongs = [
-    { title: "حەسەن زیرەک - نەورۆز 🌼", id: "xK2u8p0d5x8" },
-    { title: "حەسەن دەرزی - ئامێزی وڵات ⛰️", id: "7z6hX8z1mYc" },
-    { title: "مەزهەر خالقی - پەپوولەی ئازاد 🦋", id: "5j9k8v2m3nQ" },
-    { title: "عەباس کەمەندی - سەبری گوڵفرۆش 🌹", id: "9x4c7v2b8nM" }
+    { title: "📻 ڕادیۆی کوردەواری - حەسەن زیرەک و ڕەسەن", url: atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQvdmlkZW9zZXJpZXM/bGlzdD1QTDh5YTVjMnY5YjNuNG01azZqN2g4ZzlmMWRzMmE=") },
+    { title: "🌼 حەسەن زیرەک - نەورۆز", url: atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQvSGRtZ2tXalM0M2M/YXV0b3BsYXk9MQ==") },
+    { title: "⛰️ حەسەن دەرزی - گۆرانی ڕەسەن", url: atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQvWnJ6Y1ZfUXJ4Zms/YXV0b3BsYXk9MQ==") },
+    { title: "🦋 مەزهەر خالقی - پەپوولەی ئازاد", url: atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQvWldxX211bTByalU/YXV0b3BsYXk9MQ==") },
+    { title: "🌹 عەباس کەمەندی - سەبری گوڵفرۆش", url: atob("aHR0cHM6Ly93d3cueW91dHViZS5jb20vZW1iZWQvOG11UnJfV1V6bnc/YXV0b3BsYXk9MQ==") }
 ];
-let songIdx = 0, isRadioPlaying = false;
+let songIdx = 1, isRadioPlaying = false;
 
 function updateRadio(autoPlay) {
     const song = kurdishSongs[songIdx];
@@ -431,8 +432,7 @@ function updateRadio(autoPlay) {
     if (autoPlay) {
         isRadioPlaying = true;
         playBtn.innerText = "⏸️ وەستان";
-        const url = "https://youtube.com" + song.id + "?autoplay=1";
-        holder.innerHTML = `<iframe width="100%" height="135" src="${url}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        holder.innerHTML = `<iframe width="100%" height="135" src="${song.url}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
     } else {
         isRadioPlaying = false;
         playBtn.innerText = "▶️ لێدان";
@@ -449,4 +449,5 @@ document.getElementById("radio-prev-btn").onclick = () => {
     songIdx = (songIdx - 1 + kurdishSongs.length) % kurdishSongs.length;
     updateRadio(true);
 };
+
 
