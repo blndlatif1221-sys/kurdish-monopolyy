@@ -1614,3 +1614,8 @@ button:active {
     color: #b83227 !important;
     border: 2px solid #bdc3c7 !important;
 }
+/* جێگیرکردنی تەختە ٣ ڕەهەندییەکە تا بە ماوس نەجووڵێت و تەخت نەبێتەوە */
+.board, .board:hover {
+    transform: rotateX(48deg) rotateZ(-45deg) !important;
+    transition: none !important;
+}
