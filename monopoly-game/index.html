@@ -16,7 +16,10 @@
             <button id="select-bot" class="btn-bot">🤖 یاری لەگەڵ ڕۆبۆت</button>
         </div>
         <div id="my-role-text" class="my-role"></div>
-        <button id="reset-btn" class="btn-reset">🔄 یاری نوێ</button>
+        <div class="top-actions">
+            <button id="open-radio-btn" class="btn-radio-icon">📻 ڕادیۆ</button>
+            <button id="reset-btn" class="btn-reset">🔄 یاری نوێ</button>
+        </div>
     </div>
 
     <div class="main-layout">
@@ -68,10 +71,24 @@
     <div class="controls-bar">
         <div class="turn-info">نۆرەی: <strong id="current-player">یاریزانی ١</strong></div>
         <button id="roll-btn" class="roll-button">🎲 زار هەڵبدە</button>
-         <button id="build-btn" class="action-btn" style="display:none; background:#e67e22;">🏠 دروستکردنی خانوو</button>
+        <button id="build-btn" class="action-btn" style="display:none; background:#e67e22;">🏠 دروستکردنی خانوو</button>
         <button id="bail-btn" class="action-btn" style="display:none; background:#c0392b;">🔓 دەرچوون لە زیندان (50)</button>
-
         <div id="message" class="status-message">بەخێربێن بۆ مۆنۆپۆلی سلێمانی!</div>
+    </div>
+
+    <!-- پەنجەرەی ڕادیۆی سلێمانی -->
+    <div id="radio-modal" class="radio-popup" style="display: none;">
+        <div class="radio-header">
+            <span>📻 ڕادیۆی سلێمانی</span>
+            <button id="close-radio-btn" class="close-radio">✖</button>
+        </div>
+        <div id="current-song-name" class="song-title">حەسەن زیرەک - ئەی بولبولم</div>
+        <div class="radio-controls">
+            <button id="prev-song-btn">⏮️</button>
+            <button id="play-pause-btn">▶️ لێدان</button>
+            <button id="next-song-btn">⏭️</button>
+        </div>
+        <audio id="bg-music"></audio>
     </div>
 
     <script type="module" src="script.js"></script>
