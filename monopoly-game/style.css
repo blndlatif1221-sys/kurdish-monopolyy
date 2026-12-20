@@ -1020,3 +1020,112 @@ button:active {
     color: #b83227 !important;
     border: 2px solid #b83227 !important;
 }
+/* دیزاینی کوردی و کولتووری (Kurdish Heritage) بۆ شاشەی سەرەکی */
+.home-overlay {
+    background: radial-gradient(circle at top, #1b4332 0%, #081c15 70%, #040d0a 100%) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+.home-card {
+    background: linear-gradient(180deg, #132a13 0%, #0b1911 100%) !important;
+    border: 3px solid #f1c40f !important;
+    border-radius: 26px !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 0 0 5px #c0392b, inset 0 0 0 8px #ffffff !important;
+    color: #ffffff !important;
+    padding: 0 0 26px 0 !important;
+    overflow: hidden !important;
+    max-width: 450px !important;
+    position: relative;
+}
+
+/* شریتی ڕەنگەکانی ئاڵای کوردستان لە سەرەوەی کارتەکە */
+.home-card::before {
+    content: "";
+    display: block;
+    height: 10px;
+    width: 100%;
+    background: linear-gradient(90deg, #c0392b 0%, #c0392b 33%, #ffffff 33%, #ffffff 66%, #27ae60 66%, #27ae60 100%);
+}
+
+/* هێماکانی سلێمانی و تیشکی خۆری زەرد */
+.home-badge {
+    background: radial-gradient(circle, rgba(241, 196, 15, 0.22) 0%, transparent 70%) !important;
+    padding: 20px 15px 8px 15px !important;
+    margin: 0 !important;
+    font-size: 36px !important;
+    letter-spacing: 6px !important;
+}
+
+/* ناونیشانی مۆنۆپۆلی سلێمانی بە ڕەنگی زێڕین و چوارچێوەی سووری کوردی */
+.home-title {
+    background: linear-gradient(135deg, #c0392b, #96281b) !important;
+    color: #f1c40f !important;
+    font-size: 28px !important;
+    padding: 12px 20px !important;
+    margin: 6px 0 14px 0 !important;
+    border-top: 2px solid #f1c40f !important;
+    border-bottom: 2px solid #f1c40f !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7) !important;
+    letter-spacing: 0.5px;
+}
+
+.home-subtitle {
+    color: #a3e4d7 !important;
+    font-size: 14px !important;
+    margin: 0 0 18px 0 !important;
+}
+
+.home-buttons {
+    padding: 0 24px !important;
+    gap: 12px !important;
+}
+
+/* دوگمەکان بە ڕەنگە ڕەسەنەکانی کوردستان (سەوز، سوور، زەرد، سپی) */
+.home-btn {
+    border-radius: 16px !important;
+    padding: 13px 16px !important;
+    transition: all 0.25s ease !important;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.45) !important;
+}
+
+.home-btn:hover {
+    transform: translateY(-3px) scale(1.01) !important;
+}
+
+/* ١. ڕۆبۆت: سەوزی کوردستان */
+.btn-home-bot {
+    background: linear-gradient(135deg, #1e8449, #27ae60) !important;
+    border: 2px solid #82e0aa !important;
+    color: #ffffff !important;
+}
+
+/* ٢. یاریکردنی ٢ کەسی: سووری ئاڵای کوردستان */
+.btn-home-2p {
+    background: linear-gradient(135deg, #a93226, #c0392b) !important;
+    border: 2px solid #f5b7b1 !important;
+    color: #ffffff !important;
+}
+
+/* ٣. یاریکردنی ٤ کەسی: زەردی خۆری کوردستان */
+.btn-home-4p {
+    background: linear-gradient(135deg, #d4ac0d, #f1c40f) !important;
+    border: 2px solid #fcf3cf !important;
+    color: #14281d !important;
+}
+
+.btn-home-4p small {
+    color: #14281d !important;
+    font-weight: bold;
+}
+
+/* ٤. ڕادیۆ: سپی و زێڕینی ڕەسەن */
+.btn-home-radio {
+    background: linear-gradient(135deg, #ffffff, #ebf5fb) !important;
+    border: 2px solid #f1c40f !important;
+    color: #145a32 !important;
+}
+
+.btn-home-radio small {
+    color: #c0392b !important;
+    font-weight: bold;
+}
