@@ -7,6 +7,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+        <!-- ئاگادارکردنەوەی سوڕاندنی مۆبایل بۆ دۆخی ئاسۆیی (Landscape) -->
+    <div id="landscape-warning" class="landscape-lock">
+        <div class="rotate-phone-icon">📱🔄</div>
+        <h2>تکایە مۆبایلەکەت بسووڕێنە</h2>
+        <p>بۆ باشترین ئەزموونی یاریکردن، مۆبایلەکەت بە شێوەی ئاسۆیی (Landscape) دابنێ</p>
+    </div>
+
           <!-- شاشەی سەرەکی (Home Screen) بە وێنە 4Kـیەکەی مۆنۆپۆلی سلێمانی -->
     <div id="home-screen" class="home-overlay">
         <img id="home-full-bg" class="home-bg-image" alt="مۆنۆپۆلی سلێمانی">
@@ -89,13 +96,13 @@
                             <div class="die red-die" id="die1">⚄</div>
                             <div class="die red-die" id="die2">⚂</div>
                         </div>
-                        <button id="roll-btn" class="center-roll-btn" onclick="if(window.triggerRoll) window.triggerRoll();">هەڵدان</button>
+        
                     </div>
 
                 </div>
             </div>
         </div>
-
+        <button id="roll-btn" class="center-roll-btn" onclick="if(window.triggerRoll) window.triggerRoll();">هەڵدان</button>
         <div class="side-players">
             <div class="player-card" id="p2-card">
                 <h3>🔵 یاریزانی ٢</h3>
@@ -264,6 +271,14 @@ window.startFromHome = function(mode) {
         const p4 = document.getElementById("select-p4");
         if (p3) p3.style.display = "inline-block";
         if (p4) p4.style.display = "inline-block";
+    }
+};
+window.triggerRoll = function() {
+    if (!myPlayerId) {
+        document.getElementById("select-p1").click();
+    }
+    if (typeof executeTurn === "function") {
+        executeTurn(false);
     }
 };
 
