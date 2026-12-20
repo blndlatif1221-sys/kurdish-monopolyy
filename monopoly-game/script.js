@@ -1,4 +1,4 @@
-const host = "https://gstatic.com";
+const host = "www.gstatic.com";
 const ver = "10.12.2";
 const fbBase = `https://${host}/firebasejs/${ver}/`;
 const pId = "kurdish-monopoly-5a51e";
@@ -6,7 +6,7 @@ const pId = "kurdish-monopoly-5a51e";
 const firebaseConfig = {
     apiKey: "AIzaSyC5CH3c3rxh25SClbwGuWJ46JTFgrH3zqc",
     authDomain: `${pId}.firebaseapp.com`,
-    databaseURL: `https://${pId}https://firebaseio.com`,
+    databaseURL: `https://${pId}-default-rtdb.firebaseio.com`,
     projectId: pId,
     storageBucket: `${pId}.firebasestorage.app`,
     messagingSenderId: "1092925904966",
