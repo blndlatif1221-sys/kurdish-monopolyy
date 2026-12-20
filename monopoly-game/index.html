@@ -76,27 +76,41 @@
         <div id="message" class="status-message">بەخێربێن بۆ مۆنۆپۆلی سلێمانی!</div>
     </div>
     
-      <!-- پەنجەرەی ڕادیۆی سلێمانی -->
-    <div id="radio-modal" class="radio-popup" style="display: none;">
-        <div class="radio-header">
-            <span>📻 ڕادیۆی سلێمانی</span>
-            <button id="close-radio-btn" class="close-radio" onclick="document.getElementById('radio-modal').style.display='none'">✖</button>
+         <!-- پەنجەرەی ڕادیۆی مۆدێرن لە ناوەڕاستی شاشە -->
+    <div id="radio-modal" class="radio-overlay" style="display: none;">
+        <div class="radio-glass-card">
+            <div class="radio-top-row">
+                <div class="radio-brand">📻 ڕادیۆی سلێمانی</div>
+                <button class="radio-close-circle" onclick="document.getElementById('radio-modal').style.display='none'">✖</button>
+            </div>
+
+            <div class="radio-carousel">
+                <button class="nav-arrow" onclick="changeSong(-1)">❯</button>
+                <div class="active-station-card" onclick="toggleMusic()">
+                    <div class="station-icon-circle">📻</div>
+                    <div id="current-song-name" class="station-title">حەسەن دەرزی - ئەی بولبولم</div>
+                    <div id="play-status-sub" class="station-sub">بۆ لێدان داگرە</div>
+                </div>
+                <button class="nav-arrow" onclick="changeSong(1)">❮</button>
+            </div>
+
+            <div id="radio-dots-box" class="radio-dots"></div>
+
+            <div class="radio-bottom-bar">
+                <button id="power-btn" class="power-btn" onclick="toggleMusic()" title="داگیرساندن / کوژاندنەوە">⏻</button>
+                <span>🔊</span>
+                <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="0.8" oninput="document.getElementById('bg-music').volume = this.value">
+            </div>
         </div>
-        <div id="current-song-name" class="song-title">حەسەن دەرزی - ئەی بولبولم</div>
-        <div class="radio-controls">
-            <button onclick="changeSong(-1)">⏮️</button>
-            <button id="play-pause-btn" onclick="toggleMusic()">▶️ لێدان</button>
-            <button onclick="changeSong(1)">⏭️</button>
-        </div>
-            <audio id="bg-music" preload="auto"></audio>
+        <audio id="bg-music" preload="auto"></audio>
     </div>
 
     <script>
         const ghUser = "blndlatif1221-sys";
         const ghRepo = "kurdish-monopolyy";
-        const rawBase = "https://" + "raw.githubusercontent.com/" + ghUser + "/" + ghRepo + "/main/";
+        const rawBase = "https://" + "https://githubusercontent.com" + ghUser + "/" + ghRepo + "/main/";
 
-                    const mySongs = [
+        const mySongs = [
             { file: rawBase + "song1.mp3", title: "حەسەن دەرزی - ئەی بولبولم" },
             { file: rawBase + "song2.mp3", title: "حەسەن زیرەک - ئای وای مەلەنگەر" },
             { file: rawBase + "song3.mp3", title: "حەسەن زیرەک - چارۆکە سوور تۆبە بێ" },
@@ -114,17 +128,35 @@
         let curSong = 0;
         const player = document.getElementById("bg-music");
         const titleBox = document.getElementById("current-song-name");
-        const pBtn = document.getElementById("play-pause-btn");
+        const subBox = document.getElementById("play-status-sub");
+        const powerBtn = document.getElementById("power-btn");
+        const dotsBox = document.getElementById("radio-dots-box");
 
         player.src = mySongs[0].file;
+        player.volume = 0.8;
+
+        // دروستکردنی ١٢ خاڵەکەی ژێرەوە
+        mySongs.forEach((_, idx) => {
+            const d = document.createElement("div");
+            d.className = idx === 0 ? "r-dot active" : "r-dot";
+            dotsBox.appendChild(d);
+        });
+
+        function updateDots() {
+            document.querySelectorAll(".r-dot").forEach((d, idx) => {
+                d.classList.toggle("active", idx === curSong);
+            });
+        }
 
         function toggleMusic() {
             if (player.paused) {
                 player.play();
-                pBtn.innerText = "⏸️ وەستان";
+                subBox.innerText = "لێدەدرێت... (بۆ وەستان داگرە)";
+                powerBtn.classList.add("is-on");
             } else {
                 player.pause();
-                pBtn.innerText = "▶️ لێدان";
+                subBox.innerText = "بۆ لێدان داگرە";
+                powerBtn.classList.remove("is-on");
             }
         }
 
@@ -132,8 +164,10 @@
             curSong = (curSong + step + mySongs.length) % mySongs.length;
             player.src = mySongs[curSong].file;
             titleBox.innerText = mySongs[curSong].title;
+            updateDots();
             player.play();
-            pBtn.innerText = "⏸️ وەستان";
+            subBox.innerText = "لێدەدرێت... (بۆ وەستان داگرە)";
+            powerBtn.classList.add("is-on");
         }
 
         player.onended = () => changeSong(1);
