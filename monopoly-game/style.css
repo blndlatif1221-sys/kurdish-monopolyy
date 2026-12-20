@@ -1709,3 +1709,89 @@ button:active {
         font-size: 12px !important;
     }
 }
+/* لابردنی پەنجەرەی ناچاری سوڕاندن */
+.landscape-lock {
+    display: none !important;
+}
+
+.btn-rotate-opt {
+    background: linear-gradient(135deg, #16a085, #1abc9c);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    padding: 6px 10px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ١. گونجاندنی مۆبایل کاتێک بە ستوونی (Portrait) گیراوە */
+@media screen and (max-width: 900px) and (orientation: portrait) {
+    .main-layout {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 4px !important;
+    }
+    .scene {
+        width: 94vw !important;
+        height: 94vw !important;
+        max-width: 380px !important;
+        max-height: 380px !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        margin: 15px auto !important;
+    }
+    .board {
+        transform: rotateX(42deg) rotateZ(-45deg) scale(0.56) !important;
+    }
+    .center-roll-btn {
+        top: 50% !important;
+        padding: 6px 24px !important;
+        font-size: 15px !important;
+    }
+}
+
+/* ٢. گونجاندنی مۆبایل کاتێک بە ئاسۆیی (Landscape) دەسوڕێنرێت */
+@media screen and (max-height: 550px) and (orientation: landscape) {
+    body {
+        overflow: hidden !important;
+        height: 100vh !important;
+    }
+    .top-bar {
+        padding: 4px 10px !important;
+    }
+    .main-layout {
+        flex-direction: row !important;
+        height: calc(100vh - 80px) !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0 8px !important;
+    }
+    .side-players {
+        flex-direction: column !important;
+        width: 150px !important;
+        gap: 5px !important;
+    }
+    .side-players .player-card {
+        width: 100% !important;
+        padding: 4px 6px !important;
+        font-size: 10px !important;
+    }
+    .scene {
+        width: 65vh !important;
+        height: 65vh !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+    .board {
+        transform: rotateX(42deg) rotateZ(-45deg) scale(0.48) !important;
+    }
+    .center-roll-btn {
+        top: 52% !important;
+        padding: 5px 20px !important;
+        font-size: 14px !important;
+    }
+}
