@@ -220,6 +220,12 @@ cImg.onerror = () => { cImg.src = rawBase + "center-bg.png"; };
         }
 
         player.onended = () => changeSong(1);
+        const hBg = document.getElementById("home-full-bg");
+if (hBg) {
+    hBg.src = rawBase + "monopoly-game/home-bg.png";
+    hBg.onerror = () => { hBg.src = rawBase + "home-bg.png"; };
+}
+
     </script>
 
     <script type="module" src="script.js"></script>
