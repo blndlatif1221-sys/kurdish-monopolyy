@@ -823,6 +823,10 @@ button:active {
         font-size: 6px;
     }
 }
+.top-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
 
 
