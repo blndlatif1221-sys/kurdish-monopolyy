@@ -1556,3 +1556,46 @@ button:active {
     cursor: pointer;
     box-shadow: 0 3px 0 #1e272e;
 }
+/* چاککردنی کلیکی دوگمەی هەڵدان و گۆڕینی زارەکان بۆ زاری سپیی کلاسیک تا لەگەڵ دیزاینەکەت بگونجێت */
+.dice-3d-container {
+    z-index: 999 !important;
+    pointer-events: auto !important;
+}
+
+.center-roll-btn {
+    position: relative !important;
+    z-index: 1000 !important;
+    pointer-events: auto !important;
+    background: linear-gradient(180deg, #b83227 0%, #8e241b 100%) !important;
+    color: #ffffff !important;
+    border: 2.5px solid #ffffff !important;
+    border-radius: 20px !important;
+    padding: 8px 34px !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    cursor: pointer !important;
+    box-shadow: 0 5px 0 #5c1610, 0 8px 18px rgba(0, 0, 0, 0.55) !important;
+}
+
+.center-roll-btn:active {
+    transform: translateY(4px) !important;
+    box-shadow: 0 1px 0 #5c1610 !important;
+}
+
+/* زاری سپیی کلاسیکی مۆنۆپۆلی */
+.red-die {
+    background: linear-gradient(145deg, #ffffff, #e6e9ec) !important;
+    color: #b83227 !important;
+    border: 2px solid #bdc3c7 !important;
+    border-radius: 12px !important;
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 30px !important;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 -3px 0 #bdc3c7 !important;
+}
+
+.dice-sum-badge {
+    background: #ffffff !important;
+    color: #b83227 !important;
+    border: 2.5px solid #b83227 !important;
+}
