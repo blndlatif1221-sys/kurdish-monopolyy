@@ -392,7 +392,7 @@ async function executeTurn(isBotTurn = false) {
             if (shouldBuy) {
                 cur.money -= cell.price;
                 cell.owner = cur.id;
-                cell.builtThisVisit = false;
+                cell.builtThisVisit = true;
                 if (!cur.properties) cur.properties = new Array();
                 cur.properties.push(cell.name);
                 playSFX("coin");
