@@ -13,16 +13,16 @@
         
         <div class="home-bottom-panel">
             <div class="home-buttons">
-               <button class="home-btn btn-home-bot" onclick="document.getElementById('home-screen').style.display='none'; document.getElementById('select-bot').click();">
-                    <span>🤖 یاریکردن لەگەڵ ڕۆبۆت (AI)</span>
+<button class="home-btn btn-home-bot" onclick="document.getElementById('home-screen').style.display='none'; if(document.getElementById('select-bot')) document.getElementById('select-bot').click();">
+                <span>🤖 یاریکردن لەگەڵ ڕۆبۆت (AI)</span>
                 </button>
 
-                <button class="home-btn btn-home-2p" onclick="document.getElementById('home-screen').style.display='none'; document.getElementById('select-p3').style.display='none'; document.getElementById('select-p4').style.display='none';">
-                    <span>👥 یاریکردنی ٢ کەسی</span>
+<button class="home-btn btn-home-2p" onclick="document.getElementById('home-screen').style.display='none'; if(document.getElementById('role-selector')) document.getElementById('role-selector').style.display='flex'; if(document.getElementById('select-p3')) document.getElementById('select-p3').style.display='none'; if(document.getElementById('select-p4')) document.getElementById('select-p4').style.display='none';">
+                <span>👥 یاریکردنی ٢ کەسی</span>
                 </button>
 
-                <button class="home-btn btn-home-4p" onclick="document.getElementById('home-screen').style.display='none'; document.getElementById('select-p3').style.display='inline-block'; document.getElementById('select-p4').style.display='inline-block';">
-                    <span>👨‍👩‍👧‍👦 یاریکردنی ٤ کەسی</span>
+<button class="home-btn btn-home-4p" onclick="document.getElementById('home-screen').style.display='none'; if(document.getElementById('role-selector')) document.getElementById('role-selector').style.display='flex'; if(document.getElementById('select-p3')) document.getElementById('select-p3').style.display='inline-block'; if(document.getElementById('select-p4')) document.getElementById('select-p4').style.display='inline-block';">
+                <span>👨‍👩‍👧‍👦 یاریکردنی ٤ کەسی</span>
                 </button>
 
                 <button class="home-btn btn-home-radio" onclick="document.getElementById('radio-modal').style.display='flex'">
