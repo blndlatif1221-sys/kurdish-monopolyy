@@ -827,6 +827,34 @@ button:active {
     flex-wrap: wrap;
     gap: 8px;
 }
+/* ڕێکخستنەوەی تەواوی شریتی سەرەوە و گەڕاندنەوەی دوگمەکانی ڕادیۆ و یاری نوێ بۆ شوێنی خۆیان */
+.top-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px 18px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
 
+.role-box {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
 
+.top-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-right: auto !important;
+}
 
+.btn-p1, .btn-p2, .btn-p3, .btn-p4, .btn-bot, .btn-radio-icon, .btn-reset {
+    padding: 6px 12px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+}
