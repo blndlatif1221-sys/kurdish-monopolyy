@@ -135,7 +135,9 @@
 
         player.src = mySongs[0].file;
         player.volume = 0.8;
-        document.getElementById("center-board-img").src = rawBase + "monopoly-game/center bg.png";
+       const cImg = document.getElementById("center-board-img");
+cImg.src = rawBase + "monopoly-game/center-bg.png";
+cImg.onerror = () => { cImg.src = rawBase + "center-bg.png"; };
         // دروستکردنی ١٢ خاڵەکەی ژێرەوە
         mySongs.forEach((_, idx) => {
             const d = document.createElement("div");
