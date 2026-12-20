@@ -83,10 +83,15 @@
                         <span>بەخت</span>
                         <div class="wheel-icon">🎡</div>
                     </div>
-                    <div id="dice-animation-area" class="dice-3d-container">
-                        <div class="die" id="die1">🎲</div>
-                        <div class="die" id="die2">🎲</div>
+                                       <div id="dice-animation-area" class="dice-3d-container">
+                        <div id="dice-sum-badge" class="dice-sum-badge" style="display: none;">0</div>
+                        <div class="dice-pair">
+                            <div class="die red-die" id="die1">⚄</div>
+                            <div class="die red-die" id="die2">⚂</div>
+                        </div>
+                        <button id="roll-btn" class="center-roll-btn">هەڵدان</button>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -117,12 +122,28 @@
 
     <div class="controls-bar">
         <div class="turn-info">نۆرەی: <strong id="current-player">یاریزانی ١</strong></div>
-        <button id="roll-btn" class="roll-button">🎲 زار هەڵبدە</button>
         <button id="build-btn" class="action-btn" style="display:none; background:#e67e22;">🏠 دروستکردنی خانوو</button>
         <button id="bail-btn" class="action-btn" style="display:none; background:#c0392b;">🔓 دەرچوون لە زیندان (50)</button>
         <div id="message" class="status-message">بەخێربێن بۆ مۆنۆپۆلی سلێمانی!</div>
     </div>
-    
+        <!-- پەنجەرەی مۆدێرنی کڕینی موڵک وەک ڤیدیۆکە -->
+    <div id="buy-modal" class="buy-overlay" style="display: none;">
+        <div class="buy-card">
+            <h2 id="buy-prop-title" class="buy-title">ناوی گەڕەک</h2>
+            <p class="buy-subtitle">کڕین و بنیادنان</p>
+            
+            <div class="deed-mini-card">
+                <div id="buy-prop-color" class="deed-header"></div>
+                <div class="deed-icon">🏘️</div>
+                <div class="deed-label">کڕین</div>
+                <div id="buy-prop-price-text" class="deed-price-small">کڕین: 200</div>
+                <button id="confirm-buy-btn" class="buy-action-yellow">کڕین 200</button>
+            </div>
+
+            <button id="cancel-buy-btn" class="buy-cancel-btn">نەخێر</button>
+        </div>
+    </div>
+
          <!-- پەنجەرەی ڕادیۆی مۆدێرن لە ناوەڕاستی شاشە -->
     <div id="radio-modal" class="radio-overlay" style="display: none;">
         <div class="radio-glass-card">
