@@ -653,4 +653,49 @@ button:active {
     cursor: pointer;
     height: 5px;
 }
+/* گونجاندنی ڕەنگی هەموو دوگمەکان لەگەڵ دیزاینی یارییەکە */
+.top-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-p1, .btn-p2, .btn-bot, .btn-radio-icon, .btn-reset {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.btn-p1 { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+.btn-p2 { background: linear-gradient(135deg, #2980b9, #3498db); }
+
+/* دوگمەی ڕۆبۆت بە ڕەنگی سەوزی زمڕوتی تۆخ تا لەگەڵ بۆردەکە بگونجێت */
+.btn-bot {
+    background: linear-gradient(135deg, #117a65, #16a085);
+    border-color: rgba(46, 204, 113, 0.45);
+}
+
+/* دوگمەی ڕادیۆ بە ڕەنگی زێڕین و قاوەیی تۆخ */
+.btn-radio-icon {
+    background: linear-gradient(135deg, #8e6b23, #c59b27);
+    border-color: rgba(241, 196, 15, 0.55);
+    color: #fff8e7;
+}
+
+/* دوگمەی یاری نوێ بە ڕەنگی خۆڵەمێشی تاریکی شیک */
+.btn-reset {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-p1:hover, .btn-p2:hover, .btn-bot:hover, .btn-radio-icon:hover, .btn-reset:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
 
