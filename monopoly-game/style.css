@@ -1619,3 +1619,93 @@ button:active {
     transform: rotateX(48deg) rotateZ(-45deg) !important;
     transition: none !important;
 }
+/* ١. چاککردنی دوگمەی هەڵدان تا ١٠٠٪ بە پەنجە لێدان کار بکات */
+.main-layout {
+    position: relative !important;
+}
+
+.center-roll-btn {
+    position: absolute !important;
+    top: 56% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 1200 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+.center-roll-btn:active {
+    transform: translate(-50%, calc(-50% + 4px)) !important;
+}
+
+/* ٢. دۆخی ئاسۆیی مۆبایل (Landscape Mode) */
+.landscape-lock {
+    display: none;
+}
+
+/* کاتێک مۆبایل بە ستوونی (Portrait) گیراوە، داوای سوڕاندن دەکات */
+@media screen and (max-width: 900px) and (orientation: portrait) {
+    .landscape-lock {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #14281d;
+        color: #ffffff;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    .rotate-phone-icon {
+        font-size: 60px;
+        margin-bottom: 15px;
+        animation: spinPhone 1.8s infinite ease-in-out;
+    }
+    @keyframes spinPhone {
+        0%, 100% { transform: rotate(0deg); }
+        50% { transform: rotate(-90deg); }
+    }
+}
+
+/* کاتێک مۆبایل دەسوڕێنرێت و دەبێتە ئاسۆیی (Landscape)، یارییەکە بە پڕاوپڕی شاشەکە ڕێک دەخات */
+@media screen and (max-height: 550px) and (orientation: landscape) {
+    body {
+        overflow: hidden !important;
+        height: 100vh !important;
+    }
+    .top-bar {
+        padding: 4px 12px !important;
+        min-height: auto !important;
+    }
+    .main-layout {
+        flex-direction: row !important;
+        height: calc(100vh - 75px) !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0 10px !important;
+    }
+    .side-players {
+        flex-direction: column !important;
+        width: 165px !important;
+        gap: 6px !important;
+    }
+    .side-players .player-card {
+        width: 100% !important;
+        padding: 5px 8px !important;
+        font-size: 11px !important;
+    }
+    .scene {
+        transform: scale(0.68) !important;
+        margin: 0 !important;
+    }
+    .controls-bar {
+        padding: 4px 12px !important;
+        font-size: 12px !important;
+    }
+}
