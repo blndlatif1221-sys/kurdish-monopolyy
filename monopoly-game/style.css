@@ -778,6 +778,13 @@ button:active {
     border-radius: 14px;
     backdrop-filter: blur(4px);
 }
+/* هێنانی وێنە 4Kـیەکەی ناوەڕاست بە دڵنیاییەوە */
+.center-area {
+    background-image: url('center-bg.png'), url('center-bg.jpg'), url('https://githubusercontent.com'), url('https://githubusercontent.com') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
 
 
 
