@@ -13,66 +13,53 @@ const firebaseConfig = {
     appId: "1:1092925904966:web:f3e36affccc1c8324ed247"
 };
 
-const playlist = [
-    { file: "song1.mp3", title: "حەسەن زیرەک - ئەی بولبولم" },
-    { file: "song2.mp3", title: "حەسەن زیرەک - ئای وای مەلەنگەر" },
-    { file: "song3.mp3", title: "حەسەن زیرەک - چارۆکە سوور تۆبە بێ" },
-    { file: "song4.mp3", title: "حەسەن زیرەک - کەتانە" },
-    { file: "song5.mp3", title: "حەسەن زیرەک - ئەی مریەمە" },
-    { file: "song6.mp3", title: "حەسەن زیرەک - نەورۆز" },
-    { file: "song7.mp3", title: "حەسەن زیرەک - دیسان شەو هات" },
-    { file: "song8.mp3", title: "مەزهەری خالقی - پەپوولەی ئازادی" },
-    { file: "song9.mp3", title: "حەسەن زیرەک - هەناسەم گەرم و کۆنەیی بوو" },
-    { file: "song10.mp3", title: "مەزهەری خالقی - ئەی تەمەنی پڕ ئەسرینم" },
-    { file: "song11.mp3", title: "کەریم کابان - یاران وەسیەتم" },
-    { file: "song12.mp3", title: "حەسەن زیرەک - ئەی وەتەن" }
-];
-
 const initialBoard = [
-    { name: "بڕۆ ⬅️", type: "corner", price: 0, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 11, col: 1 },
-    { name: "ڕاپەڕین", type: "prop", price: 60, rent: 4, houseCost: 50, houses: 0, group: "brown1", owner: 0, color: "#d35400", row: 10, col: 1 },
-    { name: "هەل 🎲", type: "chance", price: 0, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 9, col: 1 },
-    { name: "بەکرەجۆ", type: "prop", price: 60, rent: 6, houseCost: 50, houses: 0, group: "brown1", owner: 0, color: "#d35400", row: 8, col: 1 },
-    { name: "باج (200)", type: "tax", price: 200, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 7, col: 1 },
-    { name: "پاسەکانی بەکرەجۆ", type: "bus", price: 200, rent: 25, houseCost: 0, houses: 0, group: "bus", owner: 0, color: "#34495e", row: 6, col: 1 },
-    { name: "ئازادی", type: "prop", price: 100, rent: 10, houseCost: 50, houses: 0, group: "yellow", owner: 0, color: "#f1c40f", row: 5, col: 1 },
-    { name: "بەخت 🎡", type: "luck", price: 0, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 4, col: 1 },
-    { name: "هەواری تازە", type: "prop", price: 100, rent: 10, houseCost: 50, houses: 0, group: "yellow", owner: 0, color: "#f1c40f", row: 3, col: 1 },
-    { name: "گۆیژە", type: "prop", price: 120, rent: 12, houseCost: 50, houses: 0, group: "yellow", owner: 0, color: "#f1c40f", row: 2, col: 1 },
-    { name: "سەردان / زیندان ⛓️", type: "corner", price: 0, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 1, col: 1 },
-    { name: "قڕگە", type: "prop", price: 140, rent: 14, houseCost: 100, houses: 0, group: "green", owner: 0, color: "#27ae60", row: 1, col: 2 },
-    { name: "کارەبا ⚡", type: "util", price: 150, rent: 0, houseCost: 0, houses: 0, group: "util", owner: 0, color: "#f39c12", row: 1, col: 3 },
-    { name: "شێخ محێدین", type: "prop", price: 140, rent: 14, houseCost: 100, houses: 0, group: "green", owner: 0, color: "#27ae60", row: 1, col: 4 },
-    { name: "چوارباخ", type: "prop", price: 160, rent: 16, houseCost: 100, houses: 0, group: "green", owner: 0, color: "#27ae60", row: 1, col: 5 },
-    { name: "پاسەکانی سەرا", type: "bus", price: 200, rent: 25, houseCost: 0, houses: 0, group: "bus", owner: 0, color: "#34495e", row: 1, col: 6 },
-    { name: "سەرا", type: "prop", price: 180, rent: 18, houseCost: 100, houses: 0, group: "darkblue", owner: 0, color: "#2980b9", row: 1, col: 7 },
-    { name: "هەل 🎲", type: "chance", price: 0, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 1, col: 8 },
-    { name: "سابونکەران", type: "prop", price: 180, rent: 18, houseCost: 100, houses: 0, group: "darkblue", owner: 0, color: "#2980b9", row: 1, col: 9 },
-    { name: "مەڵکەندی", type: "prop", price: 200, rent: 20, houseCost: 100, houses: 0, group: "darkblue", owner: 0, color: "#2980b9", row: 1, col: 10 },
-    { name: "پارکی بێبەرامبەر 🅿️", type: "corner", price: 0, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 1, col: 11 },
-    { name: "سەروەری", type: "prop", price: 220, rent: 22, houseCost: 150, houses: 0, group: "red", owner: 0, color: "#e74c3c", row: 2, col: 11 },
-    { name: "بەخت 🎡", type: "luck", price: 0, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 3, col: 11 },
-    { name: "شەکرەکە", type: "prop", price: 220, rent: 22, houseCost: 150, houses: 0, group: "red", owner: 0, color: "#e74c3c", row: 4, col: 11 },
-    { name: "سەرچنار", type: "prop", price: 240, rent: 24, houseCost: 150, houses: 0, group: "red", owner: 0, color: "#e74c3c", row: 5, col: 11 },
-    { name: "پاسەکانی سەرچنار", type: "bus", price: 200, rent: 25, houseCost: 0, houses: 0, group: "bus", owner: 0, color: "#34495e", row: 6, col: 11 },
-    { name: "ئیسکان", type: "prop", price: 260, rent: 26, houseCost: 150, houses: 0, group: "lightblue", owner: 0, color: "#3498db", row: 7, col: 11 },
-    { name: "تووی مەلیک", type: "prop", price: 260, rent: 26, houseCost: 150, houses: 0, group: "lightblue", owner: 0, color: "#3498db", row: 8, col: 11 },
-    { name: "ئاو 🚰", type: "util", price: 150, rent: 0, houseCost: 0, houses: 0, group: "util", owner: 0, color: "#00cec9", row: 9, col: 11 },
-    { name: "هەوارە بەرزە", type: "prop", price: 280, rent: 28, houseCost: 150, houses: 0, group: "lightblue", owner: 0, color: "#3498db", row: 10, col: 11 },
-    { name: "بڕۆ بۆ بەندیخانە 👮", type: "corner", price: 0, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 11, col: 11 },
-    { name: "بەرانان", type: "prop", price: 300, rent: 30, houseCost: 200, houses: 0, group: "brown2", owner: 0, color: "#795548", row: 11, col: 10 },
-    { name: "ڕزگاری", type: "prop", price: 300, rent: 30, houseCost: 200, houses: 0, group: "brown2", owner: 0, color: "#795548", row: 11, col: 9 },
-    { name: "هەل 🎲", type: "chance", price: 0, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 11, col: 8 },
-    { name: "بەختیاری", type: "prop", price: 320, rent: 32, houseCost: 200, houses: 0, group: "brown2", owner: 0, color: "#795548", row: 11, col: 7 },
-    { name: "پاسەکانی ڕزگاری", type: "bus", price: 200, rent: 25, houseCost: 0, houses: 0, group: "bus", owner: 0, color: "#34495e", row: 11, col: 6 },
-    { name: "بەخت 🎡", type: "luck", price: 0, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 11, col: 5 },
-    { name: "عەلی ناجی", type: "prop", price: 350, rent: 35, houseCost: 200, houses: 0, group: "purple", owner: 0, color: "#8e44ad", row: 11, col: 4 },
-    { name: "سەرانە (100)", type: "tax", price: 100, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 11, col: 3 },
-    { name: "عەقاری", type: "prop", price: 400, rent: 50, houseCost: 200, houses: 0, group: "purple", owner: 0, color: "#8e44ad", row: 11, col: 2 }
+    { name: "بڕۆ ⬅️", type: "corner", price: 0, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 11, col: 1 },
+    { name: "ڕاپەڕین", type: "prop", price: 60, rent: 4, houseCost: 50, houses: 0, builtThisVisit: false, group: "brown1", owner: 0, color: "#d35400", row: 10, col: 1 },
+    { name: "هەل 🎲", type: "chance", price: 0, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 9, col: 1 },
+    { name: "بەکرەجۆ", type: "prop", price: 60, rent: 6, houseCost: 50, houses: 0, builtThisVisit: false, group: "brown1", owner: 0, color: "#d35400", row: 8, col: 1 },
+    { name: "باج (200)", type: "tax", price: 200, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 7, col: 1 },
+    { name: "پاسەکانی بەکرەجۆ", type: "bus", price: 200, rent: 25, houseCost: 0, houses: 0, builtThisVisit: false, group: "bus", owner: 0, color: "#34495e", row: 6, col: 1 },
+    { name: "ئازادی", type: "prop", price: 100, rent: 10, houseCost: 50, houses: 0, builtThisVisit: false, group: "yellow", owner: 0, color: "#f1c40f", row: 5, col: 1 },
+    { name: "بەخت 🎡", type: "luck", price: 0, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 4, col: 1 },
+    { name: "هەواری تازە", type: "prop", price: 100, rent: 10, houseCost: 50, houses: 0, builtThisVisit: false, group: "yellow", owner: 0, color: "#f1c40f", row: 3, col: 1 },
+    { name: "گۆیژە", type: "prop", price: 120, rent: 12, houseCost: 50, houses: 0, builtThisVisit: false, group: "yellow", owner: 0, color: "#f1c40f", row: 2, col: 1 },
+    { name: "سەردان / زیندان ⛓️", type: "corner", price: 0, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 1, col: 1 },
+    { name: "قڕگە", type: "prop", price: 140, rent: 14, houseCost: 100, houses: 0, builtThisVisit: false, group: "green", owner: 0, color: "#27ae60", row: 1, col: 2 },
+    { name: "کارەبا ⚡", type: "util", price: 150, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "util", owner: 0, color: "#f39c12", row: 1, col: 3 },
+    { name: "شێخ محێدین", type: "prop", price: 140, rent: 14, houseCost: 100, houses: 0, builtThisVisit: false, group: "green", owner: 0, color: "#27ae60", row: 1, col: 4 },
+    { name: "چوارباخ", type: "prop", price: 160, rent: 16, houseCost: 100, houses: 0, builtThisVisit: false, group: "green", owner: 0, color: "#27ae60", row: 1, col: 5 },
+    { name: "پاسەکانی سەرا", type: "bus", price: 200, rent: 25, houseCost: 0, houses: 0, builtThisVisit: false, group: "bus", owner: 0, color: "#34495e", row: 1, col: 6 },
+    { name: "سەرا", type: "prop", price: 180, rent: 18, houseCost: 100, houses: 0, builtThisVisit: false, group: "darkblue", owner: 0, color: "#2980b9", row: 1, col: 7 },
+    { name: "هەل 🎲", type: "chance", price: 0, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 1, col: 8 },
+    { name: "سابونکەران", type: "prop", price: 180, rent: 18, houseCost: 100, houses: 0, builtThisVisit: false, group: "darkblue", owner: 0, color: "#2980b9", row: 1, col: 9 },
+    { name: "مەڵکەندی", type: "prop", price: 200, rent: 20, houseCost: 100, houses: 0, builtThisVisit: false, group: "darkblue", owner: 0, color: "#2980b9", row: 1, col: 10 },
+    { name: "پارکی بێبەرامبەر 🅿️", type: "corner", price: 0, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 1, col: 11 },
+    { name: "سەروەری", type: "prop", price: 220, rent: 22, houseCost: 150, houses: 0, builtThisVisit: false, group: "red", owner: 0, color: "#e74c3c", row: 2, col: 11 },
+    { name: "بەخت 🎡", type: "luck", price: 0, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 3, col: 11 },
+    { name: "شەکرەکە", type: "prop", price: 220, rent: 22, houseCost: 150, houses: 0, builtThisVisit: false, group: "red", owner: 0, color: "#e74c3c", row: 4, col: 11 },
+    { name: "سەرچنار", type: "prop", price: 240, rent: 24, houseCost: 150, houses: 0, builtThisVisit: false, group: "red", owner: 0, color: "#e74c3c", row: 5, col: 11 },
+    { name: "پاسەکانی سەرچنار", type: "bus", price: 200, rent: 25, houseCost: 0, houses: 0, builtThisVisit: false, group: "bus", owner: 0, color: "#34495e", row: 6, col: 11 },
+    { name: "ئیسکان", type: "prop", price: 260, rent: 26, houseCost: 150, houses: 0, builtThisVisit: false, group: "lightblue", owner: 0, color: "#3498db", row: 7, col: 11 },
+    { name: "تووی مەلیک", type: "prop", price: 260, rent: 26, houseCost: 150, houses: 0, builtThisVisit: false, group: "lightblue", owner: 0, color: "#3498db", row: 8, col: 11 },
+    { name: "ئاو 🚰", type: "util", price: 150, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "util", owner: 0, color: "#00cec9", row: 9, col: 11 },
+    { name: "هەوارە بەرزە", type: "prop", price: 280, rent: 28, houseCost: 150, houses: 0, builtThisVisit: false, group: "lightblue", owner: 0, color: "#3498db", row: 10, col: 11 },
+    { name: "بڕۆ بۆ بەندیخانە 👮", type: "corner", price: 0, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 11, col: 11 },
+    { name: "بەرانان", type: "prop", price: 300, rent: 30, houseCost: 200, houses: 0, builtThisVisit: false, group: "brown2", owner: 0, color: "#795548", row: 11, col: 10 },
+    { name: "ڕزگاری", type: "prop", price: 300, rent: 30, houseCost: 200, houses: 0, builtThisVisit: false, group: "brown2", owner: 0, color: "#795548", row: 11, col: 9 },
+    { name: "هەل 🎲", type: "chance", price: 0, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 11, col: 8 },
+    { name: "بەختیاری", type: "prop", price: 320, rent: 32, houseCost: 200, houses: 0, builtThisVisit: false, group: "brown2", owner: 0, color: "#795548", row: 11, col: 7 },
+    { name: "پاسەکانی ڕزگاری", type: "bus", price: 200, rent: 25, houseCost: 0, houses: 0, builtThisVisit: false, group: "bus", owner: 0, color: "#34495e", row: 11, col: 6 },
+    { name: "بەخت 🎡", type: "luck", price: 0, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 11, col: 5 },
+    { name: "عەلی ناجی", type: "prop", price: 350, rent: 35, houseCost: 200, houses: 0, builtThisVisit: false, group: "purple", owner: 0, color: "#8e44ad", row: 11, col: 4 },
+    { name: "سەرانە (100)", type: "tax", price: 100, rent: 0, houseCost: 0, houses: 0, builtThisVisit: false, group: "", owner: 0, color: "transparent", row: 11, col: 3 },
+    { name: "عەقاری", type: "prop", price: 400, rent: 50, houseCost: 200, houses: 0, builtThisVisit: false, group: "purple", owner: 0, color: "#8e44ad", row: 11, col: 2 }
 ];
 const initialPlayers = [
-    { id: 1, name: "یاریزانی ١", pos: 0, money: 1500, color: "#ff7675", class: "p1-token", properties: new Array(), inJail: false, jailTurns: 0, doublesCount: 0 },
-    { id: 2, name: "یاریزانی ٢", pos: 0, money: 1500, color: "#74b9ff", class: "p2-token", properties: new Array(), inJail: false, jailTurns: 0, doublesCount: 0 }
+    { id: 1, name: "یاریزانی ١", pos: 0, money: 1500, color: "#ff7675", class: "p1-token", badge: "🔴", properties: new Array(), inJail: false, jailTurns: 0, doublesCount: 0, active: true },
+    { id: 2, name: "یاریزانی ٢", pos: 0, money: 1500, color: "#74b9ff", class: "p2-token", badge: "🔵", properties: new Array(), inJail: false, jailTurns: 0, doublesCount: 0, active: true },
+    { id: 3, name: "یاریزانی ٣", pos: 0, money: 1500, color: "#55efc4", class: "p3-token", badge: "🟢", properties: new Array(), inJail: false, jailTurns: 0, doublesCount: 0, active: true },
+    { id: 4, name: "یاریزانی ٤", pos: 0, money: 1500, color: "#ffeaa7", class: "p4-token", badge: "🟡", properties: new Array(), inJail: false, jailTurns: 0, doublesCount: 0, active: true }
 ];
 
 let gameState = {
@@ -81,7 +68,7 @@ let gameState = {
     currentPlayerIndex: 0,
     die1: 1,
     die2: 1,
-    message: "بەخێربێن! یاریزانی خۆت هەڵبژێرە یان لەگەڵ ڕۆبۆت یاری بکە."
+    message: "بەخێربێن! یاریزانی خۆت هەڵبژێرە (١، ٢، ٣، ٤) یان دژی ڕۆبۆت یاری بکە."
 };
 
 let myPlayerId = null;
@@ -91,7 +78,6 @@ let db = null;
 let gameRef = null;
 let setFn = null;
 
-// دروستکردنی دەنگی زار، بازدان و کڕین بە Web Audio API
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 function playSFX(type) {
     try {
@@ -129,7 +115,7 @@ function playSFX(type) {
         }
     } catch (e) {}
 }
-// دروستکردنی ٤٠ خانەکە
+
 const boardEl = document.getElementById("board");
 initialBoard.forEach((cell, index) => {
     const cellDiv = document.createElement("div");
@@ -143,14 +129,27 @@ initialBoard.forEach((cell, index) => {
     boardEl.appendChild(cellDiv);
 });
 
-document.getElementById("select-p1").onclick = () => { myPlayerId = 1; vsBot = false; document.getElementById("role-selector").style.display = "none"; document.getElementById("my-role-text").innerText = "تۆ: 🔴 یاریزانی ١"; updateUI(); };
-document.getElementById("select-p2").onclick = () => { myPlayerId = 2; vsBot = false; document.getElementById("role-selector").style.display = "none"; document.getElementById("my-role-text").innerText = "تۆ: 🔵 یاریزانی ٢"; updateUI(); };
+function selectRole(id, text) {
+    myPlayerId = id;
+    vsBot = false;
+    document.getElementById("role-selector").style.display = "none";
+    document.getElementById("my-role-text").innerText = text;
+    updateUI();
+}
+
+document.getElementById("select-p1").onclick = () => selectRole(1, "تۆ: 🔴 یاریزانی ١");
+document.getElementById("select-p2").onclick = () => selectRole(2, "تۆ: 🔵 یاریزانی ٢");
+document.getElementById("select-p3").onclick = () => selectRole(3, "تۆ: 🟢 یاریزانی ٣");
+document.getElementById("select-p4").onclick = () => selectRole(4, "تۆ: 🟡 یاریزانی ٤");
+
 const botSelectBtn = document.getElementById("select-bot");
 if (botSelectBtn) {
     botSelectBtn.onclick = () => {
         myPlayerId = 1;
         vsBot = true;
         gameState.players[1].name = "🤖 ڕۆبۆت";
+        gameState.players[2].active = false;
+        gameState.players[3].active = false;
         document.getElementById("role-selector").style.display = "none";
         document.getElementById("my-role-text").innerText = "تۆ: 🔴 یاریزانی ١ (دژی 🤖 ڕۆبۆت)";
         saveGameState();
@@ -194,21 +193,45 @@ function calculateRent(cell, diceSum) {
     return 0;
 }
 
+function nextActivePlayerIndex(currentIdx) {
+    for (let i = 1; i <= 4; i++) {
+        const next = (currentIdx + i) % 4;
+        if (gameState.players[next] && gameState.players[next].active !== false && gameState.players[next].money > 0) {
+            return next;
+        }
+    }
+    return currentIdx;
+}
+
 function updateUI() {
     gameState.players.forEach(p => {
-        document.getElementById(`p${p.id}-money`).innerText = p.money;
-        const list = p.properties || new Array();
-        document.getElementById(`p${p.id}-props`).innerText = (list.length > 0 ? list.join("، ") : "هیچ") + (p.inJail ? " ⛓️(لە زیندان)" : "");
+        const mEl = document.getElementById(`p${p.id}-money`);
+        const prEl = document.getElementById(`p${p.id}-props`);
+        const cardEl = document.getElementById(`p${p.id}-card`);
+        if (mEl) mEl.innerText = p.money;
+        if (prEl) {
+            const list = p.properties || new Array();
+            prEl.innerText = (list.length > 0 ? list.join("، ") : "هیچ") + (p.inJail ? " ⛓️(لە زیندان)" : "");
+        }
+        if (cardEl) {
+            cardEl.style.display = p.active === false ? "none" : "block";
+            cardEl.classList.toggle("active-turn", gameState.currentPlayerIndex === (p.id - 1));
+        }
     });
 
+    const badges = { 1: "🔴", 2: "🔵", 3: "🟢", 4: "🟡" };
     gameState.board.forEach((cell, idx) => {
-        document.getElementById(`owner-${idx}`).innerText = cell.owner === 1 ? "🔴" : (cell.owner === 2 ? "🔵" : "");
+        const owEl = document.getElementById(`owner-${idx}`);
+        if (owEl) owEl.innerText = badges[cell.owner] || "";
         const hEl = document.getElementById(`houses-${idx}`);
-        if (hEl) hEl.innerText = cell.houses === 5 ? "🏨" : (cell.houses > 0 ? "🏠".repeat(cell.houses) : "");
+        if (hEl) {
+            hEl.innerText = cell.houses === 5 ? "🏨" : (cell.houses > 0 ? "🏠".repeat(cell.houses) : "");
+        }
     });
 
     document.querySelectorAll(".tokens").forEach(el => el.innerHTML = "");
     gameState.players.forEach(p => {
+        if (p.active === false || p.money <= 0) return;
         const box = document.getElementById(`tokens-${p.pos}`);
         if (box) {
             const t = document.createElement("div");
@@ -227,20 +250,25 @@ function updateUI() {
     document.getElementById("die2").innerText = gameState.die2 || "🎲";
     document.getElementById("message").innerText = gameState.message;
 
-    document.getElementById("p1-card").classList.toggle("active-turn", gameState.currentPlayerIndex === 0);
-    document.getElementById("p2-card").classList.toggle("active-turn", gameState.currentPlayerIndex === 1);
-
     const isMyTurn = myPlayerId && cur.id === myPlayerId && !isAnimating;
     const rollBtn = document.getElementById("roll-btn");
     rollBtn.disabled = !isMyTurn;
     rollBtn.style.opacity = isMyTurn ? "1" : "0.5";
-    rollBtn.innerText = isAnimating ? "دەجووڵێت..." : (isMyTurn ? "🎲 زار هەڵبدە" : (vsBot && cur.id === 2 ? "🤖 نۆرەی ڕۆبۆتە..." : "چاوەڕێی یاریزانەکەی تر بە..."));
+    rollBtn.innerText = isAnimating ? "دەجووڵێت..." : (isMyTurn ? "🎲 زار هەڵبدە" : (vsBot && cur.id === 2 ? "🤖 نۆرەی ڕۆبۆتە..." : `چاوەڕێی ${cur.name} بە...`));
 
     const bailBtn = document.getElementById("bail-btn");
     if (bailBtn) bailBtn.style.display = (isMyTurn && cur.inJail && cur.money >= 50) ? "inline-block" : "none";
 
+    // دوگمەی دروستکردنی خانوو/هۆتێل تەنها کاتێک دەردەکەوێت کە لەسەر موڵکەکەی خۆتی و هێشتا لەم سەردانەدا خانووت لەسەری دروست نەکردووە
+    const curCell = gameState.board[cur.pos];
+    const canBuildHere = isMyTurn && curCell && curCell.type === "prop" && curCell.owner === cur.id && !curCell.builtThisVisit && curCell.houses < 5 && cur.money >= curCell.houseCost;
     const buildBtn = document.getElementById("build-btn");
-    if (buildBtn) buildBtn.style.display = (isMyTurn && getPlayerMonopolies(cur.id).length > 0) ? "inline-block" : "none";
+    if (buildBtn) {
+        buildBtn.style.display = canBuildHere ? "inline-block" : "none";
+        if (canBuildHere) {
+            buildBtn.innerText = curCell.houses === 4 ? `🏨 هۆتێل لە ${curCell.name} (${curCell.houseCost})` : `🏠 خانوو لە ${curCell.name} (${curCell.houseCost})`;
+        }
+    }
 }
 
 const bailBtn = document.getElementById("bail-btn");
@@ -262,16 +290,15 @@ const buildBtn = document.getElementById("build-btn");
 if (buildBtn) {
     buildBtn.onclick = () => {
         const cur = gameState.players[gameState.currentPlayerIndex];
-        const monos = getPlayerMonopolies(cur.id);
-        const list = gameState.board.filter(c => monos.includes(c.group) && c.houses < 5);
-        if (list.length === 0) return alert("هەموو گەڕەکەکانت بوونەتە هۆتێل 🏨!");
-        const txt = list.map((c, i) => `${i + 1}. ${c.name} (${c.houseCost} دینار)`).join("\n");
-        const idx = parseInt(prompt(`ژمارەی گەڕەک بنووسە:\n${txt}`)) - 1;
-        if (!isNaN(idx) && list[idx] && cur.money >= list[idx].houseCost) {
-            cur.money -= list[idx].houseCost;
-            list[idx].houses += 1;
+        const cell = gameState.board[cur.pos];
+        if (cell && cell.type === "prop" && cell.owner === cur.id && !cell.builtThisVisit && cell.houses < 5 && cur.money >= cell.houseCost) {
+            cur.money -= cell.houseCost;
+            cell.houses += 1;
+            cell.builtThisVisit = true;
             playSFX("coin");
-            gameState.message = `${cur.name} خانووی لە ${list[idx].name} دروست کرد!`;
+            gameState.message = cell.houses === 5
+                ? `${cur.name} گەڕەکی ${cell.name}ـی کرد بە هۆتێل 🏨!`
+                : `${cur.name} خانووی ژمارە ${cell.houses}ـی لە ${cell.name} دروست کرد 🏠!`;
             saveGameState();
         }
     };
@@ -316,7 +343,7 @@ async function executeTurn(isBotTurn = false) {
             if (cur.jailTurns >= 3) { cur.money -= 50; cur.inJail = false; cur.jailTurns = 0; }
             else {
                 gameState.message = `${cur.name} لە زیندان مایەوە (${cur.jailTurns}/3).`;
-                gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % 2;
+                gameState.currentPlayerIndex = nextActivePlayerIndex(gameState.currentPlayerIndex);
                 isAnimating = false;
                 saveGameState();
                 checkBotTurn();
@@ -328,7 +355,7 @@ async function executeTurn(isBotTurn = false) {
         if (cur.doublesCount >= 3) {
             cur.pos = 10; cur.inJail = true; cur.doublesCount = 0;
             gameState.message = `${cur.name} ٣ جار جووتی هێنا و چووە زیندان!`;
-            gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % 2;
+            gameState.currentPlayerIndex = nextActivePlayerIndex(gameState.currentPlayerIndex);
             isAnimating = false;
             saveGameState();
             checkBotTurn();
@@ -350,16 +377,22 @@ async function executeTurn(isBotTurn = false) {
         await sleep(200);
     }
 
-    let msg = `${cur.name} (${d1}+${d2}=${steps}) چووە سەر ${gameState.board[cur.pos].name}. `;
+    const cell = gameState.board[cur.pos];
+    // هەر کاتێک بە سووڕانەوە هاتەوە سەر موڵکەکەی خۆی، ڕێگای دروستکردنی ١ خانووی نوێی پێدەدرێتەوە
+    if (cell.owner === cur.id) {
+        cell.builtThisVisit = false;
+    }
+
+    let msg = `${cur.name} (${d1}+${d2}=${steps}) چووە سەر ${cell.name}. `;
     if (passedGo) { cur.money += 200; playSFX("coin"); msg += "+200 دیناری (بڕۆ) وەرگرت! "; }
 
-    const cell = gameState.board[cur.pos];
     if (["prop", "bus", "util"].includes(cell.type)) {
         if (cell.owner === 0 && cur.money >= cell.price) {
             const shouldBuy = isBotTurn ? (cur.money - cell.price >= 120) : confirm(`${cur.name}، دەتەوێت (${cell.name}) بکڕیت بە ${cell.price} دینار؟`);
             if (shouldBuy) {
                 cur.money -= cell.price;
                 cell.owner = cur.id;
+                cell.builtThisVisit = false;
                 if (!cur.properties) cur.properties = new Array();
                 cur.properties.push(cell.name);
                 playSFX("coin");
@@ -372,89 +405,3 @@ async function executeTurn(isBotTurn = false) {
             owner.money += rent;
             playSFX("coin");
             msg += `کرێی ${rent} دیناری دا بە ${owner.name}! `;
-        }
-    } else if (cell.type === "tax") {
-        cur.money -= cell.price;
-        msg += `${cell.price} دینار باجی دا! `;
-    } else if (cell.type === "chance" || cell.type === "luck") {
-        const luck = Math.random() > 0.5 ? 100 : -50;
-        cur.money += luck;
-        if (luck > 0) playSFX("coin");
-        msg += luck > 0 ? "بەختت هەبوو! +100 دینار 🎉 " : "غەرامە کرای! -50 دینار 💸 ";
-    } else if (cell.name.includes("بڕۆ بۆ بەندیخانە")) {
-        cur.pos = 10; cur.inJail = true;
-        msg += "نێردرایت بۆ بەندیخانە! ⛓️ ";
-    }
-
-    // ڕۆبۆت ئەگەر مۆنۆپۆلی هەبێت خانوو دروست دەکات
-    if (isBotTurn && cur.money > 300) {
-        const monos = getPlayerMonopolies(cur.id);
-        const target = gameState.board.find(c => monos.includes(c.group) && c.houses < 5 && cur.money - c.houseCost >= 200);
-        if (target) {
-            cur.money -= target.houseCost;
-            target.houses += 1;
-            msg += `و خانووی لە ${target.name} دروست کرد! 🏠 `;
-        }
-    }
-
-    if (cur.money <= 0) msg = `یاری کۆتایی هات! ${cur.name} مایەپووچ بوو!`;
-    if (isDouble && !cur.inJail && cur.money > 0) msg += "(جووتە زار! نۆرەیەکی ترت هەیە 🎲)";
-    else gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % 2;
-    gameState.message = msg;
-    isAnimating = false;
-    saveGameState();
-    checkBotTurn();
-}
-
-function checkBotTurn() {
-    if (vsBot && gameState.currentPlayerIndex === 1 && gameState.players[0].money > 0 && gameState.players[1].money > 0) {
-        setTimeout(() => executeTurn(true), 1200);
-    }
-}
-
-document.getElementById("roll-btn").onclick = () => {
-    if (!myPlayerId) return alert("تکایە سەرەتا هەڵبژێرە یاریزانی ١، ٢ یان ڕۆبۆت!");
-    if (gameState.players[gameState.currentPlayerIndex].id !== myPlayerId) return;
-    executeTurn(false);
-};
-
-document.getElementById("reset-btn").onclick = () => {
-    if (confirm("یارییەکە لە سەرەتاوە دەست پێبکەیتەوە؟")) {
-        gameState = {
-            board: JSON.parse(JSON.stringify(initialBoard)),
-            players: JSON.parse(JSON.stringify(initialPlayers)),
-            currentPlayerIndex: 0,
-            die1: 1,
-            die2: 1,
-            message: "یارییەکی نوێ دەستی پێکرد!"
-        };
-        if (vsBot) gameState.players[1].name = "🤖 ڕۆبۆت";
-        saveGameState();
-    }
-};
-
-updateUI();
-
-async function connectFirebase() {
-    try {
-        const { initializeApp } = await import(fbBase + "firebase-app.js");
-        const { getDatabase, ref, set, onValue } = await import(fbBase + "firebase-database.js");
-        const app = initializeApp(firebaseConfig);
-        db = getDatabase(app);
-        gameRef = ref(db, "monopoly_sulaymaniyah_room");
-        setFn = set;
-        onValue(gameRef, snap => {
-            if (vsBot) return;
-            const data = snap.val();
-            if (data) {
-                gameState = data;
-                gameState.players.forEach(p => { if (!p.properties) p.properties = new Array(); });
-                updateUI();
-            } else {
-                saveGameState();
-            }
-        });
-    } catch (e) { console.error(e); }
-}
-connectFirebase();
-
