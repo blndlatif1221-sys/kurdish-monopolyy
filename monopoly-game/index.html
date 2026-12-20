@@ -7,13 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-        <!-- ئاگادارکردنەوەی سوڕاندنی مۆبایل بۆ دۆخی ئاسۆیی (Landscape) -->
-    <div id="landscape-warning" class="landscape-lock">
-        <div class="rotate-phone-icon">📱🔄</div>
-        <h2>تکایە مۆبایلەکەت بسووڕێنە</h2>
-        <p>بۆ باشترین ئەزموونی یاریکردن، مۆبایلەکەت بە شێوەی ئاسۆیی (Landscape) دابنێ</p>
-    </div>
-
+      
           <!-- شاشەی سەرەکی (Home Screen) بە وێنە 4Kـیەکەی مۆنۆپۆلی سلێمانی -->
     <div id="home-screen" class="home-overlay">
         <img id="home-full-bg" class="home-bg-image" alt="مۆنۆپۆلی سلێمانی">
@@ -53,6 +47,7 @@
            </div>
         <div id="my-role-text" class="my-role"></div>
         <div class="top-actions">
+            <button class="btn-rotate-opt" onclick="toggleLandscape()">📱🔄 سوڕاندن</button>
             <button id="open-radio-btn" class="btn-radio-icon" onclick="document.getElementById('radio-modal').style.display='flex'">📻 ڕادیۆ</button>
             <button id="reset-btn" class="btn-reset">🔄 یاری نوێ</button>
             <button class="btn-home-nav" onclick="document.getElementById('home-screen').style.display='flex'">🏠 سەرەتا</button>
