@@ -17,7 +17,7 @@
         </div>
         <div id="my-role-text" class="my-role"></div>
         <div class="top-actions">
-            <button id="open-radio-btn" class="btn-radio-icon">📻 ڕادیۆ</button>
+            <button id="open-radio-btn" class="btn-radio-icon" onclick="document.getElementById('radio-modal').style.display='block'">📻 ڕادیۆ</button>
             <button id="reset-btn" class="btn-reset">🔄 یاری نوێ</button>
         </div>
     </div>
@@ -80,7 +80,7 @@
     <div id="radio-modal" class="radio-popup" style="display: none;">
         <div class="radio-header">
             <span>📻 ڕادیۆی سلێمانی</span>
-            <button id="close-radio-btn" class="close-radio">✖</button>
+            <button id="close-radio-btn" class="close-radio" onclick="document.getElementById('radio-modal').style.display='none'">✖</button>
         </div>
         <div id="current-song-name" class="song-title">حەسەن زیرەک - ئەی بولبولم</div>
         <div class="radio-controls">
