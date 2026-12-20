@@ -225,6 +225,26 @@ if (hBg) {
     hBg.src = rawBase + "monopoly-game/home-bg.png";
     hBg.onerror = () => { hBg.src = rawBase + "home-bg.png"; };
 }
+window.startFromHome = function(mode) {
+    document.getElementById("home-screen").style.display = "none";
+    const roleBox = document.getElementById("role-selector");
+    if (roleBox) roleBox.style.display = "flex";
+
+    if (mode === "bot") {
+        const botBtn = document.getElementById("select-bot");
+        if (botBtn) botBtn.click();
+    } else if (mode === "2p") {
+        const p3 = document.getElementById("select-p3");
+        const p4 = document.getElementById("select-p4");
+        if (p3) p3.style.display = "none";
+        if (p4) p4.style.display = "none";
+    } else if (mode === "4p") {
+        const p3 = document.getElementById("select-p3");
+        const p4 = document.getElementById("select-p4");
+        if (p3) p3.style.display = "inline-block";
+        if (p4) p4.style.display = "inline-block";
+    }
+};
 
     </script>
 
