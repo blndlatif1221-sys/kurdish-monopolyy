@@ -1303,3 +1303,84 @@ button:active {
 .btn-home-radio small {
     color: #636e72 !important;
 }
+/* دیزاینی شاشەی سەرەکی (Home) بە وێنە 4Kـیەکەی مۆنۆپۆلی سلێمانی */
+.home-overlay {
+    background: #eef1f3 !important;
+    backdrop-filter: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 15px !important;
+}
+
+.home-bg-image {
+    width: 100%;
+    max-width: 520px;
+    max-height: 56vh;
+    object-fit: contain;
+    margin-top: auto;
+    margin-bottom: auto;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.15));
+}
+
+.home-bottom-panel {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid #b83227;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+    margin-bottom: 10px;
+}
+
+.home-buttons {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+.home-btn {
+    border-radius: 14px !important;
+    padding: 13px 10px !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    transition: transform 0.15s !important;
+    text-align: center !important;
+    justify-content: center !important;
+}
+
+.home-btn:hover {
+    transform: translateY(-2px) !important;
+}
+
+.btn-home-bot {
+    background: #b83227 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 0 #8e241b !important;
+}
+
+.btn-home-2p {
+    background: #2980b9 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 0 #1f618d !important;
+}
+
+.btn-home-4p {
+    background: #27ae60 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 0 #1e8449 !important;
+}
+
+.btn-home-radio {
+    background: #ffffff !important;
+    color: #b83227 !important;
+    border: 2px solid #b83227 !important;
+    box-shadow: 0 3px 0 #d5dbdb !important;
+}
