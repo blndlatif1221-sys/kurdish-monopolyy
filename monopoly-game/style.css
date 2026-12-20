@@ -1385,3 +1385,174 @@ button:active {
     box-shadow: 0 3px 0 #d5dbdb !important;
 }
 #home-screen[style*="none"] { display: none !important; }
+/* دوگمەی هەڵدان و زارە سوورەکان لە ناوەڕاستی تەختەکە وەک ڤیدیۆکە */
+.dice-3d-container {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+    z-index: 25 !important;
+    padding: 0 !important;
+}
+
+.dice-sum-badge {
+    background: #f1c40f;
+    color: #1e272e;
+    border: 2.5px solid #1e272e;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.dice-pair {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.red-die {
+    background: linear-gradient(145deg, #d63031, #b83227) !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 12px !important;
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 28px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45) !important;
+}
+
+.center-roll-btn {
+    background: linear-gradient(180deg, #ffeaa7 0%, #f1c40f 100%) !important;
+    color: #1e272e !important;
+    border: 3px solid #1e272e !important;
+    border-radius: 22px !important;
+    padding: 8px 34px !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    cursor: pointer !important;
+    box-shadow: 0 5px 0 #1e272e, 0 8px 18px rgba(0, 0, 0, 0.45) !important;
+    transition: transform 0.15s, box-shadow 0.15s !important;
+}
+
+.center-roll-btn:active {
+    transform: translateY(4px) !important;
+    box-shadow: 0 1px 0 #1e272e !important;
+}
+
+/* پەنجەرەی مۆدێرنی کڕینی موڵک وەک ڤیدیۆکە */
+.buy-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2500;
+}
+
+.buy-card {
+    background: #fcfaf2;
+    border: 3px solid #2d3436;
+    border-radius: 26px;
+    width: 90%;
+    max-width: 340px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    color: #1e272e;
+    animation: popIn 0.25s ease;
+}
+
+.buy-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 900;
+    color: #1e272e;
+}
+
+.buy-subtitle {
+    margin: 4px 0 14px 0;
+    font-size: 13px;
+    color: #636e72;
+    font-weight: bold;
+}
+
+.deed-mini-card {
+    background: #ffffff;
+    border: 2.5px solid #2d3436;
+    border-radius: 18px;
+    padding: 0 14px 14px 14px;
+    margin: 0 auto 16px auto;
+    max-width: 190px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.deed-header {
+    height: 18px;
+    margin: 0 -14px 10px -14px;
+    background: #e17055;
+    border-bottom: 2px solid #2d3436;
+}
+
+.deed-icon {
+    font-size: 36px;
+    margin-bottom: 6px;
+}
+
+.deed-label {
+    font-size: 15px;
+    font-weight: 900;
+    color: #1e272e;
+}
+
+.deed-price-small {
+    font-size: 12px;
+    color: #636e72;
+    margin: 2px 0 10px 0;
+}
+
+.buy-action-yellow {
+    width: 100%;
+    background: linear-gradient(180deg, #ffeaa7 0%, #f1c40f 100%);
+    color: #1e272e;
+    border: 2.5px solid #1e272e;
+    border-radius: 16px;
+    padding: 7px 10px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #1e272e;
+}
+
+.buy-cancel-btn {
+    background: #ffffff;
+    color: #1e272e;
+    border: 2.5px solid #1e272e;
+    border-radius: 18px;
+    padding: 8px 36px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #1e272e;
+}
