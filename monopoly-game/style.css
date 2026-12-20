@@ -1207,3 +1207,99 @@ button:active {
     background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.12)) !important;
     border-color: rgba(241, 196, 15, 0.5) !important;
 }
+/* دیزاینی مۆدێرن و پڕ جووڵە (شێوازی Monopoly GO) لەسەر تەختەی یارییەکەت */
+.home-overlay {
+    background: rgba(12, 18, 26, 0.45) !important;
+    backdrop-filter: blur(5px) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+}
+
+.home-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 242, 247, 0.98) 100%) !important;
+    border: none !important;
+    border-radius: 32px !important;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65), 0 8px 0 #bdc3c7 !important;
+    color: #1e272e !important;
+    padding: 28px 24px !important;
+    max-width: 390px !important;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.home-badge {
+    font-size: 38px !important;
+    margin-bottom: 6px !important;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+}
+
+.home-title {
+    color: #d63031 !important;
+    font-size: 30px !important;
+    font-weight: 900 !important;
+    margin: 0 0 4px 0 !important;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.08) !important;
+}
+
+.home-subtitle {
+    color: #636e72 !important;
+    font-size: 13px !important;
+    font-weight: bold !important;
+    margin: 0 0 20px 0 !important;
+}
+
+.home-buttons {
+    gap: 12px !important;
+}
+
+/* دوگمەی گەورەی سێ ڕەهەندی (3D Push Buttons) وەک یارییە مۆدێرنەکان */
+.home-btn {
+    border: none !important;
+    border-radius: 18px !important;
+    padding: 14px 18px !important;
+    transition: transform 0.15s, box-shadow 0.15s !important;
+}
+
+.home-btn:active {
+    transform: translateY(4px) !important;
+    box-shadow: none !important;
+}
+
+/* سەوزی گەش بۆ ڕۆبۆت */
+.btn-home-bot {
+    background: linear-gradient(180deg, #2ecc71 0%, #27ae60 100%) !important;
+    box-shadow: 0 5px 0 #1e8449 !important;
+    color: #ffffff !important;
+}
+
+/* شینی گەش بۆ ٢ کەسی */
+.btn-home-2p {
+    background: linear-gradient(180deg, #3498db 0%, #2980b9 100%) !important;
+    box-shadow: 0 5px 0 #1f618d !important;
+    color: #ffffff !important;
+}
+
+/* پرتەقاڵی گەش بۆ ٤ کەسی */
+.btn-home-4p {
+    background: linear-gradient(180deg, #f39c12 0%, #e67e22 100%) !important;
+    box-shadow: 0 5px 0 #ba4a00 !important;
+    color: #ffffff !important;
+}
+
+/* خۆڵەمێشی سپی بۆ ڕادیۆ */
+.btn-home-radio {
+    background: linear-gradient(180deg, #ffffff 0%, #dfe6e9 100%) !important;
+    box-shadow: 0 5px 0 #b2bec3 !important;
+    color: #2d3436 !important;
+}
+
+.btn-home-bot small, .btn-home-2p small, .btn-home-4p small {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.btn-home-radio small {
+    color: #636e72 !important;
+}
