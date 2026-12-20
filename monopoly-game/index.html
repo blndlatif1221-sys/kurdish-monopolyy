@@ -96,7 +96,7 @@
         const ghRepo = "kurdish-monopolyy";
         const rawBase = "https://" + "raw.githubusercontent.com/" + ghUser + "/" + ghRepo + "/main/";
 
-        const mySongs = [
+                    const mySongs = [
             { file: rawBase + "song1.mp3", title: "حەسەن دەرزی - ئەی بولبولم" },
             { file: rawBase + "song2.mp3", title: "حەسەن زیرەک - ئای وای مەلەنگەر" },
             { file: rawBase + "song3.mp3", title: "حەسەن زیرەک - چارۆکە سوور تۆبە بێ" },
@@ -139,32 +139,6 @@
         player.onended = () => changeSong(1);
     </script>
 
-        let curSong = 0;
-        const player = document.getElementById("bg-music");
-        const titleBox = document.getElementById("current-song-name");
-        const pBtn = document.getElementById("play-pause-btn");
-
-        function toggleMusic() {
-            if (player.paused) {
-                player.play();
-                pBtn.innerText = "⏸️ وەستان";
-            } else {
-                player.pause();
-                pBtn.innerText = "▶️ لێدان";
-            }
-        }
-
-        function changeSong(step) {
-            curSong = (curSong + step + mySongs.length) % mySongs.length;
-            player.src = mySongs[curSong].file;
-            titleBox.innerText = mySongs[curSong].title;
-            player.play();
-            pBtn.innerText = "⏸️ وەستان";
-        }
-
-        player.onended = () => changeSong(1);
-    </script>
-        <script type="module" src="script.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>
-
