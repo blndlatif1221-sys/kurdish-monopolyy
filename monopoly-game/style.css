@@ -1795,3 +1795,136 @@ button:active {
         font-size: 14px !important;
     }
 }
+/* دیزاینێکی زۆر شیک و پڕ شاشە بۆ دۆخی ئاسۆیی مۆبایل (Landscape) */
+@media screen and (max-height: 550px) and (orientation: landscape) {
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+    }
+
+    /* باریککردنەوەی شریتی سەرەوە تا جێگای تەختەکە نەگرێت */
+    .top-bar {
+        padding: 3px 10px !important;
+        min-height: 34px !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .role-box span, .my-role {
+        font-size: 11px !important;
+    }
+
+    .btn-p1, .btn-p2, .btn-p3, .btn-p4, .btn-bot, .btn-radio-icon, .btn-reset, .btn-home-nav, .btn-rotate-opt {
+        padding: 3px 8px !important;
+        font-size: 11px !important;
+        border-radius: 7px !important;
+    }
+
+    /* ناوەڕاستی شاشە: کارتەکان لە هەردوو لا و تەختەکە گەورە لە ناوەڕاستدا */
+    .main-layout {
+        flex: 1 !important;
+        width: 100% !important;
+        height: calc(100vh - 70px) !important;
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0 12px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    .side-players {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 145px !important;
+        gap: 6px !important;
+        z-index: 20 !important;
+    }
+
+    .side-players .player-card {
+        width: 100% !important;
+        padding: 5px 8px !important;
+        border-radius: 10px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .side-players .player-card h3 {
+        font-size: 11px !important;
+        margin: 0 0 2px 0 !important;
+    }
+
+    .side-players .money-tag {
+        font-size: 11px !important;
+        padding: 2px 5px !important;
+        margin: 0 0 2px 0 !important;
+    }
+
+    .side-players .props-box {
+        font-size: 9px !important;
+        max-height: 26px !important;
+        overflow-y: auto !important;
+    }
+
+    /* گەورەکردن و ڕێکخستنی تەختە ٣ ڕەهەندییەکە ڕێک لە ناوەڕاستدا */
+    .scene {
+        flex: 1 !important;
+        height: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        margin: 0 !important;
+        overflow: visible !important;
+    }
+
+    .board {
+        transform: rotateX(40deg) rotateZ(-45deg) scale(0.56) !important;
+        margin: 0 !important;
+    }
+
+    /* دوگمەی هەڵدان ڕێک لە ناوەڕاستی تەختەکەدا */
+    .center-roll-btn {
+        top: 52% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        padding: 5px 22px !important;
+        font-size: 14px !important;
+        border-radius: 16px !important;
+    }
+
+    /* باریککردنەوەی شریتی پەیامەکانی خوارەوە */
+    .controls-bar {
+        padding: 3px 12px !important;
+        min-height: 32px !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 10px !important;
+    }
+
+    .turn-indicator {
+        font-size: 11px !important;
+        white-space: nowrap !important;
+    }
+
+    .message-box {
+        font-size: 11px !important;
+        padding: 2px 8px !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    #build-btn, #bail-btn {
+        padding: 3px 10px !important;
+        font-size: 11px !important;
+    }
+}
