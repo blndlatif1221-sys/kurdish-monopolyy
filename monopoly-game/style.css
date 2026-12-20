@@ -752,6 +752,32 @@ button:active {
 .volume-slider {
     accent-color: #2ecc71 !important;
 }
+/* دانانی وێنە 4Kـیەکەی مۆنۆپۆلی سلێمانی لە ناوەڕاستی تەختەکە */
+.center-area {
+    background-image: url('center-bg.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    border-radius: 6px;
+    position: relative;
+}
+
+/* شاردنەوەی نووسینە کۆنەکە چونکە لەسەر وێنەکە خۆی نووسراوە مۆنۆپۆلی سلێمانی */
+.center-banner {
+    display: none !important;
+}
+
+/* دانانی زارەکان لە گۆشەی خوارەوەی چەپ تا وێنەی ناوەڕاست دانەپۆشن */
+.dice-3d-container {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 8px 12px;
+    border-radius: 14px;
+    backdrop-filter: blur(4px);
+}
 
 
 
