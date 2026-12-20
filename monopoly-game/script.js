@@ -250,12 +250,13 @@ function updateUI() {
     document.getElementById("die2").innerText = gameState.die2 || "🎲";
     document.getElementById("message").innerText = gameState.message;
 
-    const isMyTurn = myPlayerId && cur.id === myPlayerId && !isAnimating;
+        const isMyTurn = myPlayerId && cur.id === myPlayerId && !isAnimating;
     const rollBtn = document.getElementById("roll-btn");
-    rollBtn.disabled = !isMyTurn;
-    rollBtn.style.opacity = isMyTurn ? "1" : "0.5";
-    rollBtn.innerText = isAnimating ? "دەجووڵێت..." : (isMyTurn ? "🎲 زار هەڵبدە" : (vsBot && cur.id === 2 ? "🤖 نۆرەی ڕۆبۆتە..." : `چاوەڕێی ${cur.name} بە...`));
-
+    if (rollBtn) {
+        rollBtn.style.display = isMyTurn ? "inline-block" : "none";
+        rollBtn.disabled = !isMyTurn;
+        rollBtn.innerText = "هەڵدان";
+    }
     const bailBtn = document.getElementById("bail-btn");
     if (bailBtn) bailBtn.style.display = (isMyTurn && cur.inJail && cur.money >= 50) ? "inline-block" : "none";
 
@@ -329,7 +330,8 @@ async function executeTurn(isBotTurn = false) {
     d2El.classList.remove("rolling-dice");
     gameState.die1 = d1;
     gameState.die2 = d2;
-
+    const sumBadge = document.getElementById("dice-sum-badge");
+    if (sumBadge) { sumBadge.innerText = steps; sumBadge.style.display = "flex"; }
     if (cur.inJail) {
         if (isBotTurn && cur.money >= 250) {
             cur.money -= 50;
@@ -388,7 +390,7 @@ async function executeTurn(isBotTurn = false) {
 
     if (["prop", "bus", "util"].includes(cell.type)) {
         if (cell.owner === 0 && cur.money >= cell.price) {
-            const shouldBuy = isBotTurn ? (cur.money - cell.price >= 120) : confirm(`${cur.name}، دەتەوێت (${cell.name}) بکڕیت بە ${cell.price} دینار؟`);
+            const shouldBuy = isBotTurn ? (cur.money - cell.price >= 120) : await askToBuyModal(cell);
             if (shouldBuy) {
                 cur.money -= cell.price;
                 cell.owner = cur.id;
@@ -523,4 +525,23 @@ window.startFromHome = function(mode) {
         saveGameState();
     }
 };
+function askToBuyModal(cell) {
+    return new Promise(resolve => {
+        const modal = document.getElementById("buy-modal");
+        document.getElementById("buy-prop-title").innerText = cell.name;
+        document.getElementById("buy-prop-color").style.backgroundColor = cell.color !== "transparent" ? cell.color : "#34495e";
+        document.getElementById("buy-prop-price-text").innerText = `کڕین: ${cell.price}`;
+        document.getElementById("confirm-buy-btn").innerText = `کڕین ${cell.price}`;
+        modal.style.display = "flex";
+
+        document.getElementById("confirm-buy-btn").onclick = () => {
+            modal.style.display = "none";
+            resolve(true);
+        };
+        document.getElementById("cancel-buy-btn").onclick = () => {
+            modal.style.display = "none";
+            resolve(false);
+        };
+    });
+}
 
