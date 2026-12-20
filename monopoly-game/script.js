@@ -503,4 +503,24 @@ async function connectFirebase() {
     } catch (e) { console.error(e); }
 }
 connectFirebase();
+window.startFromHome = function(mode) {
+    document.getElementById("home-screen").style.display = "none";
+    document.getElementById("role-selector").style.display = "flex";
+
+    if (mode === "bot") {
+        document.getElementById("select-bot").click();
+    } else if (mode === "2p") {
+        document.getElementById("select-p3").style.display = "none";
+        document.getElementById("select-p4").style.display = "none";
+        gameState.players[2].active = false;
+        gameState.players[3].active = false;
+        saveGameState();
+    } else if (mode === "4p") {
+        document.getElementById("select-p3").style.display = "inline-block";
+        document.getElementById("select-p4").style.display = "inline-block";
+        gameState.players[2].active = true;
+        gameState.players[3].active = true;
+        saveGameState();
+    }
+};
 
