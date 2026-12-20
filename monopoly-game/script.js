@@ -518,3 +518,70 @@ async function connectFirebase() {
     } catch (e) { console.error(e); }
 }
 connectFirebase();
+// چالاککردنی پەنجەرەی ڕادیۆی سلێمانی
+const radioSongs = [
+    { file: "song1.mp3", title: "حەسەن زیرەک - ئەی بولبولم" },
+    { file: "song2.mp3", title: "حەسەن زیرەک - ئای وای مەلەنگەر" },
+    { file: "song3.mp3", title: "حەسەن زیرەک - چارۆکە سوور تۆبە بێ" },
+    { file: "song4.mp3", title: "حەسەن زیرەک - کەتانە" },
+    { file: "song5.mp3", title: "حەسەن زیرەک - ئەی مریەمە" },
+    { file: "song6.mp3", title: "حەسەن زیرەک - نەورۆز" },
+    { file: "song7.mp3", title: "حەسەن زیرەک - دیسان شەو هات" },
+    { file: "song8.mp3", title: "مەزهەری خالقی - پەپوولەی ئازادی" },
+    { file: "song9.mp3", title: "حەسەن زیرەک - هەناسەم گەرم و کۆنەیی بوو" },
+    { file: "song10.mp3", title: "مەزهەری خالقی - ئەی تەمەنی پڕ ئەسرینم" },
+    { file: "song11.mp3", title: "کەریم کابان - یاران وەسیەتم" },
+    { file: "song12.mp3", title: "حەسەن زیرەک - ئەی وەتەن" }
+];
+
+let rIdx = 0;
+let rPlaying = false;
+const rAudio = document.getElementById("bg-music");
+const rModal = document.getElementById("radio-modal");
+const rTitle = document.getElementById("current-song-name");
+const rPlayBtn = document.getElementById("play-pause-btn");
+
+function setRadioSong(i) {
+    rIdx = (i + radioSongs.length) % radioSongs.length;
+    if (rAudio) rAudio.src = radioSongs[rIdx].file;
+    if (rTitle) rTitle.innerText = radioSongs[rIdx].title;
+}
+setRadioSong(0);
+
+document.getElementById("open-radio-btn").onclick = () => {
+    rModal.style.display = rModal.style.display === "none" ? "block" : "none";
+};
+
+document.getElementById("close-radio-btn").onclick = () => {
+    rModal.style.display = "none";
+};
+
+rPlayBtn.onclick = () => {
+    if (rPlaying) {
+        rAudio.pause();
+        rPlaying = false;
+        rPlayBtn.innerText = "▶️ لێدان";
+    } else {
+        rAudio.play().then(() => {
+            rPlaying = true;
+            rPlayBtn.innerText = "⏸️ وەستان";
+        }).catch(err => alert("کێشەیەک لە لێدانی گۆرانی هەیە: " + err));
+    }
+};
+
+document.getElementById("next-song-btn").onclick = () => {
+    setRadioSong(rIdx + 1);
+    if (rPlaying) rAudio.play();
+};
+
+document.getElementById("prev-song-btn").onclick = () => {
+    setRadioSong(rIdx - 1);
+    if (rPlaying) rAudio.play();
+};
+
+if (rAudio) {
+    rAudio.onended = () => {
+        setRadioSong(rIdx + 1);
+        rAudio.play();
+    };
+}
