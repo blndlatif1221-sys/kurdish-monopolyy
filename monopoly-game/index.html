@@ -7,6 +7,37 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+        <!-- شاشەی سەرەکی (Home Screen) -->
+    <div id="home-screen" class="home-overlay">
+        <div class="home-card">
+            <div class="home-badge">🏛️ 🎡 🐎 🕌</div>
+            <h1 class="home-title">مۆنۆپۆلی سلێمانی</h1>
+            <p class="home-subtitle">شێوازی یاریکردن هەڵبژێرە</p>
+
+            <div class="home-buttons">
+                <button class="home-btn btn-home-bot" onclick="startFromHome('bot')">
+                    <span>🤖 یاریکردن لەگەڵ ڕۆبۆت (AI)</span>
+                    <small>بە تەنها دژی کۆمپیوتەر یاری بکە</small>
+                </button>
+
+                <button class="home-btn btn-home-2p" onclick="startFromHome('2p')">
+                    <span>👥 یاریکردنی ٢ کەسی</span>
+                    <small>یاریزانی ١ 🔴 و یاریزانی ٢ 🔵</small>
+                </button>
+
+                <button class="home-btn btn-home-4p" onclick="startFromHome('4p')">
+                    <span>👨‍👩‍👧‍👦 یاریکردنی ٤ کەسی</span>
+                    <small>هەر ٤ یاریزانەکە (١، ٢، ٣، ٤)</small>
+                </button>
+
+                <button class="home-btn btn-home-radio" onclick="document.getElementById('radio-modal').style.display='flex'">
+                    <span>📻 ڕادیۆی سلێمانی</span>
+                    <small>گوێ لە ١٢ گۆرانی ڕەسەنی کوردی بگرە</small>
+                </button>
+            </div>
+        </div>
+    </div>
+
 <div class="top-bar">
            <div id="role-selector" class="role-box">
             <span>تۆ کام یاریزانەی؟</span>
@@ -21,6 +52,8 @@
         <div class="top-actions">
             <button id="open-radio-btn" class="btn-radio-icon" onclick="document.getElementById('radio-modal').style.display='flex'">📻 ڕادیۆ</button>
             <button id="reset-btn" class="btn-reset">🔄 یاری نوێ</button>
+            <button class="btn-home-nav" onclick="document.getElementById('home-screen').style.display='flex'">🏠 سەرەتا</button>
+
             </div>
           <div class="main-layout">
         <div class="side-players">
