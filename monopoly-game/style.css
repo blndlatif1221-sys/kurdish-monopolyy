@@ -1129,3 +1129,81 @@ button:active {
     color: #c0392b !important;
     font-weight: bold;
 }
+/* دیزاینێکی زۆر مۆدێرن و شیک و سادە بۆ شاشەی سەرەکی (Home) */
+.home-overlay {
+    background: linear-gradient(rgba(10, 14, 18, 0.85), rgba(10, 14, 18, 0.94)), url('center-bg.png') center/cover no-repeat !important;
+    backdrop-filter: blur(12px) !important;
+}
+
+.home-card {
+    background: rgba(24, 30, 38, 0.88) !important;
+    border: 1.5px solid rgba(212, 175, 55, 0.4) !important;
+    border-radius: 28px !important;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85) !important;
+    color: #f8f9fa !important;
+    padding: 32px 26px !important;
+    max-width: 420px !important;
+}
+
+/* لابردنی شریتە ڕەنگاوڕەنگەکەی سەرەوە */
+.home-card::before {
+    display: none !important;
+}
+
+.home-badge {
+    background: none !important;
+    font-size: 30px !important;
+    padding: 0 !important;
+    margin-bottom: 10px !important;
+}
+
+.home-title {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #f1c40f !important;
+    font-size: 28px !important;
+    padding: 0 !important;
+    margin: 0 0 6px 0 !important;
+}
+
+.home-subtitle {
+    color: #95a5a6 !important;
+    font-size: 14px !important;
+    font-weight: normal !important;
+    margin: 0 0 24px 0 !important;
+}
+
+.home-buttons {
+    padding: 0 !important;
+    gap: 12px !important;
+}
+
+/* هەموو دوگمەکان بە یەک شێوازی شووشەیی تاریکی شیک و ڕێک */
+.home-btn {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 16px !important;
+    padding: 14px 18px !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.home-btn small {
+    color: #aab7b8 !important;
+    font-weight: normal !important;
+}
+
+/* تەنها کاتێک ماوس دەبەیتە سەری بە زێڕین دەدرەوشێتەوە */
+.home-btn:hover {
+    background: rgba(212, 175, 55, 0.16) !important;
+    border-color: #f1c40f !important;
+    transform: translateY(-2px) !important;
+}
+
+/* دوگمەی سەرەکی (ڕۆبۆت) کەمێک دیارتر بێت بە زێڕین */
+.btn-home-bot {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.12)) !important;
+    border-color: rgba(241, 196, 15, 0.5) !important;
+}
