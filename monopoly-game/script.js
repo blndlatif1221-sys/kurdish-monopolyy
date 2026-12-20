@@ -544,4 +544,12 @@ function askToBuyModal(cell) {
         };
     });
 }
+window.triggerRoll = function() {
+    if (!myPlayerId) {
+        alert("تکایە سەرەتا هەڵبژێرە یاریزانی ١، ٢، ٣، ٤ یان ڕۆبۆت!");
+        return;
+    }
+    if (gameState.players[gameState.currentPlayerIndex].id !== myPlayerId) return;
+    executeTurn(false);
+};
 
