@@ -276,6 +276,23 @@ window.triggerRoll = function() {
         executeTurn(false);
     }
 };
+window.toggleLandscape = async function() {
+    try {
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+            if (screen.orientation && screen.orientation.lock) {
+                await screen.orientation.lock("landscape");
+            }
+        } else {
+            if (screen.orientation && screen.orientation.unlock) {
+                screen.orientation.unlock();
+            }
+            await document.exitFullscreen();
+        }
+    } catch (e) {
+        alert("بۆ دۆخی ئاسۆیی، سووڕاندنی خودکار (Auto-Rotate) لە مۆبایلەکەتدا دابگیرسێنە و مۆبایلەکەت بسووڕێنە.");
+    }
+};
 
     </script>
 
