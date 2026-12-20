@@ -1599,3 +1599,18 @@ button:active {
     color: #b83227 !important;
     border: 2.5px solid #b83227 !important;
 }
+/* گەڕاندنەوەی ڕەنگی زەردی هەڵدان و زاری سپی + کارکردنی ١٠٠٪ کلیک */
+#center-board-img {
+    pointer-events: none !important;
+}
+
+.dice-3d-container, .center-roll-btn {
+    z-index: 999 !important;
+    pointer-events: auto !important;
+}
+
+.red-die {
+    background: linear-gradient(145deg, #ffffff, #e6e9ec) !important;
+    color: #b83227 !important;
+    border: 2px solid #bdc3c7 !important;
+}
