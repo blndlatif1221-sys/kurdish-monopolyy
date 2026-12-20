@@ -1384,3 +1384,4 @@ button:active {
     border: 2px solid #b83227 !important;
     box-shadow: 0 3px 0 #d5dbdb !important;
 }
+#home-screen[style*="none"] { display: none !important; }
