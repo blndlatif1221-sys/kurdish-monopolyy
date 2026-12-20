@@ -129,67 +129,6 @@ function playSFX(type) {
         }
     } catch (e) {}
 }
-
-// کۆنترۆڵی ڕادیۆی سلێمانی (١٢ گۆرانییەکەت)
-let songIdx = 0;
-let isPlaying = false;
-const bgMusic = document.getElementById("bg-music");
-const radioModal = document.getElementById("radio-modal");
-const songTitleEl = document.getElementById("current-song-name");
-const playPauseBtn = document.getElementById("play-pause-btn");
-
-function loadSong(idx) {
-    songIdx = (idx + playlist.length) % playlist.length;
-    if (bgMusic) bgMusic.src = playlist[songIdx].file;
-    if (songTitleEl) songTitleEl.innerText = playlist[songIdx].title;
-}
-loadSong(0);
-
-const openRadioBtn = document.getElementById("open-radio-btn");
-if (openRadioBtn) openRadioBtn.onclick = () => { radioModal.style.display = "block"; };
-
-const closeRadioBtn = document.getElementById("close-radio-btn");
-if (closeRadioBtn) closeRadioBtn.onclick = () => { radioModal.style.display = "none"; };
-
-if (playPauseBtn) {
-    playPauseBtn.onclick = () => {
-        if (!bgMusic) return;
-        if (isPlaying) {
-            bgMusic.pause();
-            isPlaying = false;
-            playPauseBtn.innerText = "▶️ لێدان";
-        } else {
-            bgMusic.play().then(() => {
-                isPlaying = true;
-                playPauseBtn.innerText = "⏸️ وەستان";
-            }).catch(() => alert("دڵنیابە فایلە MP3ـیەکان لە ناو فۆڵدەرەکەدان!"));
-        }
-    };
-}
-
-const nextSongBtn = document.getElementById("next-song-btn");
-if (nextSongBtn) {
-    nextSongBtn.onclick = () => {
-        loadSong(songIdx + 1);
-        if (isPlaying && bgMusic) bgMusic.play();
-    };
-}
-
-const prevSongBtn = document.getElementById("prev-song-btn");
-if (prevSongBtn) {
-    prevSongBtn.onclick = () => {
-        loadSong(songIdx - 1);
-        if (isPlaying && bgMusic) bgMusic.play();
-    };
-}
-
-if (bgMusic) {
-    bgMusic.onended = () => {
-        loadSong(songIdx + 1);
-        bgMusic.play();
-    };
-}
-
 // دروستکردنی ٤٠ خانەکە
 const boardEl = document.getElementById("board");
 initialBoard.forEach((cell, index) => {
