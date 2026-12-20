@@ -1,4 +1,4 @@
-const host = "gstatic.com";
+const host = "https://gstatic.com";
 const ver = "10.12.2";
 const fbBase = `https://${host}/firebasejs/${ver}/`;
 const pId = "kurdish-monopoly-5a51e";
@@ -6,12 +6,27 @@ const pId = "kurdish-monopoly-5a51e";
 const firebaseConfig = {
     apiKey: "AIzaSyC5CH3c3rxh25SClbwGuWJ46JTFgrH3zqc",
     authDomain: `${pId}.firebaseapp.com`,
-    databaseURL: `https://${pId}-default-rtdb.firebaseio.com`,
+    databaseURL: `https://${pId}https://firebaseio.com`,
     projectId: pId,
     storageBucket: `${pId}.firebasestorage.app`,
     messagingSenderId: "1092925904966",
     appId: "1:1092925904966:web:f3e36affccc1c8324ed247"
 };
+
+const playlist = [
+    { file: "song1.mp3", title: "حەسەن زیرەک - ئەی بولبولم" },
+    { file: "song2.mp3", title: "حەسەن زیرەک - ئای وای مەلەنگەر" },
+    { file: "song3.mp3", title: "حەسەن زیرەک - چارۆکە سوور تۆبە بێ" },
+    { file: "song4.mp3", title: "حەسەن زیرەک - کەتانە" },
+    { file: "song5.mp3", title: "حەسەن زیرەک - ئەی مریەمە" },
+    { file: "song6.mp3", title: "حەسەن زیرەک - نەورۆز" },
+    { file: "song7.mp3", title: "حەسەن زیرەک - دیسان شەو هات" },
+    { file: "song8.mp3", title: "مەزهەری خالقی - پەپوولەی ئازادی" },
+    { file: "song9.mp3", title: "حەسەن زیرەک - هەناسەم گەرم و کۆنەیی بوو" },
+    { file: "song10.mp3", title: "مەزهەری خالقی - ئەی تەمەنی پڕ ئەسرینم" },
+    { file: "song11.mp3", title: "کەریم کابان - یاران وەسیەتم" },
+    { file: "song12.mp3", title: "حەسەن زیرەک - ئەی وەتەن" }
+];
 
 const initialBoard = [
     { name: "بڕۆ ⬅️", type: "corner", price: 0, rent: 0, houseCost: 0, houses: 0, group: "", owner: 0, color: "transparent", row: 11, col: 1 },
@@ -66,15 +81,116 @@ let gameState = {
     currentPlayerIndex: 0,
     die1: 1,
     die2: 1,
-    message: "بەخێربێن! یاریزانی خۆت هەڵبژێرە و دەست پێبکە."
+    message: "بەخێربێن! یاریزانی خۆت هەڵبژێرە یان لەگەڵ ڕۆبۆت یاری بکە."
 };
 
 let myPlayerId = null;
+let vsBot = false;
 let isAnimating = false;
 let db = null;
 let gameRef = null;
 let setFn = null;
 
+// دروستکردنی دەنگی زار، بازدان و کڕین بە Web Audio API
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playSFX(type) {
+    try {
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === "hop") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(580, now + 0.08);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+            osc.start(now);
+            osc.stop(now + 0.09);
+        } else if (type === "dice") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(160, now);
+            osc.frequency.exponentialRampToValueAtTime(90, now + 0.07);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+            osc.start(now);
+            osc.stop(now + 0.07);
+        } else if (type === "coin") {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(600, now);
+            osc.frequency.setValueAtTime(850, now + 0.08);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.25);
+        }
+    } catch (e) {}
+}
+
+// کۆنترۆڵی ڕادیۆی سلێمانی (١٢ گۆرانییەکەت)
+let songIdx = 0;
+let isPlaying = false;
+const bgMusic = document.getElementById("bg-music");
+const radioModal = document.getElementById("radio-modal");
+const songTitleEl = document.getElementById("current-song-name");
+const playPauseBtn = document.getElementById("play-pause-btn");
+
+function loadSong(idx) {
+    songIdx = (idx + playlist.length) % playlist.length;
+    if (bgMusic) bgMusic.src = playlist[songIdx].file;
+    if (songTitleEl) songTitleEl.innerText = playlist[songIdx].title;
+}
+loadSong(0);
+
+const openRadioBtn = document.getElementById("open-radio-btn");
+if (openRadioBtn) openRadioBtn.onclick = () => { radioModal.style.display = "block"; };
+
+const closeRadioBtn = document.getElementById("close-radio-btn");
+if (closeRadioBtn) closeRadioBtn.onclick = () => { radioModal.style.display = "none"; };
+
+if (playPauseBtn) {
+    playPauseBtn.onclick = () => {
+        if (!bgMusic) return;
+        if (isPlaying) {
+            bgMusic.pause();
+            isPlaying = false;
+            playPauseBtn.innerText = "▶️ لێدان";
+        } else {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                playPauseBtn.innerText = "⏸️ وەستان";
+            }).catch(() => alert("دڵنیابە فایلە MP3ـیەکان لە ناو فۆڵدەرەکەدان!"));
+        }
+    };
+}
+
+const nextSongBtn = document.getElementById("next-song-btn");
+if (nextSongBtn) {
+    nextSongBtn.onclick = () => {
+        loadSong(songIdx + 1);
+        if (isPlaying && bgMusic) bgMusic.play();
+    };
+}
+
+const prevSongBtn = document.getElementById("prev-song-btn");
+if (prevSongBtn) {
+    prevSongBtn.onclick = () => {
+        loadSong(songIdx - 1);
+        if (isPlaying && bgMusic) bgMusic.play();
+    };
+}
+
+if (bgMusic) {
+    bgMusic.onended = () => {
+        loadSong(songIdx + 1);
+        bgMusic.play();
+    };
+}
+
+// دروستکردنی ٤٠ خانەکە
 const boardEl = document.getElementById("board");
 initialBoard.forEach((cell, index) => {
     const cellDiv = document.createElement("div");
@@ -88,11 +204,21 @@ initialBoard.forEach((cell, index) => {
     boardEl.appendChild(cellDiv);
 });
 
-document.getElementById("select-p1").onclick = () => { myPlayerId = 1; document.getElementById("role-selector").style.display = "none"; document.getElementById("my-role-text").innerText = "تۆ: 🔴 یاریزانی ١"; updateUI(); };
-document.getElementById("select-p2").onclick = () => { myPlayerId = 2; document.getElementById("role-selector").style.display = "none"; document.getElementById("my-role-text").innerText = "تۆ: 🔵 یاریزانی ٢"; updateUI(); };
-
+document.getElementById("select-p1").onclick = () => { myPlayerId = 1; vsBot = false; document.getElementById("role-selector").style.display = "none"; document.getElementById("my-role-text").innerText = "تۆ: 🔴 یاریزانی ١"; updateUI(); };
+document.getElementById("select-p2").onclick = () => { myPlayerId = 2; vsBot = false; document.getElementById("role-selector").style.display = "none"; document.getElementById("my-role-text").innerText = "تۆ: 🔵 یاریزانی ٢"; updateUI(); };
+const botSelectBtn = document.getElementById("select-bot");
+if (botSelectBtn) {
+    botSelectBtn.onclick = () => {
+        myPlayerId = 1;
+        vsBot = true;
+        gameState.players[1].name = "🤖 ڕۆبۆت";
+        document.getElementById("role-selector").style.display = "none";
+        document.getElementById("my-role-text").innerText = "تۆ: 🔴 یاریزانی ١ (دژی 🤖 ڕۆبۆت)";
+        saveGameState();
+    };
+}
 function saveGameState() {
-    if (setFn && gameRef) setFn(gameRef, gameState);
+    if (setFn && gameRef && !vsBot) setFn(gameRef, gameState);
     updateUI();
 }
 
@@ -169,7 +295,7 @@ function updateUI() {
     const rollBtn = document.getElementById("roll-btn");
     rollBtn.disabled = !isMyTurn;
     rollBtn.style.opacity = isMyTurn ? "1" : "0.5";
-    rollBtn.innerText = isAnimating ? "دەجووڵێت..." : (isMyTurn ? "🎲 زار هەڵبدە" : "چاوەڕێی یاریزانەکەی تر بە...");
+    rollBtn.innerText = isAnimating ? "دەجووڵێت..." : (isMyTurn ? "🎲 زار هەڵبدە" : (vsBot && cur.id === 2 ? "🤖 نۆرەی ڕۆبۆتە..." : "چاوەڕێی یاریزانەکەی تر بە..."));
 
     const bailBtn = document.getElementById("bail-btn");
     if (bailBtn) bailBtn.style.display = (isMyTurn && cur.inJail && cur.money >= 50) ? "inline-block" : "none";
@@ -177,6 +303,7 @@ function updateUI() {
     const buildBtn = document.getElementById("build-btn");
     if (buildBtn) buildBtn.style.display = (isMyTurn && getPlayerMonopolies(cur.id).length > 0) ? "inline-block" : "none";
 }
+
 const bailBtn = document.getElementById("bail-btn");
 if (bailBtn) {
     bailBtn.onclick = () => {
@@ -185,6 +312,7 @@ if (bailBtn) {
             cur.money -= 50;
             cur.inJail = false;
             cur.jailTurns = 0;
+            playSFX("coin");
             gameState.message = `${cur.name} 50 دیناری دا و لە زیندان دەرچوو!`;
             saveGameState();
         }
@@ -203,6 +331,7 @@ if (buildBtn) {
         if (!isNaN(idx) && list[idx] && cur.money >= list[idx].houseCost) {
             cur.money -= list[idx].houseCost;
             list[idx].houses += 1;
+            playSFX("coin");
             gameState.message = `${cur.name} خانووی لە ${list[idx].name} دروست کرد!`;
             saveGameState();
         }
@@ -211,11 +340,9 @@ if (buildBtn) {
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-document.getElementById("roll-btn").onclick = async () => {
-    if (isAnimating || !myPlayerId) return;
+async function executeTurn(isBotTurn = false) {
+    if (isAnimating) return;
     let cur = gameState.players[gameState.currentPlayerIndex];
-    if (cur.id !== myPlayerId) return;
-
     isAnimating = true;
     updateUI();
 
@@ -223,6 +350,8 @@ document.getElementById("roll-btn").onclick = async () => {
     const d2El = document.getElementById("die2");
     d1El.classList.add("rolling-dice");
     d2El.classList.add("rolling-dice");
+    playSFX("dice");
+    setTimeout(() => playSFX("dice"), 220);
 
     const d1 = Math.floor(Math.random() * 6) + 1;
     const d2 = Math.floor(Math.random() * 6) + 1;
@@ -236,7 +365,11 @@ document.getElementById("roll-btn").onclick = async () => {
     gameState.die2 = d2;
 
     if (cur.inJail) {
-        if (isDouble) {
+        if (isBotTurn && cur.money >= 250) {
+            cur.money -= 50;
+            cur.inJail = false;
+            cur.jailTurns = 0;
+        } else if (isDouble) {
             cur.inJail = false;
             cur.jailTurns = 0;
         } else {
@@ -246,7 +379,9 @@ document.getElementById("roll-btn").onclick = async () => {
                 gameState.message = `${cur.name} لە زیندان مایەوە (${cur.jailTurns}/3).`;
                 gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % 2;
                 isAnimating = false;
-                return saveGameState();
+                saveGameState();
+                checkBotTurn();
+                return;
             }
         }
     } else if (isDouble) {
@@ -256,7 +391,9 @@ document.getElementById("roll-btn").onclick = async () => {
             gameState.message = `${cur.name} ٣ جار جووتی هێنا و چووە زیندان!`;
             gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % 2;
             isAnimating = false;
-            return saveGameState();
+            saveGameState();
+            checkBotTurn();
+            return;
         }
     } else {
         cur.doublesCount = 0;
@@ -268,22 +405,25 @@ document.getElementById("roll-btn").onclick = async () => {
         if (next === 0) passedGo = true;
         cur.pos = next;
         updateUI();
+        playSFX("hop");
         const t = document.getElementById(`token-p${cur.id}`);
         if (t) t.classList.add("hopping");
         await sleep(200);
     }
 
     let msg = `${cur.name} (${d1}+${d2}=${steps}) چووە سەر ${gameState.board[cur.pos].name}. `;
-    if (passedGo) { cur.money += 200; msg += "+200 دیناری (بڕۆ) وەرگرت! "; }
+    if (passedGo) { cur.money += 200; playSFX("coin"); msg += "+200 دیناری (بڕۆ) وەرگرت! "; }
 
     const cell = gameState.board[cur.pos];
     if (["prop", "bus", "util"].includes(cell.type)) {
         if (cell.owner === 0 && cur.money >= cell.price) {
-            if (confirm(`${cur.name}، دەتەوێت (${cell.name}) بکڕیت بە ${cell.price} دینار؟`)) {
+            const shouldBuy = isBotTurn ? (cur.money - cell.price >= 120) : confirm(`${cur.name}، دەتەوێت (${cell.name}) بکڕیت بە ${cell.price} دینار؟`);
+            if (shouldBuy) {
                 cur.money -= cell.price;
                 cell.owner = cur.id;
                 if (!cur.properties) cur.properties = new Array();
                 cur.properties.push(cell.name);
+                playSFX("coin");
                 msg += `${cell.name}ـی کڕی! `;
             }
         } else if (cell.owner !== 0 && cell.owner !== cur.id) {
@@ -291,6 +431,7 @@ document.getElementById("roll-btn").onclick = async () => {
             const rent = calculateRent(cell, steps);
             cur.money -= rent;
             owner.money += rent;
+            playSFX("coin");
             msg += `کرێی ${rent} دیناری دا بە ${owner.name}! `;
         }
     } else if (cell.type === "tax") {
@@ -299,24 +440,56 @@ document.getElementById("roll-btn").onclick = async () => {
     } else if (cell.type === "chance" || cell.type === "luck") {
         const luck = Math.random() > 0.5 ? 100 : -50;
         cur.money += luck;
+        if (luck > 0) playSFX("coin");
         msg += luck > 0 ? "بەختت هەبوو! +100 دینار 🎉 " : "غەرامە کرای! -50 دینار 💸 ";
     } else if (cell.name.includes("بڕۆ بۆ بەندیخانە")) {
         cur.pos = 10; cur.inJail = true;
         msg += "نێردرایت بۆ بەندیخانە! ⛓️ ";
     }
 
+    // ڕۆبۆت ئەگەر مۆنۆپۆلی هەبێت خانوو دروست دەکات
+    if (isBotTurn && cur.money > 300) {
+        const monos = getPlayerMonopolies(cur.id);
+        const target = gameState.board.find(c => monos.includes(c.group) && c.houses < 5 && cur.money - c.houseCost >= 200);
+        if (target) {
+            cur.money -= target.houseCost;
+            target.houses += 1;
+            msg += `و خانووی لە ${target.name} دروست کرد! 🏠 `;
+        }
+    }
+
     if (cur.money <= 0) msg = `یاری کۆتایی هات! ${cur.name} مایەپووچ بوو!`;
     if (isDouble && !cur.inJail && cur.money > 0) msg += "(جووتە زار! نۆرەیەکی ترت هەیە 🎲)";
     else gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % 2;
-
     gameState.message = msg;
     isAnimating = false;
     saveGameState();
+    checkBotTurn();
+}
+
+function checkBotTurn() {
+    if (vsBot && gameState.currentPlayerIndex === 1 && gameState.players[0].money > 0 && gameState.players[1].money > 0) {
+        setTimeout(() => executeTurn(true), 1200);
+    }
+}
+
+document.getElementById("roll-btn").onclick = () => {
+    if (!myPlayerId) return alert("تکایە سەرەتا هەڵبژێرە یاریزانی ١، ٢ یان ڕۆبۆت!");
+    if (gameState.players[gameState.currentPlayerIndex].id !== myPlayerId) return;
+    executeTurn(false);
 };
 
 document.getElementById("reset-btn").onclick = () => {
     if (confirm("یارییەکە لە سەرەتاوە دەست پێبکەیتەوە؟")) {
-        gameState = { board: JSON.parse(JSON.stringify(initialBoard)), players: JSON.parse(JSON.stringify(initialPlayers)), currentPlayerIndex: 0, die1: 1, die2: 1, message: "یارییەکی نوێ دەستی پێکرد!" };
+        gameState = {
+            board: JSON.parse(JSON.stringify(initialBoard)),
+            players: JSON.parse(JSON.stringify(initialPlayers)),
+            currentPlayerIndex: 0,
+            die1: 1,
+            die2: 1,
+            message: "یارییەکی نوێ دەستی پێکرد!"
+        };
+        if (vsBot) gameState.players[1].name = "🤖 ڕۆبۆت";
         saveGameState();
     }
 };
@@ -332,6 +505,7 @@ async function connectFirebase() {
         gameRef = ref(db, "monopoly_sulaymaniyah_room");
         setFn = set;
         onValue(gameRef, snap => {
+            if (vsBot) return;
             const data = snap.val();
             if (data) {
                 gameState = data;
