@@ -785,6 +785,44 @@ button:active {
     background-position: center !important;
     background-repeat: no-repeat !important;
 }
+/* دیزاینی یاریزانی ٣ و ٤ و ئایکۆنی خانوو و هۆتێل */
+.side-players {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-p3 { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+.btn-p4 { background: linear-gradient(135deg, #d35400, #f1c40f); color: #1e272e !important; }
+
+.p3-token { background: radial-gradient(circle at 30% 30%, #55efc4, #00b894); }
+.p4-token { background: radial-gradient(circle at 30% 30%, #ffeaa7, #fdcb6e); }
+
+.houses-row {
+    font-size: 9px;
+    line-height: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+
+@media (max-width: 900px) {
+    .side-players {
+        flex-direction: row;
+        width: 96%;
+        justify-content: center;
+        gap: 6px;
+    }
+    .side-players .player-card {
+        width: 48%;
+        padding: 6px;
+    }
+    .houses-row {
+        font-size: 6px;
+    }
+}
 
 
 
