@@ -132,6 +132,10 @@
             .board, .board:hover { transform: rotateX(45deg) rotateZ(-45deg) scale(0.54) !important; }
             .controls-bar { position: fixed !important; bottom: 4px !important; left: 50% !important; transform: translateX(-50%) !important; width: auto !important; border-radius: 10px !important; z-index: 2000 !important; }
         }
+                .card-deck {
+            position: relative !important;
+            z-index: 10 !important;
+        }
     </style>
 </head>
 <body>
@@ -292,7 +296,7 @@
     <script type="module" src="script.js?v=4"></script>
 
     <script>
-        const rawBase = "https://githubusercontent.com";
+        const rawBase = "";
         const cImg = document.getElementById("center-board-img");
         cImg.src = rawBase + "monopoly-game/center-bg.png";
         cImg.onerror = () => { cImg.src = rawBase + "center-bg.png"; };
