@@ -212,11 +212,13 @@ button:active {
     color: #2c3e50;
     font-size: 11px;
     font-weight: bold;
+       z-index: 5;
     transform: rotate(45deg);
 }
 
-.chance-deck { top: 45px; left: 55px; }
-.luck-deck { bottom: 45px; right: 55px; }
+.chance-deck { top: 22%; right: 26%; left: auto; bottom: auto; }
+.luck-deck { bottom: 22%; left: 26%; top: auto; right: auto; }
+
 
 .tokens {
     display: flex;
