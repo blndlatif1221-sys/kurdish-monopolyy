@@ -1795,619 +1795,95 @@ button:active {
         font-size: 14px !important;
     }
 }
-/* دیزاینێکی زۆر شیک و پڕ شاشە بۆ دۆخی ئاسۆیی مۆبایل (Landscape) */
-@media screen and (max-height: 550px) and (orientation: landscape) {
-    html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        overflow: hidden !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-    }
+/* ١. پاککردنەوەی شریتی سەرەوە و دوگمەی هەڵدان */
+#role-selector, .landscape-lock { display: none !important; }
 
-    /* باریککردنەوەی شریتی سەرەوە تا جێگای تەختەکە نەگرێت */
-    .top-bar {
-        padding: 3px 10px !important;
-        min-height: 34px !important;
-        gap: 6px !important;
-        flex-wrap: nowrap !important;
-    }
-
-    .role-box span, .my-role {
-        font-size: 11px !important;
-    }
-
-    .btn-p1, .btn-p2, .btn-p3, .btn-p4, .btn-bot, .btn-radio-icon, .btn-reset, .btn-home-nav, .btn-rotate-opt {
-        padding: 3px 8px !important;
-        font-size: 11px !important;
-        border-radius: 7px !important;
-    }
-
-    /* ناوەڕاستی شاشە: کارتەکان لە هەردوو لا و تەختەکە گەورە لە ناوەڕاستدا */
-    .main-layout {
-        flex: 1 !important;
-        width: 100% !important;
-        height: calc(100vh - 70px) !important;
-        display: flex !important;
-        flex-direction: row !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        padding: 0 12px !important;
-        box-sizing: border-box !important;
-        overflow: hidden !important;
-    }
-
-    .side-players {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 145px !important;
-        gap: 6px !important;
-        z-index: 20 !important;
-    }
-
-    .side-players .player-card {
-        width: 100% !important;
-        padding: 5px 8px !important;
-        border-radius: 10px !important;
-        margin: 0 !important;
-        box-sizing: border-box !important;
-    }
-
-    .side-players .player-card h3 {
-        font-size: 11px !important;
-        margin: 0 0 2px 0 !important;
-    }
-
-    .side-players .money-tag {
-        font-size: 11px !important;
-        padding: 2px 5px !important;
-        margin: 0 0 2px 0 !important;
-    }
-
-    .side-players .props-box {
-        font-size: 9px !important;
-        max-height: 26px !important;
-        overflow-y: auto !important;
-    }
-
-    /* گەورەکردن و ڕێکخستنی تەختە ٣ ڕەهەندییەکە ڕێک لە ناوەڕاستدا */
-    .scene {
-        flex: 1 !important;
-        height: 100% !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        margin: 0 !important;
-        overflow: visible !important;
-    }
-
-    .board {
-        transform: rotateX(40deg) rotateZ(-45deg) scale(0.56) !important;
-        margin: 0 !important;
-    }
-
-    /* دوگمەی هەڵدان ڕێک لە ناوەڕاستی تەختەکەدا */
-    .center-roll-btn {
-        top: 52% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        padding: 5px 22px !important;
-        font-size: 14px !important;
-        border-radius: 16px !important;
-    }
-
-    /* باریککردنەوەی شریتی پەیامەکانی خوارەوە */
-    .controls-bar {
-        padding: 3px 12px !important;
-        min-height: 32px !important;
-        flex-direction: row !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        gap: 10px !important;
-    }
-
-    .turn-indicator {
-        font-size: 11px !important;
-        white-space: nowrap !important;
-    }
-
-    .message-box {
-        font-size: 11px !important;
-        padding: 2px 8px !important;
-        margin: 0 !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-    }
-
-    #build-btn, #bail-btn {
-        padding: 3px 10px !important;
-        font-size: 11px !important;
-    }
+.top-bar {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 8px 18px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
 }
-/* دیزاینی ئاسۆیی مۆبایل (Landscape) ڕێک وەک وێنەی دووەم: تەختەیەکی زۆر گەورە + ٤ کارتەکە لە ٤ سوچی شاشە */
-@media screen and (max-height: 550px) and (orientation: landscape) {
-    html, body {
-        width: 100vw !important;
-        height: 100vh !important;
-        overflow: hidden !important;
-        position: relative !important;
-    }
 
-    /* ١. شریتی سەرەوە: زۆر باریک و لە سەرەوەی ناوەڕاستدا */
-    .top-bar {
-        position: fixed !important;
-        top: 4px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        width: auto !important;
-        max-width: 68vw !important;
-        background: rgba(15, 22, 30, 0.85) !important;
-        border: 1px solid rgba(255, 255, 255, 0.15) !important;
-        border-radius: 14px !important;
-        padding: 3px 10px !important;
-        z-index: 1100 !important;
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        gap: 6px !important;
-    }
-
-    .role-box span {
-        display: none !important;
-    }
-
-    .my-role {
-        font-size: 11px !important;
-        white-space: nowrap !important;
-    }
-
-    .btn-p1, .btn-p2, .btn-p3, .btn-p4, .btn-bot, .btn-radio-icon, .btn-reset, .btn-home-nav, .btn-rotate-opt {
-        padding: 3px 7px !important;
-        font-size: 11px !important;
-    }
-
-    /* ٢. ناردنی ٤ کارتی یاریزانەکان بۆ ٤ سوچەکەی شاشە (ڕێک وەک وێنەی دووەم) */
-    .side-players {
-        position: static !important;
-        width: 0 !important;
-        height: 0 !important;
-    }
-
-    #p1-card, #p2-card, #p3-card, #p4-card {
-        position: fixed !important;
-        width: 145px !important;
-        padding: 5px 8px !important;
-        border-radius: 12px !important;
-        z-index: 1050 !important;
-        background: rgba(24, 32, 42, 0.92) !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
-        margin: 0 !important;
-    }
-
-    /* سەرەوەی ڕاست: یاریزانی ١ */
-    #p1-card { top: 8px !important; right: 8px !important; }
-    /* سەرەوەی چەپ: یاریزانی ٢ */
-    #p2-card { top: 8px !important; left: 8px !important; }
-    /* خوارەوەی ڕاست: یاریزانی ٣ */
-    #p3-card { bottom: 34px !important; right: 8px !important; }
-    /* خوارەوەی چەپ: یاریزانی ٤ */
-    #p4-card { bottom: 34px !important; left: 8px !important; }
-
-    #p1-card h3, #p2-card h3, #p3-card h3, #p4-card h3 {
-        font-size: 12px !important;
-        margin: 0 0 2px 0 !important;
-    }
-
-    #p1-card .money-tag, #p2-card .money-tag, #p3-card .money-tag, #p4-card .money-tag {
-        font-size: 12px !important;
-        padding: 2px 6px !important;
-        margin: 0 !important;
-    }
-
-    #p1-card .props-box, #p2-card .props-box, #p3-card .props-box, #p4-card .props-box {
-        display: none !important;
-    }
-
-    /* ٣. گەورەکردنی تەختە ٣ ڕەهەندییەکە بە پڕاوپڕی ناوەڕاستی شاشە */
-    .main-layout {
-        width: 100vw !important;
-        height: 100vh !important;
-        padding: 0 !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-    }
-
-    .scene {
-        width: 100vw !important;
-        height: 100vh !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-    }
-
-    .board {
-        transform: rotateX(46deg) rotateZ(-45deg) scale(0.76) !important;
-    }
-
-    /* نووسینەکانی ناو ٤٠ خانەکە ڕوونتر و گەورەتر بن */
-    .cell-name {
-        font-size: 11px !important;
-        font-weight: 900 !important;
-    }
-
-    .cell-price {
-        font-size: 10px !important;
-        font-weight: bold !important;
-    }
-
-    /* ٤. دوگمەی هەڵدان لە ناوەڕاستی تەختەکە */
-    .center-roll-btn {
-        top: 54% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        padding: 7px 28px !important;
-        font-size: 16px !important;
-        z-index: 1150 !important;
-    }
-
-    /* ٥. شریتی پەیامەکانی خوارەوە زۆر باریک لە خوارەوەی شاشە */
-    .controls-bar {
-        position: fixed !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        height: 28px !important;
-        min-height: 28px !important;
-        padding: 0 12px !important;
-        background: rgba(15, 22, 30, 0.9) !important;
-        z-index: 1100 !important;
-        display: flex !important;
-        flex-direction: row !important;
-        justify-content: center !important;
-        align-items: center !important;
-        gap: 12px !important;
-    }
-
-    .turn-indicator, .message-box {
-        font-size: 12px !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: none !important;
-        border: none !important;
-    }
+.board, .board:hover {
+    transform: rotateX(48deg) rotateZ(-45deg) !important;
+    transition: none !important;
 }
-/* ڕێکخستنی تەواوی دۆخی ئاسۆیی مۆبایل (Landscape) بەپێی بۆشاییە دیاریکراوەکان */
-@media screen and (max-height: 550px) and (orientation: landscape) {
-    html, body {
-        width: 100vw !important;
-        height: 100vh !important;
-        overflow: hidden !important;
-    }
 
-    /* ١. شریتی سەرەوە: لە سەرەوەی ناوەڕاستدا و ڕێگە نادات بچێتە سەر کارتەکان */
-    .top-bar {
-        position: fixed !important;
-        top: 6px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        width: auto !important;
-        max-width: 58vw !important;
-        background: rgba(15, 22, 30, 0.9) !important;
-        border: 1px solid rgba(255, 255, 255, 0.15) !important;
-        border-radius: 12px !important;
-        padding: 4px 10px !important;
-        z-index: 1100 !important;
-        flex-wrap: wrap !important;
-        justify-content: center !important;
-        gap: 5px !important;
-    }
-
-    /* ٢. ناردنی کارتەکان بۆ ناو بۆشاییە سوورە دیاریکراوەکان (لە خوار شریتی سەرەوە) */
-    #p1-card, #p2-card, #p3-card, #p4-card {
-        position: fixed !important;
-        width: 150px !important;
-        padding: 6px 10px !important;
-        border-radius: 14px !important;
-        z-index: 1050 !important;
-        background: rgba(24, 32, 42, 0.94) !important;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55) !important;
-        margin: 0 !important;
-    }
-
-    /* بۆشایی لای ڕاست: یاریزانی ١ */
-    #p1-card { top: 82px !important; right: 16px !important; }
-    /* بۆشایی لای چەپ: یاریزانی ٢ */
-    #p2-card { top: 82px !important; left: 16px !important; }
-    /* خوارەوەی ڕاست: یاریزانی ٣ */
-    #p3-card { bottom: 48px !important; right: 16px !important; }
-    /* خوارەوەی چەپ: یاریزانی ٤ */
-    #p4-card { bottom: 48px !important; left: 16px !important; }
-
-    /* ٣. هێنانەوەی تەختەکە بۆ ناوەڕاستی شاشە بە قەبارەی تەواو (بێ بڕان) */
-    .main-layout {
-        width: 100vw !important;
-        height: 100vh !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        padding: 0 !important;
-    }
-
-    .scene {
-        width: 100vw !important;
-        height: 100vh !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        margin-top: 15px !important;
-    }
-
-    .board {
-        transform: rotateX(46deg) rotateZ(-45deg) scale(0.62) !important;
-    }
-
-    /* ٤. دوگمەی هەڵدان لە ناوەڕاستی تەختەکە */
-    .center-roll-btn {
-        top: 56% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        padding: 6px 26px !important;
-        font-size: 15px !important;
-        z-index: 1150 !important;
-    }
-
-    /* ٥. شریتی پەیامەکانی خوارەوە بە ڕوونی و بێ بڕان */
-    .controls-bar {
-        position: fixed !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        min-height: 36px !important;
-        height: auto !important;
-        padding: 4px 12px !important;
-        background: rgba(15, 22, 30, 0.94) !important;
-        z-index: 1100 !important;
-        display: flex !important;
-        flex-direction: row !important;
-        justify-content: center !important;
-        align-items: center !important;
-        gap: 12px !important;
-    }
-
-    .turn-indicator, .message-box {
-        font-size: 12px !important;
-        line-height: 1.4 !important;
-    }
+.center-roll-btn {
+    position: absolute !important;
+    top: 56% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 1200 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
 }
-/* چارەسەری یەکجاری بۆ دۆخی ئاسۆیی مۆبایل و تابلێت (Landscape) */
-@media screen and (max-width: 820px) and (orientation: landscape) {
-    html, body {
-        width: 100vw !important;
-        height: 100vh !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: hidden !important;
-        position: relative !important;
-    }
 
-    /* ١. شریتی سەرەوە: لە سەرەوە و بە شێوەیەکی باریک و کۆکراوە */
-    .top-bar {
-        position: fixed !important;
-        top: 6px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        width: max-content !important;
-        max-width: 92vw !important;
-        background: rgba(15, 22, 30, 0.92) !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        border-radius: 14px !important;
-        padding: 4px 12px !important;
-        z-index: 2000 !important;
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        justify-content: center !important;
-        align-items: center !important;
-        gap: 6px !important;
-    }
-
-    /* ٢. ناردنی ٤ کارتی یاریزانەکان بۆ ٤ سوچەکەی شاشە (لە خوار شریتی سەرەوە و سەروو شریتی خوارەوە) */
-    .side-players {
-        position: static !important;
-        width: 0 !important;
-        height: 0 !important;
-        display: contents !important;
-    }
-
-    #p1-card, #p2-card, #p3-card, #p4-card {
-        position: fixed !important;
-        width: 140px !important;
-        padding: 6px 10px !important;
-        border-radius: 14px !important;
-        z-index: 1800 !important;
-        background: rgba(24, 32, 42, 0.95) !important;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6) !important;
-        margin: 0 !important;
-    }
-
-    /* بۆشایی سەرەوەی ڕاست: یاریزانی ١ */
-    #p1-card { top: 55px !important; right: 14px !important; left: auto !important; bottom: auto !important; }
-    /* بۆشایی سەرەوەی چەپ: یاریزانی ٢ */
-    #p2-card { top: 55px !important; left: 14px !important; right: auto !important; bottom: auto !important; }
-    /* بۆشایی خوارەوەی ڕاست: یاریزانی ٣ */
-    #p3-card { bottom: 45px !important; right: 14px !important; left: auto !important; top: auto !important; }
-    /* بۆشایی خوارەوەی چەپ: یاریزانی ٤ */
-    #p4-card { bottom: 45px !important; left: 14px !important; right: auto !important; top: auto !important; }
-
-    /* ٣. تەختەی یارییەکە: ڕێک لە ناوەڕاستی شاشەدا و بێ بڕانی هیچ گۆشەیەک */
-    .main-layout {
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100vw !important;
-        height: 100vh !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        pointer-events: none !important;
-    }
-
-    .scene {
-        width: 100vw !important;
-        height: 100vh !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    .board {
-        transform: rotateX(46deg) rotateZ(-45deg) scale(0.58) !important;
-        margin: 0 !important;
-    }
-
-    /* ٤. دوگمەی هەڵدان ڕێک لە ناوەڕاستی تەختەکە */
-    .center-roll-btn {
-        position: fixed !important;
-        top: 52% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        padding: 7px 26px !important;
-        font-size: 15px !important;
-        z-index: 1900 !important;
-        pointer-events: auto !important;
-    }
-
-    /* ٥. شریتی پەیامەکانی خوارەوە بە ڕوونی و تەواوی */
-    .controls-bar {
-        position: fixed !important;
-        bottom: 4px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        width: max-content !important;
-        max-width: 94vw !important;
-        min-height: 32px !important;
-        height: auto !important;
-        padding: 4px 14px !important;
-        background: rgba(15, 22, 30, 0.92) !important;
-        border: 1px solid rgba(255, 255, 255, 0.15) !important;
-        border-radius: 12px !important;
-        z-index: 2000 !important;
-        display: flex !important;
-        flex-direction: row !important;
-        justify-content: center !important;
-        align-items: center !important;
-        gap: 10px !important;
-    }
+/* ٢. شاشەی سەرەکی (Home) */
+.home-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: #eef1f3 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 15px !important;
+    z-index: 3000 !important;
 }
-/* چارەسەری کۆتایی و ١٠٠٪ مەزبووت بۆ دۆخی ئاسۆیی مۆبایل (Landscape) */
-@media screen and (max-width: 820px) and (orientation: landscape) {
-    .board, .board:hover {
-        transform: rotateX(45deg) rotateZ(-45deg) scale(0.52) !important;
-        transition: none !important;
-    }
-    .scene {
-        position: fixed !important;
-        top: 50% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
-    }
+#home-screen[style*="none"] { display: none !important; }
+
+.home-bg-image {
+    width: 100%;
+    max-width: 480px;
+    max-height: 55vh;
+    object-fit: contain;
+    margin: auto;
 }
-/* گەڕاندنەوەی تەواوی شاشەی کۆمپیوتەر بۆ شێوە ڕێکەکەی خۆی */
-@media screen and (min-width: 821px) {
-    html, body {
-        position: static !important;
-        overflow: auto !important;
-        width: 100% !important;
-        height: auto !important;
-        display: block !important;
-    }
 
-    .top-bar {
-        position: relative !important;
-        top: auto !important;
-        left: auto !important;
-        transform: none !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        border-radius: 0 !important;
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        padding: 10px 20px !important;
-    }
-
-    .main-layout {
-        position: relative !important;
-        inset: auto !important;
-        width: 100% !important;
-        height: auto !important;
-        display: flex !important;
-        flex-direction: row !important;
-        justify-content: center !important;
-        align-items: center !important;
-        gap: 24px !important;
-        padding: 20px !important;
-        pointer-events: auto !important;
-    }
-
-    .side-players {
-        position: relative !important;
-        width: auto !important;
-        height: auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 14px !important;
-    }
-
-    .player-card {
-        position: relative !important;
-        top: auto !important;
-        left: auto !important;
-        right: auto !important;
-        bottom: auto !important;
-        width: 210px !important;
-        padding: 12px !important;
-    }
-
-    .player-card .props-box {
-        display: block !important;
-    }
-
-    .scene {
-        position: relative !important;
-        top: auto !important;
-        left: auto !important;
-        transform: none !important;
-        width: auto !important;
-        height: auto !important;
-    }
-
-    .board, .board:hover {
-        transform: rotateX(48deg) rotateZ(-45deg) scale(1) !important;
-    }
-
-    .center-roll-btn {
-        position: absolute !important;
-        top: 56% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        pointer-events: auto !important;
-    }
-
-    .controls-bar {
-        position: relative !important;
-        bottom: auto !important;
-        left: auto !important;
-        transform: none !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        border-radius: 0 !important;
-    }
+.home-bottom-panel {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border: 2px solid #b83227;
+    border-radius: 20px;
+    padding: 12px;
 }
+
+.home-buttons {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+}
+
+.home-btn {
+    border-radius: 12px !important;
+    padding: 12px 8px !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    cursor: pointer !important;
+    border: none !important;
+}
+.btn-home-bot { background: #b83227 !important; color: #fff !important; }
+.btn-home-2p { background: #2980b9 !important; color: #fff !important; }
+.btn-home-4p { background: #27ae60 !important; color: #fff !important; }
+.btn-home-radio { background: #fff !important; color: #b83227 !important; border: 2px solid #b83227 !important; }
+
+/* ٣. تەنها بۆ مۆبایل لە دۆخی ئاسۆیی (Landscape) */
+@media screen and (max-width: 800px) and (orientation: landscape) {
+    html, body { overflow: hidden !important; height: 100vh !important; }
+    .top-bar { position: fixed !important; top: 4px !important; left: 50% !important; transform: translateX(-50%) !important; width: auto !important; border-radius: 10px !important; padding: 3px 8px !important; z-index: 2000 !important; }
+    .player-card { position: fixed !important; width: 130px !important; padding: 5px 8px !important; z-index: 1800 !important; margin: 0 !important; }
+    #p1-card { top: 8px !important; right: 10px !important; }
+    #p2-card { top: 8px !important; left: 10px !important; }
+    #p3-card { bottom: 38px !important; right: 10px !important; }
+    #p4-card { bottom: 38px !important; left: 10px !important; }
+    .player-card .props-box { display: none !important; }
+    .scene { position: fixed !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; }
+    .board, .board:hover { transform: rotateX(45deg) rotateZ(-45deg) scale(0.54) !important; }
+    .controls-bar { position: fixed !important; bottom: 4px !important; left: 50% !important; transform: translateX(-50%) !important; width: auto !important; border-radius: 10px !important; z-index: 2000 !important; }
+}
+
