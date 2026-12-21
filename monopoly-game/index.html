@@ -293,14 +293,14 @@
             <button class="sr-nav-btn" id="r-prev">❯</button>
             <div class="sr-screen" id="r-screen-toggle">
                 <div class="sr-icon-circle">📻</div>
-                <div class="sr-song-name" id="r-song-title">کەریم کابان - یاران وەسیەتم</div>
-                <div class="sr-status" id="r-song-status">لێدەدرێت... (بۆ وەستان داگرە)</div>
+                <div class="sr-song-name" id="r-song-title">حەسەن دەرزی - نایەڵن بژین</div>
+                <div class="sr-status" id="r-song-status">وەستاوە (بۆ لێدان داگرە)</div>
             </div>
             <button class="sr-nav-btn" id="r-next">❮</button>
         </div>
         <div class="sr-dots" id="r-dots"></div>
         <div class="sr-bottom">
-            <button class="sr-power-btn" id="r-play-pause">⏻</button>
+            <button class="sr-power-btn off" id="r-play-pause">⏻</button>
             <div class="sr-vol-wrap">
                 <span>🔊</span>
                 <input type="range" class="sr-vol-slider" id="r-volume" min="0" max="1" step="0.05" value="0.8">
@@ -375,3 +375,7 @@
     document.getElementById("r-volume").oninput = (e) => { player.volume = e.target.value; };
     player.onended = () => loadSong(currentSongIdx + 1, true);
     loadSong(0, false);
+        </script>
+</body>
+</html>
+
