@@ -5,7 +5,133 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مۆنۆپۆلی سلێمانی - ئۆنلاین</title>
     <link rel="stylesheet" href="style.css?v=3">
-       
+      <style>
+        /* ١. گەڕاندنەوەی تەواو و پاک بۆ شاشەی کۆمپیوتەر */
+        html, body {
+            position: static !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            width: 100% !important;
+            height: auto !important;
+            display: block !important;
+        }
+        #role-selector, .landscape-lock { display: none !important; }
+
+        .top-bar {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            transform: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            border-radius: 0 !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 8px 18px !important;
+            z-index: 100 !important;
+        }
+
+        .main-layout {
+            position: relative !important;
+            inset: auto !important;
+            width: 100% !important;
+            height: auto !important;
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 24px !important;
+            padding: 15px !important;
+            pointer-events: auto !important;
+        }
+
+        .side-players {
+            position: relative !important;
+            width: auto !important;
+            height: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 14px !important;
+        }
+
+        .player-card {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            width: 205px !important;
+            padding: 12px !important;
+        }
+
+        .player-card .props-box { display: block !important; }
+
+        .scene {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            transform: none !important;
+            width: auto !important;
+            height: auto !important;
+        }
+
+        .board, .board:hover {
+            transform: rotateX(48deg) rotateZ(-45deg) scale(1) !important;
+            transition: none !important;
+        }
+
+        .center-roll-btn {
+            position: absolute !important;
+            top: 56% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            z-index: 1200 !important;
+            pointer-events: auto !important;
+        }
+
+        .controls-bar {
+            position: relative !important;
+            bottom: auto !important;
+            left: auto !important;
+            transform: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            border-radius: 0 !important;
+        }
+
+        /* ٢. شاشەی سەرەکی (Home) */
+        .home-overlay {
+            position: fixed !important;
+            inset: 0 !important;
+            background: #eef1f3 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 15px !important;
+            z-index: 3000 !important;
+        }
+        #home-screen[style*="none"] { display: none !important; }
+
+        /* ٣. تەنها بۆ مۆبایل (کەمتر لە 800px) */
+        @media screen and (max-width: 800px) and (orientation: landscape) {
+            html, body { overflow: hidden !important; height: 100vh !important; position: fixed !important; inset: 0 !important; }
+            .top-bar { position: fixed !important; top: 4px !important; left: 50% !important; transform: translateX(-50%) !important; width: auto !important; border-radius: 10px !important; padding: 3px 8px !important; z-index: 2000 !important; }
+            .side-players { position: static !important; width: 0 !important; height: 0 !important; }
+            .player-card { position: fixed !important; width: 130px !important; padding: 5px 8px !important; z-index: 1800 !important; margin: 0 !important; }
+            #p1-card { top: 8px !important; right: 10px !important; }
+            #p2-card { top: 8px !important; left: 10px !important; }
+            #p3-card { bottom: 38px !important; right: 10px !important; }
+            #p4-card { bottom: 38px !important; left: 10px !important; }
+            .player-card .props-box { display: none !important; }
+            .main-layout { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; pointer-events: none !important; }
+            .scene { position: fixed !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; }
+            .board, .board:hover { transform: rotateX(45deg) rotateZ(-45deg) scale(0.54) !important; }
+            .controls-bar { position: fixed !important; bottom: 4px !important; left: 50% !important; transform: translateX(-50%) !important; width: auto !important; border-radius: 10px !important; z-index: 2000 !important; }
+        }
+    </style>
+     
 </head>
 <body>
       
