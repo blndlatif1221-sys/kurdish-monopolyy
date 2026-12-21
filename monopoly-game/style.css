@@ -2184,7 +2184,7 @@ button:active {
     }
 }
 /* چارەسەری یەکجاری بۆ دۆخی ئاسۆیی مۆبایل و تابلێت (Landscape) */
-@media screen and (max-width: 1024px) and (orientation: landscape) {
+@media screen and (max-width: 820px) and (orientation: landscape) {
     html, body {
         width: 100vw !important;
         height: 100vh !important;
@@ -2307,7 +2307,7 @@ button:active {
     }
 }
 /* چارەسەری کۆتایی و ١٠٠٪ مەزبووت بۆ دۆخی ئاسۆیی مۆبایل (Landscape) */
-@media screen and (max-width: 1024px) and (orientation: landscape) {
+@media screen and (max-width: 820px) and (orientation: landscape) {
     .board, .board:hover {
         transform: rotateX(45deg) rotateZ(-45deg) scale(0.52) !important;
         transition: none !important;
@@ -2320,7 +2320,7 @@ button:active {
     }
 }
 /* گەڕاندنەوەی تەواوی شاشەی کۆمپیوتەر بۆ شێوە ڕێکەکەی خۆی */
-@media screen and (min-width: 850px) {
+@media screen and (min-width: 821px) {
     html, body {
         position: static !important;
         overflow: auto !important;
