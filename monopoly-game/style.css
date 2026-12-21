@@ -2319,3 +2319,95 @@ button:active {
         transform: translate(-50%, -50%) !important;
     }
 }
+/* گەڕاندنەوەی تەواوی شاشەی کۆمپیوتەر بۆ شێوە ڕێکەکەی خۆی */
+@media screen and (min-width: 850px) {
+    html, body {
+        position: static !important;
+        overflow: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+    }
+
+    .top-bar {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 10px 20px !important;
+    }
+
+    .main-layout {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 24px !important;
+        padding: 20px !important;
+        pointer-events: auto !important;
+    }
+
+    .side-players {
+        position: relative !important;
+        width: auto !important;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 14px !important;
+    }
+
+    .player-card {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 210px !important;
+        padding: 12px !important;
+    }
+
+    .player-card .props-box {
+        display: block !important;
+    }
+
+    .scene {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: auto !important;
+        height: auto !important;
+    }
+
+    .board, .board:hover {
+        transform: rotateX(48deg) rotateZ(-45deg) scale(1) !important;
+    }
+
+    .center-roll-btn {
+        position: absolute !important;
+        top: 56% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        pointer-events: auto !important;
+    }
+
+    .controls-bar {
+        position: relative !important;
+        bottom: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+    }
+}
