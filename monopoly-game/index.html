@@ -5,6 +5,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مۆنۆپۆلی سلێمانی - ئۆنلاین</title>
     <link rel="stylesheet" href="style.css?v=2">
+        <style>
+        @media screen and (max-width: 1024px) and (orientation: landscape) {
+            html, body {
+                width: 100vw !important;
+                height: 100vh !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+                position: relative !important;
+            }
+            .top-bar {
+                position: fixed !important;
+                top: 6px !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                width: max-content !important;
+                max-width: 94vw !important;
+                background: rgba(15, 22, 30, 0.92) !important;
+                border-radius: 12px !important;
+                padding: 4px 10px !important;
+                z-index: 2000 !important;
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                gap: 5px !important;
+            }
+            .side-players {
+                display: contents !important;
+            }
+            #p1-card, #p2-card, #p3-card, #p4-card {
+                position: fixed !important;
+                width: 140px !important;
+                padding: 6px 10px !important;
+                border-radius: 14px !important;
+                z-index: 1800 !important;
+                background: rgba(24, 32, 42, 0.95) !important;
+                margin: 0 !important;
+            }
+            #p1-card { top: 55px !important; right: 14px !important; left: auto !important; bottom: auto !important; }
+            #p2-card { top: 55px !important; left: 14px !important; right: auto !important; bottom: auto !important; }
+            #p3-card { bottom: 45px !important; right: 14px !important; left: auto !important; top: auto !important; }
+            #p4-card { bottom: 45px !important; left: 14px !important; right: auto !important; top: auto !important; }
+            .main-layout {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                padding: 0 !important;
+            }
+            .scene {
+                width: 100vw !important;
+                height: 100vh !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+            .board {
+                transform: rotateX(46deg) rotateZ(-45deg) scale(0.58) !important;
+            }
+            .center-roll-btn {
+                position: fixed !important;
+                top: 52% !important;
+                left: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                z-index: 1900 !important;
+            }
+            .controls-bar {
+                position: fixed !important;
+                bottom: 4px !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                width: max-content !important;
+                max-width: 94vw !important;
+                z-index: 2000 !important;
+                padding: 4px 12px !important;
+                border-radius: 12px !important;
+            }
+        }
+    </style>
+
 </head>
 <body>
       
