@@ -2306,3 +2306,16 @@ button:active {
         gap: 10px !important;
     }
 }
+/* چارەسەری کۆتایی و ١٠٠٪ مەزبووت بۆ دۆخی ئاسۆیی مۆبایل (Landscape) */
+@media screen and (max-width: 1024px) and (orientation: landscape) {
+    .board, .board:hover {
+        transform: rotateX(45deg) rotateZ(-45deg) scale(0.52) !important;
+        transition: none !important;
+    }
+    .scene {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+    }
+}
