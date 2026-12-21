@@ -413,11 +413,14 @@ async function executeTurn(isBotTurn = false) {
     } else if (cell.type === "tax") {
         cur.money -= cell.price;
         msg += `${cell.price} دینار باجی دا! `;
-    } else if (cell.type === "chance" || cell.type === "luck") {
-        const luck = Math.random() > 0.5 ? 100 : -50;
-        cur.money += luck;
-        if (luck > 0) playSFX("coin");
-        msg += luck > 0 ? "بەختت هەبوو! +100 دینار 🎉 " : "غەرامە کرای! -50 دینار 💸 ";
+       } else if (cell.type === "chance" || cell.type === "luck") {
+        const cardRes = await showChanceLuckCard(cell.type, isBotTurn);
+        cur.money += cardRes.amount;
+        if (cardRes.moveTo !== undefined) cur.pos = cardRes.moveTo;
+        if (cardRes.jail) { cur.pos = 10; cur.inJail = true; }
+        if (cardRes.amount > 0) playSFX("coin");
+        msg += ` 🎴 ${cardRes.text} `;
+
     } else if (cell.name.includes("بڕۆ بۆ بەندیخانە")) {
         cur.pos = 10; cur.inJail = true;
         msg += "نێردرایت بۆ بەندیخانە! ⛓️ ";
@@ -551,5 +554,73 @@ window.triggerRoll = function() {
     }
     if (gameState.players[gameState.currentPlayerIndex].id !== myPlayerId) return;
     executeTurn(false);
+};const slemaniCards = {
+    chance: [
+        { title: "سەردانی سەهۆڵەکە 🍢", text: "لە سەهۆڵەکە دەعوەتی هاوڕێکانت کرد! ٥٠ دینار بدە.", amount: -50 },
+        { title: "گەشتی چاڤی لاند 🎡", text: "بلیتێکی بێبەرامبەرت بردەوە و ١٠٠ دینار خەڵات وەردەگریت!", amount: 100 },
+        { title: "کامێرای خێرایی 📸", text: "لە شەقامی سالم خێرا لێخوڕیت! ٧٥ دینار غەرامە بدە.", amount: -75 },
+        { title: "قازانجی بازرگانی 💼", text: "پشکەکانت لە بازاڕی سلێمانی قازانجیان کرد! ١٥٠ دینار وەربگرە.", amount: 150 },
+        { title: "ڕاستەوخۆ بۆ سەرەتا 🏁", text: "بگەڕێوە بۆ خاڵی دەستپێک و ٢٠٠ دینار وەربگرە!", amount: 200, moveTo: 0 },
+        { title: "کێشەی یاسایی 🚓", text: "ڕاستەوخۆ بڕۆ بۆ بەندیخانە!", amount: 0, jail: true }
+    ],
+    luck: [
+        { title: "خەڵاتی بەخت 🍀", text: "بەخت یاوەرت بوو! ١٢٠ دینارت بۆ دەرچوو.", amount: 120 },
+        { title: "چاککردنەوەی ئۆتۆمبێل 🔧", text: "ئۆتۆمبێلەکەت تێکچوو، ٦٠ دینار بدە.", amount: -60 },
+        { title: "دیاریی نەورۆز 🔥", text: "بە بۆنەی نەورۆزەوە ١٠٠ دینار دیاریت پێدرا!", amount: 100 },
+        { title: "باجی شارەوانی 🏛️", text: "٤٠ دینار باجی پاکوخاوێنی بدە.", amount: -40 },
+        { title: "میراتی خێزانی 💰", text: "٢٠٠ دینار میراتت بۆ ماوەتەوە!", amount: 200 },
+        { title: "خەرجیی نەخۆشخانە 🏥", text: "٨٠ دینار بۆ پشکنینی پزیشکی بدە.", amount: -80 }
+    ]
 };
+
+function showChanceLuckCard(type, isBot) {
+    return new Promise((resolve) => {
+        const list = slemaniCards[type];
+        const card = list[Math.floor(Math.random() * list.length)];
+        const isChance = type === "chance";
+
+        // ١. بەرزکردنەوەی دەستە کارتەکەی سەر تەختەکە
+        const deckEl = document.querySelector(isChance ? ".chance-deck" : ".luck-deck");
+        if (deckEl) {
+            deckEl.style.transform = "rotate(45deg) translateY(-25px) scale(1.25)";
+            deckEl.style.boxShadow = "0 20px 35px rgba(0,0,0,0.7)";
+            setTimeout(() => {
+                deckEl.style.transform = "rotate(45deg)";
+                deckEl.style.boxShadow = "";
+            }, 900);
+        }
+
+        // ٢. دروستکردنی پەنجەرەی کارتەکە لە ناوەڕاست وەک کارتی موڵکەکان
+        const overlay = document.createElement("div");
+        overlay.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.65); backdrop-filter:blur(5px); display:flex; align-items:center; justify-content:center; z-index:5000; animation: fadeIn 0.25s ease;";
+        
+        const headerBg = isChance ? "linear-gradient(135deg, #f59e0b, #d97706)" : "linear-gradient(135deg, #0ea5e9, #0369a1)";
+        const typeLabel = isChance ? "❓ کارتی هەڵ (چانس)" : "🍀 کارتی بەخت";
+
+        overlay.innerHTML = `
+            <div style="background:#fff; width:90%; max-width:340px; border-radius:20px; overflow:hidden; box-shadow:0 25px 60px rgba(0,0,0,0.6); border:3px solid #fff; direction:rtl; text-align:center; transform:scale(1); transition:0.3s;">
+                <div style="background:${headerBg}; color:#fff; padding:16px; font-size:18px; font-weight:bold; text-shadow:0 2px 4px rgba(0,0,0,0.3);">
+                    ${typeLabel}
+                </div>
+                <div style="padding:24px 20px; color:#1e293b;">
+                    <h3 style="margin:0 0 12px; font-size:19px; color:#0f172a;">${card.title}</h3>
+                    <p style="margin:0 0 22px; font-size:15px; line-height:1.6; color:#475569;">${card.text}</p>
+                    <button id="accept-card-btn" style="width:100%; padding:12px; border:none; border-radius:12px; background:${headerBg}; color:#fff; font-size:16px; font-weight:bold; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+                        باشە / جێبەجێکردن ✓
+                    </button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+
+        const closeAndApply = () => {
+            overlay.remove();
+            resolve(card);
+        };
+
+        document.getElementById("accept-card-btn").onclick = closeAndApply;
+        if (isBot) setTimeout(closeAndApply, 1800);
+    });
+}
+
 
