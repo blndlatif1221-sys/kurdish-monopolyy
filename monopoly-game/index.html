@@ -313,69 +313,80 @@
     <script type="module" src="script.js?v=4"></script>
 
     <script>
-            const songs = [
-                { title: "نایەڵن بژین", artist: "حەسەن دەرزی", file: encodeURI("Hassan Darzi - حەسەن دەرزی _ نایەڵن بژین.mp3") },
-        { title: "با لەنگەر", artist: "حەسەن زیرەک", file: encodeURI("Hasan Zirak - Ba Langar - 4K - حەسەن زیرەک - با لەنگەر.mp3") },
-        { title: "چاوەکە سوور تۆبە بێت", artist: "حەسەن زیرەک", file: encodeURI("Hasan Zirak - Charoka Sur Toba Bet - HD - حەسەن زیرەک - چاوەکە سوور تۆبە بێت.mp3") },
-        { title: "کەتانە و کەتانە", artist: "حەسەن زیرەک", file: encodeURI("Hasan Zirak - Katana w Katana - Original Audio HD - حەسەن زیرەک - کەتانە و کەتانە.mp3") },
-        { title: "مریەم بۆکانی", artist: "حەسەن زیرەک", file: encodeURI("Hasan Zirak - Meryem Bokani - Original Audio - with Lyrics - HD - حەسەن زیرەک - مریەم بۆکانی.mp3") },
-        { title: "نەورۆز", artist: "حەسەن زیرەک", file: encodeURI("Hassan Zirak nawroz حەسەن زیرەک نەورۆز.mp3") },
-        { title: "های نار های نار", artist: "فۆلکلۆر", file: encodeURI("Hay Nar Hay Nar.mp3") },
-        { title: "پەپولەی ئازادی", artist: "مەزهەری خالقی", file: encodeURI("Mazhar Xalqi - Papulai Azadi - مەزهەری خالقی - پەپولەی ئازادی.mp3") },
-        { title: "تاری شکاو", artist: "حەسەن دەرزی", file: encodeURI("Tarî Şkao - Hassan Darzi - تاری شکاو - حەسەن دەرزی.mp3") },
+               const songs = [
+        { title: "نایەڵن بژین", artist: "حەسەن دەرزی", file: "Hassan Darzi - حەسەن دەرزی _ نایەڵن بژین.mp3" },
+        { title: "با لەنگەر", artist: "حەسەن زیرەک", file: "Hasan Zirak - Ba Langar - 4K - حەسەن زیرەک - با لەنگەر.mp3" },
+        { title: "چاوەکە سوور تۆبە بێت", artist: "حەسەن زیرەک", file: "Hasan Zirak - Charoka Sur Toba Bet - HD - حەسەن زیرەک - چاوەکە سوور تۆبە بێت.mp3" },
+        { title: "کەتانە و کەتانە", artist: "حەسەن زیرەک", file: "Hasan Zirak - Katana w Katana - Original Audio HD - حەسەن زیرەک - کەتانە و کەتانە.mp3" },
+        { title: "مریەم بۆکانی", artist: "حەسەن زیرەک", file: "Hasan Zirak - Meryem Bokani - Original Audio - with Lyrics - HD - حەسەن زیرەک - مریەم بۆکانی.mp3" },
+        { title: "نەورۆز", artist: "حەسەن زیرەک", file: "Hassan Zirak nawroz حەسەن زیرەک نەورۆز.mp3" },
+        { title: "های نار های نار", artist: "فۆلکلۆر", file: "Hay Nar Hay Nar.mp3" },
+        { title: "پەپولەی ئازادی", artist: "مەزهەری خالقی", file: "Mazhar Xalqi - Papulai Azadi - مەزهەری خالقی - پەپولەی ئازادی.mp3" },
+        { title: "تاری شکاو", artist: "حەسەن دەرزی", file: "Tarî Şkao - Hassan Darzi - تاری شکاو - حەسەن دەرزی.mp3" },
         { title: "تەمەن", artist: "گۆرانی کوردی", file: "Temen.mp3" },
         { title: "وەسیەتم", artist: "گۆرانی کوردی", file: "Wesyetim.mp3" },
-        { title: "وەتەن", artist: "حەسەن دەرزی", file: encodeURI("Weten - Hassan Darzi - وەتەن - حەسەن دەرزی.mp3") }
+        { title: "وەتەن", artist: "حەسەن دەرزی", file: "Weten - Hassan Darzi - وەتەن - حەسەن دەرزی.mp3" }
     ];
-    let currentSongIdx = 0;
-    const player = document.getElementById("bg-music");
-    const titleEl = document.getElementById("r-song-title");
-    const statusEl = document.getElementById("r-song-status");
-    const powerBtn = document.getElementById("r-play-pause");
-    const dotsWrap = document.getElementById("r-dots");
 
-    songs.forEach((_, idx) => {
-        const dot = document.createElement("div");
-        dot.className = "sr-dot" + (idx === 0 ? " active" : "");
-        dot.onclick = () => loadSong(idx, true);
-        dotsWrap.appendChild(dot);
+    window.addEventListener("load", () => {
+        let currentSongIdx = 6; // دەستپێکردن بە های نار های نار کە ١٠٠٪ ئیش دەکات
+        const player = document.getElementById("bg-music");
+        const titleEl = document.getElementById("r-song-title");
+        const statusEl = document.getElementById("r-song-status");
+        const powerBtn = document.getElementById("r-play-pause");
+        const dotsWrap = document.getElementById("r-dots");
+
+        dotsWrap.innerHTML = "";
+        songs.forEach((_, idx) => {
+            const dot = document.createElement("div");
+            dot.className = "sr-dot" + (idx === currentSongIdx ? " active" : "");
+            dot.onclick = (e) => { e.stopPropagation(); loadSong(idx, true); };
+            dotsWrap.appendChild(dot);
+        });
+
+        function loadSong(idx, autoPlay = true) {
+            currentSongIdx = (idx + songs.length) % songs.length;
+            const s = songs[currentSongIdx];
+            player.src = encodeURIComponent(s.file);
+            titleEl.textContent = `${s.artist} - ${s.title}`;
+            document.querySelectorAll(".sr-dot").forEach((d, i) => d.classList.toggle("active", i === currentSongIdx));
+            if (autoPlay) {
+                player.play().then(() => {
+                    statusEl.textContent = "لێدەدرێت... (بۆ وەستان داگرە)";
+                    powerBtn.classList.remove("off");
+                }).catch(() => {
+                    statusEl.textContent = "کرتە بکە بۆ لێدان";
+                    powerBtn.classList.add("off");
+                });
+            }
+        }
+
+        function toggleRadio(e) {
+            if (e) e.stopPropagation();
+            if (player.paused) {
+                if (!player.src) loadSong(currentSongIdx, true);
+                else {
+                    player.play().then(() => {
+                        statusEl.textContent = "لێدەدرێت... (بۆ وەستان داگرە)";
+                        powerBtn.classList.remove("off");
+                    });
+                }
+            } else {
+                player.pause();
+                statusEl.textContent = "وەستاوە (بۆ لێدان داگرە)";
+                powerBtn.classList.add("off");
+            }
+        }
+
+        document.getElementById("r-screen-toggle").onclick = toggleRadio;
+        powerBtn.onclick = toggleRadio;
+        document.getElementById("r-next").onclick = (e) => { e.stopPropagation(); loadSong(currentSongIdx + 1, true); };
+        document.getElementById("r-prev").onclick = (e) => { e.stopPropagation(); loadSong(currentSongIdx - 1, true); };
+        document.getElementById("r-volume").oninput = (e) => { player.volume = e.target.value; };
+        player.onended = () => loadSong(currentSongIdx + 1, true);
+        loadSong(currentSongIdx, false);
     });
-
-    function loadSong(idx, autoPlay = true) {
-        currentSongIdx = (idx + songs.length) % songs.length;
-        const s = songs[currentSongIdx];
-        player.src = s.file;
-        titleEl.textContent = `${s.artist} - ${s.title}`;
-        document.querySelectorAll(".sr-dot").forEach((d, i) => d.classList.toggle("active", i === currentSongIdx));
-        if (autoPlay) {
-            player.play().then(() => {
-                statusEl.textContent = "لێدەدرێت... (بۆ وەستان داگرە)";
-                powerBtn.classList.remove("off");
-            }).catch(() => {});
-        }
-    }
-
-    function toggleRadio() {
-        if (player.paused) {
-            if (!player.src) loadSong(currentSongIdx, true);
-            else player.play();
-            statusEl.textContent = "لێدەدرێت... (بۆ وەستان داگرە)";
-            powerBtn.classList.remove("off");
-        } else {
-            player.pause();
-            statusEl.textContent = "وەستاوە (بۆ لێدان داگرە)";
-            powerBtn.classList.add("off");
-        }
-    }
-
-    document.getElementById("r-screen-toggle").onclick = toggleRadio;
-    powerBtn.onclick = toggleRadio;
-    document.getElementById("r-next").onclick = () => loadSong(currentSongIdx + 1, true);
-    document.getElementById("r-prev").onclick = () => loadSong(currentSongIdx - 1, true);
-    document.getElementById("r-volume").oninput = (e) => { player.volume = e.target.value; };
-    player.onended = () => loadSong(currentSongIdx + 1, true);
-    loadSong(0, false);
-        </script>
+</script>
 </body>
 </html>
 
