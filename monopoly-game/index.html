@@ -140,7 +140,7 @@
 </head>
 <body>
     <div id="home-screen" class="home-overlay">
-        <img id="home-full-bg" class="home-bg-image" alt="مۆنۆپۆلی سلێمانی">
+         <img id="home-full-bg" src="./home-bg.png" onerror="this.src='./monopoly-game/home-bg.png'" style="width:100%; max-width:460px; max-height:55vh; object-fit:contain; margin:auto;" alt="مۆنۆپۆلی سلێمانی">
         <div class="home-bottom-panel">
             <div class="home-buttons">
                 <button class="home-btn btn-home-bot" onclick="document.getElementById('home-screen').style.display='none'; if(document.getElementById('select-bot')) document.getElementById('select-bot').click();">
@@ -198,7 +198,7 @@
         <div class="scene">
             <div class="board" id="board">
                 <div class="center-area">
-                    <img id="center-board-img" style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1; border-radius:6px;" alt="مۆنۆپۆلی سلێمانی">
+                    <img id="center-board-img" src="./center-bg.png" onerror="this.src='./monopoly-game/center-bg.png'" style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1; border-radius:6px;" alt="مۆنۆپۆلی سلێمانی"> 
                     <div class="card-deck chance-deck">
                         <span>هەل</span>
                         <div class="dice-icon">🎲</div>
