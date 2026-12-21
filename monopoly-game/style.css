@@ -201,23 +201,52 @@ button:active {
 
 .card-deck {
     position: absolute;
-    width: 75px;
-    height: 50px;
-    border: 2px dashed #576574;
-    border-radius: 6px;
+    width: 78px;
+    height: 52px;
+    border-radius: 8px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    color: #2c3e50;
-    font-size: 11px;
+    color: #fff;
+    font-size: 12px;
     font-weight: bold;
-       z-index: 5;
+    z-index: 5;
     transform: rotate(45deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
 }
 
-.chance-deck { top: 22%; right: 26%; left: auto; bottom: auto; }
-.luck-deck { bottom: 22%; left: 26%; top: auto; right: auto; }
+.chance-deck {
+    top: 22%;
+    right: 26%;
+    left: auto;
+    bottom: auto;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    border: 2px solid #fef3c7;
+    box-shadow: 
+        -2px 2px 0 #b45309,
+        -4px 4px 0 #fef3c7,
+        -6px 6px 0 #92400e,
+        -8px 8px 0 #fef3c7,
+        -10px 12px 15px rgba(0,0,0,0.45);
+}
+
+.luck-deck {
+    bottom: 22%;
+    left: 26%;
+    top: auto;
+    right: auto;
+    background: linear-gradient(135deg, #0ea5e9, #0369a1);
+    border: 2px solid #e0f2fe;
+    box-shadow: 
+        2px -2px 0 #075985,
+        4px -4px 0 #e0f2fe,
+        6px -6px 0 #0c4a6e,
+        8px -8px 0 #e0f2fe,
+        10px -12px 15px rgba(0,0,0,0.45);
+}
 
 
 .tokens {
