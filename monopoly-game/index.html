@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مۆنۆپۆلی سلێمانی - ئۆنلاین</title>
-    <link rel="stylesheet" href="style.css?v=3">
-      <style>
-        /* ١. گەڕاندنەوەی تەواو و پاک بۆ شاشەی کۆمپیوتەر */
+    <title>مۆنۆپۆلی سلێمانی - ئۆنڵاین</title>
+    <link rel="stylesheet" href="style.css?v=4">
+    <style>
         html, body {
             position: static !important;
             overflow-x: hidden !important;
@@ -14,6 +13,8 @@
             width: 100% !important;
             height: auto !important;
             display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }
         #role-selector, .landscape-lock { display: none !important; }
 
@@ -28,7 +29,8 @@
             display: flex !important;
             justify-content: space-between !important;
             align-items: center !important;
-            padding: 8px 18px !important;
+            padding: 10px 20px !important;
+            box-sizing: border-box !important;
             z-index: 100 !important;
         }
 
@@ -42,7 +44,8 @@
             justify-content: center !important;
             align-items: center !important;
             gap: 24px !important;
-            padding: 15px !important;
+            padding: 18px !important;
+            box-sizing: border-box !important;
             pointer-events: auto !important;
         }
 
@@ -61,11 +64,10 @@
             left: auto !important;
             right: auto !important;
             bottom: auto !important;
-            width: 205px !important;
+            width: 210px !important;
             padding: 12px !important;
+            margin: 0 !important;
         }
-
-        .player-card .props-box { display: block !important; }
 
         .scene {
             position: relative !important;
@@ -88,6 +90,7 @@
             transform: translate(-50%, -50%) !important;
             z-index: 1200 !important;
             pointer-events: auto !important;
+            cursor: pointer !important;
         }
 
         .controls-bar {
@@ -98,9 +101,9 @@
             width: 100% !important;
             max-width: 100% !important;
             border-radius: 0 !important;
+            box-sizing: border-box !important;
         }
 
-        /* ٢. شاشەی سەرەکی (Home) */
         .home-overlay {
             position: fixed !important;
             inset: 0 !important;
@@ -114,7 +117,6 @@
         }
         #home-screen[style*="none"] { display: none !important; }
 
-        /* ٣. تەنها بۆ مۆبایل (کەمتر لە 800px) */
         @media screen and (max-width: 800px) and (orientation: landscape) {
             html, body { overflow: hidden !important; height: 100vh !important; position: fixed !important; inset: 0 !important; }
             .top-bar { position: fixed !important; top: 4px !important; left: 50% !important; transform: translateX(-50%) !important; width: auto !important; border-radius: 10px !important; padding: 3px 8px !important; z-index: 2000 !important; }
@@ -131,28 +133,21 @@
             .controls-bar { position: fixed !important; bottom: 4px !important; left: 50% !important; transform: translateX(-50%) !important; width: auto !important; border-radius: 10px !important; z-index: 2000 !important; }
         }
     </style>
-     
 </head>
 <body>
-      
-          <!-- شاشەی سەرەکی (Home Screen) بە وێنە 4Kـیەکەی مۆنۆپۆلی سلێمانی -->
     <div id="home-screen" class="home-overlay">
         <img id="home-full-bg" class="home-bg-image" alt="مۆنۆپۆلی سلێمانی">
-        
         <div class="home-bottom-panel">
             <div class="home-buttons">
-<button class="home-btn btn-home-bot" onclick="document.getElementById('home-screen').style.display='none'; if(document.getElementById('select-bot')) document.getElementById('select-bot').click();">
-                <span>🤖 یاریکردن لەگەڵ ڕۆبۆت (AI)</span>
+                <button class="home-btn btn-home-bot" onclick="document.getElementById('home-screen').style.display='none'; if(document.getElementById('select-bot')) document.getElementById('select-bot').click();">
+                    <span>🤖 یاریکردن لەگەڵ ڕۆبۆت (AI)</span>
                 </button>
-
-<button class="home-btn btn-home-2p" onclick="document.getElementById('home-screen').style.display='none'; if(document.getElementById('role-selector')) document.getElementById('role-selector').style.display='flex'; if(document.getElementById('select-p3')) document.getElementById('select-p3').style.display='none'; if(document.getElementById('select-p4')) document.getElementById('select-p4').style.display='none';">
-                <span>👥 یاریکردنی ٢ کەسی</span>
+                <button class="home-btn btn-home-2p" onclick="document.getElementById('home-screen').style.display='none'; if(document.getElementById('select-p1')) document.getElementById('select-p1').click();">
+                    <span>👥 یاریکردنی ٢ کەسی</span>
                 </button>
-
-<button class="home-btn btn-home-4p" onclick="document.getElementById('home-screen').style.display='none'; if(document.getElementById('role-selector')) document.getElementById('role-selector').style.display='flex'; if(document.getElementById('select-p3')) document.getElementById('select-p3').style.display='inline-block'; if(document.getElementById('select-p4')) document.getElementById('select-p4').style.display='inline-block';">
-                <span>👨‍👩‍👧‍👦 یاریکردنی ٤ کەسی</span>
+                <button class="home-btn btn-home-4p" onclick="document.getElementById('home-screen').style.display='none'; if(document.getElementById('select-p1')) document.getElementById('select-p1').click();">
+                    <span>👨‍👩‍👧‍👦 یاریکردنی ٤ کەسی</span>
                 </button>
-
                 <button class="home-btn btn-home-radio" onclick="document.getElementById('radio-modal').style.display='flex'">
                     <span>📻 ڕادیۆی سلێمانی</span>
                 </button>
@@ -160,27 +155,23 @@
         </div>
     </div>
 
-    </div>
-
-<div class="top-bar">
-           <div id="role-selector" class="role-box">
-            <span>تۆ کام یاریزانەی؟</span>
+    <div class="top-bar">
+        <div id="role-selector" class="role-box" style="display:none !important;">
             <button id="select-p1" class="btn-p1">🔴 یاریزانی ١</button>
             <button id="select-p2" class="btn-p2">🔵 یاریزانی ٢</button>
             <button id="select-p3" class="btn-p3">🟢 یاریزانی ٣</button>
             <button id="select-p4" class="btn-p4">🟡 یاریزانی ٤</button>
             <button id="select-bot" class="btn-bot">🤖 دژی ڕۆبۆت</button>
-       
-           </div>
+        </div>
         <div id="my-role-text" class="my-role"></div>
         <div class="top-actions">
-            <button class="btn-rotate-opt" onclick="toggleLandscape()">📱🔄 سوڕاندن</button>
+            <button class="btn-home-nav" onclick="document.getElementById('home-screen').style.display='flex'">🏠 سەرەتا</button>
             <button id="open-radio-btn" class="btn-radio-icon" onclick="document.getElementById('radio-modal').style.display='flex'">📻 ڕادیۆ</button>
             <button id="reset-btn" class="btn-reset">🔄 یاری نوێ</button>
-            <button class="btn-home-nav" onclick="document.getElementById('home-screen').style.display='flex'">🏠 سەرەتا</button>
+        </div>
+    </div>
 
-            </div>
-          <div class="main-layout">
+    <div class="main-layout">
         <div class="side-players">
             <div class="player-card" id="p1-card">
                 <h3>🔴 یاریزانی ١</h3>
@@ -212,19 +203,19 @@
                         <span>بەخت</span>
                         <div class="wheel-icon">🎡</div>
                     </div>
-                                       <div id="dice-animation-area" class="dice-3d-container">
+                    <div id="dice-animation-area" class="dice-3d-container">
                         <div id="dice-sum-badge" class="dice-sum-badge" style="display: none;">0</div>
                         <div class="dice-pair">
                             <div class="die red-die" id="die1">⚄</div>
                             <div class="die red-die" id="die2">⚂</div>
                         </div>
-        
                     </div>
-
                 </div>
             </div>
         </div>
+
         <button id="roll-btn" class="center-roll-btn" onclick="if(window.triggerRoll) window.triggerRoll();">هەڵدان</button>
+
         <div class="side-players">
             <div class="player-card" id="p2-card">
                 <h3>🔵 یاریزانی ٢</h3>
@@ -245,22 +236,17 @@
         </div>
     </div>
 
-            </div>
-        </div>
+    <div class="controls-bar">
+        <div class="turn-indicator">نۆرەی: <span id="current-player">یاریزانی ١</span></div>
+        <button id="build-btn" class="build-button" style="display:none;">🏠 دروستکردنی خانوو</button>
+        <button id="bail-btn" class="bail-button" style="display:none;">🔓 دەرچوون بە 50 دینار</button>
+        <div id="message" class="message-box">بەخێربێن بۆ مۆنۆپۆلی سلێمانی!</div>
     </div>
 
-    <div class="controls-bar">
-        <div class="turn-info">نۆرەی: <strong id="current-player">یاریزانی ١</strong></div>
-        <button id="build-btn" class="action-btn" style="display:none; background:#e67e22;">🏠 دروستکردنی خانوو</button>
-        <button id="bail-btn" class="action-btn" style="display:none; background:#c0392b;">🔓 دەرچوون لە زیندان (50)</button>
-        <div id="message" class="status-message">بەخێربێن بۆ مۆنۆپۆلی سلێمانی!</div>
-    </div>
-        <!-- پەنجەرەی مۆدێرنی کڕینی موڵک وەک ڤیدیۆکە -->
     <div id="buy-modal" class="buy-overlay" style="display: none;">
         <div class="buy-card">
             <h2 id="buy-prop-title" class="buy-title">ناوی گەڕەک</h2>
             <p class="buy-subtitle">کڕین و بنیادنان</p>
-            
             <div class="deed-mini-card">
                 <div id="buy-prop-color" class="deed-header"></div>
                 <div class="deed-icon">🏘️</div>
@@ -268,161 +254,76 @@
                 <div id="buy-prop-price-text" class="deed-price-small">کڕین: 200</div>
                 <button id="confirm-buy-btn" class="buy-action-yellow">کڕین 200</button>
             </div>
-
             <button id="cancel-buy-btn" class="buy-cancel-btn">نەخێر</button>
         </div>
     </div>
 
-         <!-- پەنجەرەی ڕادیۆی مۆدێرن لە ناوەڕاستی شاشە -->
     <div id="radio-modal" class="radio-overlay" style="display: none;">
-        <div class="radio-glass-card">
-            <div class="radio-top-row">
-                <div class="radio-brand">📻 ڕادیۆی سلێمانی</div>
-                <button class="radio-close-circle" onclick="document.getElementById('radio-modal').style.display='none'">✖</button>
+        <div class="modern-radio-card">
+            <div class="radio-top-bar">
+                <span class="radio-live-dot">● LIVE FM</span>
+                <button class="radio-close-x" onclick="document.getElementById('radio-modal').style.display='none'">✕</button>
             </div>
-
-            <div class="radio-carousel">
-                <button class="nav-arrow" onclick="changeSong(-1)">❮</button>
-                <div class="active-station-card" onclick="toggleMusic()">
-                    <div class="station-icon-circle">📻</div>
-                    <div id="current-song-name" class="station-title">حەسەن دەرزی - ئەی بولبولم</div>
-                    <div id="play-status-sub" class="station-sub">بۆ لێدان داگرە</div>
-                </div>
-                <button class="nav-arrow" onclick="changeSong(1)">❯</button>
+            <div class="radio-album-art" id="radio-art">
+                <div class="vinyl-disc" id="vinyl-disc">🎵</div>
             </div>
-
-            <div id="radio-dots-box" class="radio-dots"></div>
-
-            <div class="radio-bottom-bar">
-                <button id="power-btn" class="power-btn" onclick="toggleMusic()" title="داگیرساندن / کوژاندنەوە">⏻</button>
+            <div class="radio-song-details">
+                <h3 id="radio-title">ڕادیۆی سلێمانی</h3>
+                <p id="radio-artist">گۆرانییەک هەڵبژێرە</p>
+            </div>
+            <div class="radio-progress-wrap">
+                <input type="range" id="radio-progress" value="0" min="0" max="100" class="radio-slider">
+            </div>
+            <div class="radio-main-controls">
+                <button class="r-ctrl-btn" onclick="changeSong(-1)">⏮</button>
+                <button class="r-play-btn" id="r-play-pause" onclick="togglePlay()">▶️</button>
+                <button class="r-ctrl-btn" onclick="changeSong(1)">⏭</button>
+            </div>
+            <div class="radio-volume-row">
+                <span>🔈</span>
+                <input type="range" id="radio-vol" min="0" max="1" step="0.05" value="0.8">
                 <span>🔊</span>
-                <input type="range" class="volume-slider" min="0" max="1" step="0.05" value="0.8" oninput="document.getElementById('bg-music').volume = this.value">
             </div>
+            <div class="radio-playlist" id="radio-playlist"></div>
         </div>
-        <audio id="bg-music" preload="auto"></audio>
     </div>
 
-    <script>
-        const ghUser = "blndlatif1221-sys";
-        const ghRepo = "kurdish-monopolyy";
-        const rawBase = "https://" + "raw.githubusercontent.com/" + ghUser + "/" + ghRepo + "/main/";
+    <audio id="bg-music"></audio>
+    <script type="module" src="script.js?v=4"></script>
 
-        const mySongs = [
-            { file: rawBase + "song1.mp3", title: "حەسەن دەرزی - ئەی بولبولم" },
-            { file: rawBase + "song2.mp3", title: "حەسەن زیرەک - ئای وای مەلەنگەر" },
-            { file: rawBase + "song3.mp3", title: "حەسەن زیرەک - چارۆکە سوور تۆبە بێ" },
-            { file: rawBase + "song4.mp3", title: "حەسەن زیرەک - کەتانە" },
-            { file: rawBase + "song5.mp3", title: "حەسەن زیرەک - ئەی مریەمە" },
-            { file: rawBase + "song6.mp3", title: "حەسەن زیرەک - نەورۆز" },
-            { file: rawBase + "song7.mp3", title: "حەسەن زیرەک - دیسان شەو هات" },
-            { file: rawBase + "song8.mp3", title: "مەزهەری خالقی - پەپوولەی ئازادی" },
-            { file: rawBase + "song9.mp3", title: "حەسەن دەرزی - هەناسەم گەرم و کۆنەیی بوو" },
-            { file: rawBase + "song10.mp3", title: "کەریم کابان - ئەی تەمەنی پڕ ئەسرینم" },
-            { file: rawBase + "song11.mp3", title: "کەریم کابان - یاران وەسیەتم" },
-            { file: rawBase + "song12.mp3", title: "حەسەن دەرزی - ئەی وەتەن" }
+    <script>
+        const rawBase = "https://githubusercontent.com";
+        const cImg = document.getElementById("center-board-img");
+        cImg.src = rawBase + "monopoly-game/center-bg.png";
+        cImg.onerror = () => { cImg.src = rawBase + "center-bg.png"; };
+
+        const hBg = document.getElementById("home-full-bg");
+        if (hBg) {
+            hBg.src = rawBase + "monopoly-game/home-bg.png";
+            hBg.onerror = () => { hBg.src = rawBase + "home-bg.png"; };
+        }
+
+        const songs = [
+            { title: "گۆرانی ١ - سلێمانی", artist: "حەسەن دەرزی", file: "song1.mp3" },
+            { title: "گۆرانی ٢ - ئەسمەر", artist: "حەسەن زیرەک", file: "song2.mp3" },
+            { title: "گۆرانی ٣ - یادگاری", artist: "مەزهەری خالقی", file: "song3.mp3" },
+            { title: "گۆرانی ٤ - نازدار", artist: "کەریم کابان", file: "song4.mp3" },
+            { title: "گۆرانی ٥ - گوڵەباخ", artist: "حەسەن دەرزی", file: "song5.mp3" },
+            { title: "گۆرانی ٦ - شەوانی سلێمانی", artist: "مەزهەری خالقی", file: "song6.mp3" },
+            { title: "گۆرانی ٧ - كەتانە", artist: "حەسەن زیرەک", file: "song7.mp3" },
+            { title: "گۆرانی ٨ - سەوزەڵێ", artist: "کەریم کابان", file: "song8.mp3" },
+            { title: "گۆرانی ٩ - چاوڕەش", artist: "حەسەن دەرزی", file: "song9.mp3" },
+            { title: "گۆرانی ١٠ - بەهار", artist: "مەزهەری خالقی", file: "song10.mp3" },
+            { title: "گۆرانی ١١ - دڵدار", artist: "حەسەن زیرەک", file: "song11.mp3" },
+            { title: "گۆرانی ١٢ - خۆشەویستی", artist: "کەریم کابان", file: "song12.mp3" }
         ];
 
-        let curSong = 0;
+        let currentSongIdx = 0;
         const player = document.getElementById("bg-music");
-        const titleBox = document.getElementById("current-song-name");
-        const subBox = document.getElementById("play-status-sub");
-        const powerBtn = document.getElementById("power-btn");
-        const dotsBox = document.getElementById("radio-dots-box");
+        const playBtn = document.getElementById("r-play-pause");
+        const vinyl = document.getElementById("vinyl-disc");
+        const playlistEl = document.getElementById("radio-playlist");
 
-        player.src = mySongs[0].file;
-        player.volume = 0.8;
-       const cImg = document.getElementById("center-board-img");
-cImg.src = rawBase + "monopoly-game/center-bg.png";
-cImg.onerror = () => { cImg.src = rawBase + "center-bg.png"; };
-        // دروستکردنی ١٢ خاڵەکەی ژێرەوە
-        mySongs.forEach((_, idx) => {
-            const d = document.createElement("div");
-            d.className = idx === 0 ? "r-dot active" : "r-dot";
-            dotsBox.appendChild(d);
-        });
-
-        function updateDots() {
-            document.querySelectorAll(".r-dot").forEach((d, idx) => {
-                d.classList.toggle("active", idx === curSong);
-            });
-        }
-
-        function toggleMusic() {
-            if (player.paused) {
-                player.play();
-                subBox.innerText = "لێدەدرێت... (بۆ وەستان داگرە)";
-                powerBtn.classList.add("is-on");
-            } else {
-                player.pause();
-                subBox.innerText = "بۆ لێدان داگرە";
-                powerBtn.classList.remove("is-on");
-            }
-        }
-
-        function changeSong(step) {
-            curSong = (curSong + step + mySongs.length) % mySongs.length;
-            player.src = mySongs[curSong].file;
-            titleBox.innerText = mySongs[curSong].title;
-            updateDots();
-            player.play();
-            subBox.innerText = "لێدەدرێت... (بۆ وەستان داگرە)";
-            powerBtn.classList.add("is-on");
-        }
-
-        player.onended = () => changeSong(1);
-        const hBg = document.getElementById("home-full-bg");
-if (hBg) {
-    hBg.src = rawBase + "monopoly-game/home-bg.png";
-    hBg.onerror = () => { hBg.src = rawBase + "home-bg.png"; };
-}
-window.startFromHome = function(mode) {
-    document.getElementById("home-screen").style.display = "none";
-    const roleBox = document.getElementById("role-selector");
-    if (roleBox) roleBox.style.display = "flex";
-
-    if (mode === "bot") {
-        const botBtn = document.getElementById("select-bot");
-        if (botBtn) botBtn.click();
-    } else if (mode === "2p") {
-        const p3 = document.getElementById("select-p3");
-        const p4 = document.getElementById("select-p4");
-        if (p3) p3.style.display = "none";
-        if (p4) p4.style.display = "none";
-    } else if (mode === "4p") {
-        const p3 = document.getElementById("select-p3");
-        const p4 = document.getElementById("select-p4");
-        if (p3) p3.style.display = "inline-block";
-        if (p4) p4.style.display = "inline-block";
-    }
-};
-window.triggerRoll = function() {
-    if (!myPlayerId) {
-        document.getElementById("select-p1").click();
-    }
-    if (typeof executeTurn === "function") {
-        executeTurn(false);
-    }
-};
-window.toggleLandscape = async function() {
-    try {
-        if (!document.fullscreenElement) {
-            await document.documentElement.requestFullscreen();
-            if (screen.orientation && screen.orientation.lock) {
-                await screen.orientation.lock("landscape");
-            }
-        } else {
-            if (screen.orientation && screen.orientation.unlock) {
-                screen.orientation.unlock();
-            }
-            await document.exitFullscreen();
-        }
-    } catch (e) {
-        alert("بۆ دۆخی ئاسۆیی، سووڕاندنی خودکار (Auto-Rotate) لە مۆبایلەکەتدا دابگیرسێنە و مۆبایلەکەت بسووڕێنە.");
-    }
-};
-
-    </script>
-
-    <script type="module" src="script.js"></script>
-</body>
-</html>
+        songs.forEach((s, idx) => {
+            const item = document.createElement("div");
+            item.className = "playlist-item";
