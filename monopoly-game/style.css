@@ -215,8 +215,8 @@ button:active {
     transform: rotate(45deg);
 }
 
-.chance-deck { top: 20px; right: 20px; }
-.luck-deck { bottom: 20px; left: 20px; }
+.chance-deck { top: -20px; right: -20px; }
+.luck-deck { bottom: -20px; left: -20px; }
 
 .tokens {
     display: flex;
