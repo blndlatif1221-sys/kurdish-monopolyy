@@ -297,15 +297,12 @@
 
     <script>
         const rawBase = "";
-        const cImg = document.getElementById("center-board-img");
-        cImg.src = rawBase + "monopoly-game/center-bg.png";
-        cImg.onerror = () => { cImg.src = rawBase + "center-bg.png"; };
+                const cImg = document.getElementById("center-board-img");
+        if (cImg) cImg.src = "center-bg.png";
 
         const hBg = document.getElementById("home-full-bg");
-        if (hBg) {
-            hBg.src = rawBase + "monopoly-game/home-bg.png";
-            hBg.onerror = () => { hBg.src = rawBase + "home-bg.png"; };
-        }
+        if (hBg) hBg.src = "home-bg.png";
+
 
         const songs = [
             { title: "گۆرانی ١ - سلێمانی", artist: "حەسەن دەرزی", file: "song1.mp3" },
