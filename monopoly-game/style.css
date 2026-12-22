@@ -219,8 +219,8 @@ button:active {
 }
 
 .chance-deck {
-    top: 22%;
-    right: 26%;
+    top: 10%;
+    right: 12%;
     left: auto;
     bottom: auto;
     background: linear-gradient(135deg, #f59e0b, #d97706);
@@ -234,8 +234,8 @@ button:active {
 }
 
 .luck-deck {
-    bottom: 22%;
-    left: 26%;
+    bottom: 10%;
+    left: 12%;
     top: auto;
     right: auto;
     background: linear-gradient(135deg, #0ea5e9, #0369a1);
@@ -1925,12 +1925,12 @@ button:active {
         font-size: 9px !important;
     }
     .chance-deck {
-        top: 18% !important;
-        right: 20% !important;
+        top: 8% !important;
+        right: 10% !important;
     }
     .luck-deck {
-        bottom: 18% !important;
-        left: 20% !important;
+        bottom: 8% !important;
+        left: 10% !important;
     }
 }
 
