@@ -1917,4 +1917,20 @@ button:active {
     .board, .board:hover { transform: rotateX(45deg) rotateZ(-45deg) scale(0.54) !important; }
     .controls-bar { position: fixed !important; bottom: 4px !important; left: 50% !important; transform: translateX(-50%) !important; width: auto !important; border-radius: 10px !important; z-index: 2000 !important; }
 }
+@media (max-width: 768px) {
+    .card-deck {
+        display: flex !important;
+        width: 48px !important;
+        height: 32px !important;
+        font-size: 9px !important;
+    }
+    .chance-deck {
+        top: 18% !important;
+        right: 20% !important;
+    }
+    .luck-deck {
+        bottom: 18% !important;
+        left: 20% !important;
+    }
+}
 
