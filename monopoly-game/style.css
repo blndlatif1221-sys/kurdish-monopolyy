@@ -1925,12 +1925,12 @@ button:active {
         font-size: 9px !important;
     }
     .chance-deck {
-        top: 8% !important;
-        right: 10% !important;
+        top: 35% !important;
+        right: 35% !important;
     }
     .luck-deck {
-        bottom: 8% !important;
-        left: 10% !important;
+        bottom: 35% !important;
+        left: 35% !important;
     }
 }
 
