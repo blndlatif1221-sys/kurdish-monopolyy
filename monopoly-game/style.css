@@ -219,8 +219,8 @@ button:active {
 }
 
 .chance-deck {
-    top: 2%;
-    right: 2%;
+    top: 55%;
+    right: 55%;
     left: auto;
     bottom: auto;
     background: linear-gradient(135deg, #f59e0b, #d97706);
@@ -234,8 +234,8 @@ button:active {
 }
 
 .luck-deck {
-    bottom: 2%;
-    left: 2%;
+    bottom: 55%;
+    left: 55%;
     top: auto;
     right: auto;
     background: linear-gradient(135deg, #0ea5e9, #0369a1);
